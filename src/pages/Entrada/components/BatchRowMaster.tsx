@@ -144,10 +144,10 @@ export const BatchRowMaster = React.memo(function BatchRowMaster({
                                 <span className="origin-badge origin-badge-web">💻 Web</span>
                             )}
                             {canViewAlerts && forecastStatus === 'critical' && (
-                                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '12px', background: 'rgba(239,68,68,0.15)', color: '#f87171', border: '1px solid rgba(239,68,68,0.4)' }}>⚠ Faltante stock</span>
+                                <span className="stock-alert-pill critical">⚠ Faltante stock</span>
                             )}
                             {canViewAlerts && forecastStatus === 'low' && (
-                                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '12px', background: 'rgba(245,158,11,0.15)', color: '#fbbf24', border: '1px solid rgba(245,158,11,0.4)' }}>◐ Stock bajo</span>
+                                <span className="stock-alert-pill low">◐ Stock bajo</span>
                             )}
                         </div>
                         <div className="composite-bottom-row">

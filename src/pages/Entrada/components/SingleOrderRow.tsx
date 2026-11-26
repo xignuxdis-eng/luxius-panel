@@ -150,9 +150,9 @@ export const SingleOrderRow = React.memo(function SingleOrderRow({
                                 fontWeight: 700,
                                 padding: '1px 6px',
                                 borderRadius: '4px',
-                                background: 'rgba(239, 68, 68, 0.15)',
-                                color: '#f87171',
-                                border: '1px solid rgba(239, 68, 68, 0.4)',
+                                background: 'var(--badge-red-bg)',
+                                color: 'var(--badge-red-color)',
+                                border: '1px solid var(--badge-red-border)',
                                 whiteSpace: 'nowrap'
                             }} title="Stock insuficiente del material en depósito">
                                 ⚠ Sin Stock
@@ -164,9 +164,9 @@ export const SingleOrderRow = React.memo(function SingleOrderRow({
                                 fontWeight: 600,
                                 padding: '1px 5px',
                                 borderRadius: '4px',
-                                background: 'rgba(16, 185, 129, 0.15)',
-                                color: '#34d399',
-                                border: '1px solid rgba(16, 185, 129, 0.35)',
+                                background: 'var(--badge-green-bg)',
+                                color: 'var(--badge-green-color)',
+                                border: '1px solid var(--badge-green-border)',
                                 whiteSpace: 'nowrap'
                             }} title="Stock reservado y descontado">
                                 ✓ Stock OK

@@ -46,9 +46,9 @@ export function OrderConsumptionBadge({ order, consumption }: OrderConsumptionBa
                         fontWeight: 700,
                         padding: '1px 5px',
                         borderRadius: '4px',
-                        background: 'rgba(59, 130, 246, 0.18)',
-                        color: '#93c5fd',
-                        border: '1px solid rgba(59, 130, 246, 0.35)',
+                        background: 'var(--badge-blue-bg)',
+                        color: 'var(--badge-blue-color)',
+                        border: '1px solid var(--badge-blue-border)',
                         whiteSpace: 'nowrap'
                     }}>
                         Rollo {consumption.bobina}m

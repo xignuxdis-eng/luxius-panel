@@ -78,6 +78,12 @@
     --badge-green-color: #34d399;
     --badge-green-bg: rgba(16, 185, 129, 0.12);
     --badge-green-border: rgba(16, 185, 129, 0.3);
+    --badge-blue-color: #93c5fd;
+    --badge-blue-bg: rgba(37, 99, 235, 0.22);
+    --badge-blue-border: rgba(96, 165, 250, 0.4);
+    --badge-red-color: #fca5a5;
+    --badge-red-bg: rgba(239, 68, 68, 0.16);
+    --badge-red-border: rgba(239, 68, 68, 0.4);
     --table-header-bg: rgba(15, 23, 42, 0.65);
     --table-border-subtle: rgba(255, 255, 255, 0.07);
     --table-row-hover: rgba(255, 255, 255, 0.035);
@@ -138,6 +144,12 @@
     --badge-green-color: #047857; /* Deep emerald */
     --badge-green-bg: #d1fae5;
     --badge-green-border: #a7f3d0;
+    --badge-blue-color: #1d4ed8; /* Deep royal blue (>=6.5:1 on #dbeafe) */
+    --badge-blue-bg: #dbeafe;
+    --badge-blue-border: #93c5fd;
+    --badge-red-color: #b91c1c; /* Deep crimson (>=6.4:1 on #fee2e2) */
+    --badge-red-bg: #fee2e2;
+    --badge-red-border: #fca5a5;
     --table-header-bg: #e5e1d8;
     --table-border-subtle: #d6d1c6;
     --table-row-hover: #f2efe8;
