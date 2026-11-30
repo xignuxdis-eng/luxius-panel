@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "public/version.json": {
-    "mtime": 1796082133.189503,
-    "seen": 1796082172.5665424,
-    "ast_hash": "8bb96ff13a88dbb1ef18a9c2ec820503",
+    "mtime": 1796082321.2977762,
+    "seen": 1796082358.930527,
+    "ast_hash": "e09204b301c12607e57f53657fb59830",
     "semantic_hash": ""
   },
   "public/workshop-content.json": {
@@ -696,9 +696,9 @@
     "semantic_hash": ""
   },
   "src/components/FilePreviewModal.tsx": {
-    "mtime": 1792522219.6548443,
-    "seen": 1795113894.1950111,
-    "ast_hash": "200aabae2483ce4f2e26e387e81ea214",
+    "mtime": 1796082267.8358316,
+    "seen": 1796082358.9413242,
+    "ast_hash": "05edf0b979afb0af4cc7c5964460ea84",
     "semantic_hash": ""
   },
   "src/components/PdfModeModal.tsx": {
@@ -1686,8 +1686,8 @@
     "semantic_hash": ""
   },
   "src/pages/Entrada/components/FloatingBatchDock.tsx": {
-    "mtime": 1796082075.0099645,
-    "seen": 1796082172.6326692,
+    "mtime": 1796082172.3409786,
+    "seen": 1796082358.9771729,
     "ast_hash": "c94fdbe5e0dc9be3f3739ec168ddb796",
     "semantic_hash": ""
   },
@@ -2166,8 +2166,8 @@
     "semantic_hash": ""
   },
   "src/utils/generatePdfBudget.ts": {
-    "mtime": 1796082061.7635372,
-    "seen": 1796082172.6548622,
+    "mtime": 1796082172.6781816,
+    "seen": 1796082358.9943788,
     "ast_hash": "8f538b31fac8dace861ccb82cb808d00",
     "semantic_hash": ""
   },
@@ -2496,9 +2496,9 @@
     "semantic_hash": ""
   },
   "XANA_MEMORIA_SISTEMA.md": {
-    "mtime": 1796082096.6884766,
-    "seen": 1796082172.6714149,
-    "ast_hash": "a3ac4aa3f663a1294c5a3738bd8fc73a",
+    "mtime": 1796082286.7429686,
+    "seen": 1796082359.00598,
+    "ast_hash": "1bbc080919bf5ddb7a6e8a50e7be713f",
     "semantic_hash": ""
   },
   "docs/IMPGESV2_analysis.md": {

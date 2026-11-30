@@ -1,18 +1,18 @@
 # Graph Report - Sitio XignuX  (2026-11-30)
 
 ## Corpus Check
-- 472 files · ~795,210 words
+- 472 files · ~795,246 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 185 file(s) not represented in the graph (top: (none) 63, .css 49, .xml 10)
 - WARNING: 185 of 882 files seen (21%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 4232 nodes · 8590 edges · 290 communities (232 shown, 58 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 381 edges (avg confidence: 0.92)
+- 4232 nodes · 8591 edges · 290 communities (232 shown, 58 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 382 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c1da732e`
+- Built from commit: `d2944165`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -283,7 +283,7 @@
 - XpressViewer
 
 ## God Nodes (most connected - your core abstractions)
-1. `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` - 138 edges
+1. `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` - 139 edges
 2. `react` - 127 edges
 3. `Order` - 84 edges
 4. `Button()` - 70 edges
@@ -1257,16 +1257,16 @@ Nodes (3): XpressViewerModal(), XpressViewerModalProps, XpressViewer()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` connect `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` to `react`, `EditBatchModal.tsx`, `NuevoPedidoModal.tsx`, `workshopWorkers.ts`, `types/index.ts`, `stockForecast.ts`, `workshopAlerts.ts`, `workshopPet.ts`, `workshopEvents.ts`, `Order`, `WorkerCrew`, `calculateItemPriceDetailed`, `pricingEngine.ts`, `RedrawerStudio.tsx`, `🧠 XANA MEMORIA DEL SISTEMA - CONTEXTO MAESTRO DEL ECOSISTEMA LUXIUS`, `WorkshopCanvasPixi`, `🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias`, `NestingStudioModal.tsx`, `SnesEmulatorGame.tsx`, `system.db.ts`, `MovimientoStock`, `getMateriales`, `cache.ts`, `workshopSheets.ts`, `generateLabelPdf.ts`, `LuxiusApp`, `XpressViewer`, `ArcadeModal.tsx`, `scripts/sync_r2_to_drive.py`, `App.tsx`, `WorkshopDashboard.tsx`, `CalendarEventModal.tsx`, `10. 🔄 Migración Integral y Rescate de Datos: Neon -> Supabase (11/10/2026)`, `machines.db.ts`, `PrepressInspectorTab.tsx`, `UniversalFilePreview.tsx`, `WorkshopFx`, `SuiteCraft.tsx`, `fileMetadataParser.ts`, `ripLogReconcile.ts`, `Analytics.tsx`?**
-  _High betweenness centrality (0.110) - this node is a cross-community bridge._
-- **Are the 136 inferred relationships involving `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` (e.g. with `.init()` and `buscar_presupuesto_por_archivo()`) actually correct?**
-  _`6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` has 136 INFERRED edges - model-reasoned connections that need verification._
+  _High betweenness centrality (0.092) - this node is a cross-community bridge._
+- **Are the 137 inferred relationships involving `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` (e.g. with `.init()` and `buscar_presupuesto_por_archivo()`) actually correct?**
+  _`6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` has 137 INFERRED edges - model-reasoned connections that need verification._
 - **Should `react` be split into smaller, more focused modules?**
   _Cohesion score 0.08180708180708181 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `react` to `characters.ts`, `EditBatchModal.tsx`, `NuevoPedidoModal.tsx`, `ArkanoidGame.tsx`, `types/index.ts`, `stockForecast.ts`, `workshopAlerts.ts`, `XanaAssistant.tsx`, `workshopPet.ts`, `workshopSeason.ts`, `Order`, `MediaPlayer.tsx`, `RedrawerStudio.tsx`, `main.tsx`, `NestingStudioModal.tsx`, `SnesEmulatorGame.tsx`, `system.db.ts`, `TetrisGame.tsx`, `getMateriales`, `workshopSheets.ts`, `generateLabelPdf.ts`, `XpressViewer`, `PrintSheeterStudio.tsx`, `ArcadeModal.tsx`, `package.json`, `GameShell.tsx`, `App.tsx`, `WorkshopDashboard.tsx`, `SnesSaveStatesModal.tsx`, `CalendarEventModal.tsx`, `FloatingAlarm.tsx`, `PrepressInspectorTab.tsx`, `dependencies`, `saveOrden`, `UniversalFilePreview.tsx`, `SuiteCraft.tsx`, `ripLogReconcile.ts`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`, `Analytics.tsx`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Order` (e.g. with `Datos del plotter` and `10. 🔄 Migración Integral y Rescate de Datos: Neon -> Supabase (11/10/2026)`) actually correct?**
   _`Order` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `NuevoPedidoModal.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.050980392156862744 - nodes in this community are weakly interconnected._
-- **Why does `WorkshopCanvasPixi()` connect `workshopAlerts.ts` to `WorkerSnapshot`, `workshopPet.ts`, `workshopSeason.ts`, `workshopEvents.ts`, `WorkshopSky`, `WorkerCrew`, `WorkshopPet`, `WorkshopCanvasPixi`, `workshopAnimalSound.ts`, `getMateriales`, `workshopSheets.ts`, `App.tsx`, `WorkshopDashboard.tsx`, `workshopStationProps.ts`, `workshopSpriteOverrides.ts`, `workshopVoice.ts`, `machines.db.ts`, `workshopGuests.ts`, `WorkshopFx`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`?**
+- **Why does `send_orphan_batch_summary()` connect `scripts/sync_r2_to_drive.py` to `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`, `R2 to Drive/sync_r2_to_drive.py`?**
   _High betweenness centrality (0.025) - this node is a cross-community bridge._

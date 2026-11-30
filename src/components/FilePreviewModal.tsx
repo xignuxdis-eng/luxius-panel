@@ -133,14 +133,14 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                                     const orderPart = orderId ? `&orderId=${orderId}` : '';
                                     navigate(`/xpress-viewer?fileUrl=${encodeURIComponent(targetUrl)}&fileName=${encodeURIComponent(fileName)}${orderPart}&tab=suitecraft`);
                                 }}
-                                className="tool-btn"
+                                className="tool-btn tool-btn-suitecraft"
                                 title="Abrir y editar en SuiteCraft (Photocraft raster / Vectorcraft vectorial)"
-                                style={{ color: '#c084fc' }}
                             >
-                                <Palette size={16} />
+                                <Palette size={15} />
+                                <span>SuiteCraft</span>
                             </button>
                         )}
-                        <button type="button" onClick={onClose} title="Cerrar (Esc)" className="tool-btn close-btn">
+                        <button type="button" onClick={onClose} title="Cerrar (Esc)" aria-label="Cerrar previsualización" className="tool-btn close-btn">
                             <X size={18} />
                         </button>
                     </div>
@@ -191,7 +191,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                         )}
                         {colorMode && (
                             <div className="tech-chip">
-                                <strong>Modo Color:</strong> {colorMode}
+                                <strong>Color:</strong> {colorMode}
                             </div>
                         )}
                         {fileSize && (
@@ -200,38 +200,8 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                             </div>
                         )}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                        {(downloadUrl || imgSrc) && (
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    onClose();
-                                    const targetUrl = downloadUrl || imgSrc || '';
-                                    const orderPart = orderId ? `&orderId=${orderId}` : '';
-                                    navigate(`/xpress-viewer?fileUrl=${encodeURIComponent(targetUrl)}&fileName=${encodeURIComponent(fileName)}${orderPart}&tab=suitecraft`);
-                                }}
-                                style={{
-                                    background: 'linear-gradient(135deg, #8b5cf6, #6d28d9)',
-                                    color: '#fff',
-                                    border: 'none',
-                                    borderRadius: '6px',
-                                    padding: '5px 12px',
-                                    fontSize: '0.8rem',
-                                    fontWeight: 700,
-                                    cursor: 'pointer',
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    gap: '6px',
-                                    boxShadow: '0 2px 8px rgba(139, 92, 246, 0.4)'
-                                }}
-                                title="Abrir imagen en SuiteCraft (editor raster y vectorial)"
-                            >
-                                🎨 Abrir en SuiteCraft
-                            </button>
-                        )}
-                        <div className="preview-tip">
-                            💡 <em>Arrastrá para mover y usá la rueda del mouse para hacer zoom</em>
-                        </div>
+                    <div className="preview-tip">
+                        Rueda del mouse para zoom · Arrastrá con zoom activo
                     </div>
                 </div>
             </div>
