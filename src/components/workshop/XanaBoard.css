@@ -1,0 +1,325 @@
+.xana-board {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.xana-board-header {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.xana-board-count {
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+
+.xana-board-body {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+    min-height: 168px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.xana-board-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.xana-board-cat {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.3px;
+}
+
+.xana-board-clear-btn {
+    background: #0284c7;
+    color: #ffffff;
+    border: 1px solid #0369a1;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.xana-board-clear-btn:hover {
+    background: #0369a1;
+}
+
+.xana-board-clear-btn:active {
+    transform: scale(0.96);
+}
+
+.xana-board-tip {
+    transition: opacity 0.18s cubic-bezier(0.23, 1, 0.32, 1), transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.xana-board-tip-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    text-wrap: balance;
+}
+
+.xana-board-tip-text {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-wrap: pretty;
+}
+
+.xana-board-tip-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.xana-board-tip-link:hover {
+    text-decoration: underline;
+}
+
+.xana-board-controls {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.xana-board-btn {
+    background: var(--bg-main);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    font-family: inherit;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.xana-board-btn:hover {
+    border-color: var(--accent);
+}
+
+.xana-board-btn:active {
+    transform: scale(0.96);
+}
+
+.xana-board-btn-random {
+    flex: 1;
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+.xana-board-btn-random:hover {
+    filter: brightness(0.94);
+}
+
+.xana-board-empty {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 6px 0;
+}
+
+.xana-board-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 10px 12px;
+    background: var(--bg-main);
+}
+
+.xana-board-chip {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.xana-board-chip:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.xana-board-chip:active {
+    transform: scale(0.96);
+}
+
+.xana-board-chip.is-active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+}
+
+.xana-board-btn:focus-visible,
+.xana-board-chip:focus-visible,
+.xana-board-clear-btn:focus-visible,
+.xana-board-tip-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.xana-board-footer {
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg-card);
+}
+
+.xana-board-footer-filter {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Light mode contrast refinements */
+[data-theme='light'] .xana-board-tip-link,
+body.light-theme .xana-board-tip-link {
+    color: #0369a1;
+}
+
+[data-theme='light'] .xana-board-cat,
+body.light-theme .xana-board-cat {
+    color: #c2410c;
+}
+
+[data-theme='light'] .xana-board-btn-random,
+body.light-theme .xana-board-btn-random,
+[data-theme='light'] .xana-board-chip.is-active,
+body.light-theme .xana-board-chip.is-active {
+    background: #c2410c;
+    border-color: #9a3412;
+    color: #ffffff;
+}
+
+/* 16-Bit Pixel Theme Overrides */
+[data-theme='pixel'] .xana-board,
+body.pixel-theme .xana-board {
+    background: var(--pixel-bg-card);
+    border: 3px solid #000;
+    border-radius: 0;
+    font-family: var(--font-pixel-ui);
+    color: #e2e8f0;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='pixel'] .xana-board-header,
+body.pixel-theme .xana-board-header {
+    background: linear-gradient(90deg, #a78bfa, #f472b6);
+    color: #0b0620;
+    padding: 6px 8px;
+    border-bottom: 3px solid #000;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+[data-theme='pixel'] .xana-board-count,
+body.pixel-theme .xana-board-count {
+    font-size: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #0b0620;
+    border: none;
+    border-radius: 3px;
+}
+
+[data-theme='pixel'] .xana-board-body,
+body.pixel-theme .xana-board-body {
+    padding: 8px;
+    border-bottom: 2px solid #000;
+    background: #1e293b;
+}
+
+[data-theme='pixel'] .xana-board-tip-title,
+body.pixel-theme .xana-board-tip-title {
+    font-size: 12px;
+    color: #f8fafc;
+}
+
+[data-theme='pixel'] .xana-board-tip-text,
+body.pixel-theme .xana-board-tip-text {
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+[data-theme='pixel'] .xana-board-btn,
+body.pixel-theme .xana-board-btn,
+[data-theme='pixel'] .xana-board-chip,
+body.pixel-theme .xana-board-chip {
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 2px solid #000;
+    border-radius: 0;
+}
+
+[data-theme='pixel'] .xana-board-btn-random,
+body.pixel-theme .xana-board-btn-random {
+    background: #a78bfa;
+    color: #000;
+}
+
+[data-theme='pixel'] .xana-board-chip.is-active,
+body.pixel-theme .xana-board-chip.is-active {
+    background: var(--pixel-neon-cyan);
+    color: #000;
+}
+
+[data-theme='pixel'] .xana-board-chips,
+body.pixel-theme .xana-board-chips {
+    padding: 6px;
+    gap: 3px;
+    background: var(--pixel-bg-card);
+    border-bottom: 2px solid #000;
+}
+
+[data-theme='pixel'] .xana-board-footer,
+body.pixel-theme .xana-board-footer {
+    font-size: 9px;
+    color: #94a3b8;
+    background: var(--pixel-bg-card);
+    border-top: none;
+    padding: 4px 8px;
+}

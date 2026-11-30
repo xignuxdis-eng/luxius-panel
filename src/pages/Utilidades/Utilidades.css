@@ -2,7 +2,6 @@
     padding: 1.5rem 2rem 2.5rem;
     max-width: 1200px;
     margin: 0 auto;
-    animation: fadeIn 0.35s ease-out;
 }
 
 .utilidades-toolbar {
@@ -31,12 +30,23 @@
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .util-filter-btn:hover {
     color: var(--text-primary);
     border-color: #0284c7;
+}
+
+.util-filter-btn:active {
+    transform: scale(0.97);
+}
+
+.util-filter-btn:focus-visible,
+.utilidades-search:focus-visible,
+.resource-card:focus-visible {
+    outline: 2px solid #0284c7;
+    outline-offset: 2px;
 }
 
 .util-filter-btn.is-active {
@@ -70,7 +80,7 @@
     border-radius: 12px;
     padding: 1.1rem;
     box-shadow: var(--shadow-sm);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.18s cubic-bezier(0.23, 1, 0.32, 1);
     border: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -81,9 +91,12 @@
 }
 
 .resource-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
     border-color: #0284c7;
+}
+
+.resource-card:active {
+    transform: scale(0.985);
 }
 
 .resource-header {

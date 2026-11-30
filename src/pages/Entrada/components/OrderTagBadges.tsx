@@ -20,8 +20,9 @@ export function OrderTagBadges({ order, tagPopoverOrderId, setTagPopoverOrderId,
                     const tag = getOrderTag(tId);
                     if (!tag) return null;
                     return (
-                        <span
+                        <button
                             key={tId}
+                            type="button"
                             className="order-tag-badge"
                             style={{
                                 color: tag.color,
@@ -34,9 +35,9 @@ export function OrderTagBadges({ order, tagPopoverOrderId, setTagPopoverOrderId,
                                 setTagPopoverOrderId(isPopoverOpen ? null : orderKey);
                             }}
                         >
-                            <span className="tag-icon">{tag.icon}</span>
+                            <span className="tag-icon" aria-hidden="true">{tag.icon}</span>
                             <span className="tag-label">{tag.label}</span>
-                        </span>
+                        </button>
                     );
                 })}
                 <button
@@ -56,7 +57,7 @@ export function OrderTagBadges({ order, tagPopoverOrderId, setTagPopoverOrderId,
                 <div className="tag-picker-popover animate-fade-in" onClick={(e) => e.stopPropagation()}>
                     <div className="tag-picker-header">
                         <span>🏷️ Etiquetas ({order.ot || `OT-${order.id}`})</span>
-                        <button type="button" className="tag-picker-close" onClick={() => setTagPopoverOrderId(null)}>×</button>
+                        <button type="button" className="tag-picker-close" aria-label="Cerrar selector de etiquetas" onClick={() => setTagPopoverOrderId(null)}>×</button>
                     </div>
                     <div className="tag-picker-grid">
                         {PRESET_ORDER_TAGS.map((pt: OrderTagDef) => {

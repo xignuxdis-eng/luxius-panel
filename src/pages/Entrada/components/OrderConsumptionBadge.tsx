@@ -19,7 +19,7 @@ export function OrderConsumptionBadge({ order, consumption }: OrderConsumptionBa
                     <div className="special-lamination-val font-mono">
                         <span style={{ fontSize: '0.8rem' }}>⚡</span>
                         <span>{consumption.value.toFixed(2)}</span>
-                        <small style={{ color: 'var(--badge-purple-text)', fontWeight: 800 }}>ml</small>
+                        <small style={{ color: 'var(--badge-purple-color)', fontWeight: 800 }}>ml</small>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
                         {consumption.bobina && (
@@ -67,7 +67,7 @@ export function OrderConsumptionBadge({ order, consumption }: OrderConsumptionBa
                 <div className="special-lamination-val font-mono">
                     <span style={{ fontSize: '0.8rem' }}>⚡</span>
                     <span>{consumption.value.toFixed(2)}</span>
-                    <small style={{ color: 'var(--badge-purple-text)', fontWeight: 800 }}>{consumption.unit}</small>
+                    <small style={{ color: 'var(--badge-purple-color)', fontWeight: 800 }}>{consumption.unit}</small>
                 </div>
                 <span className="special-lamination-pill">
                     LAMINADO ESP.

@@ -38,6 +38,10 @@ export const getSuitecraftToolUrl = (toolId: CraftToolId): string => {
         return `./suitecraft/${toolId}/index.html`;
     }
 
+    if (import.meta.env.DEV) {
+        return `${window.location.origin}/suitecraft/${toolId}/index.html`;
+    }
+
     try {
         const basePath = window.location.pathname.replace(/\/[^/]*$/, '/');
         const resolved = new URL(`suitecraft/${toolId}/index.html`, `${window.location.origin}${basePath}`);

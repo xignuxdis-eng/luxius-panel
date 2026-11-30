@@ -697,22 +697,13 @@ function AccessLogFeedWidget() {
     }
 
     return (
-        <div
-            className="animate-slide-up"
-            style={{
-                marginTop: '1rem',
-                background: 'var(--bg-mid)',
-                borderRadius: '12px',
-                padding: '1.25rem',
-                border: '1px solid rgba(148, 163, 184, 0.14)',
-            }}
-        >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '12px' }}>
-                <h3 style={{ margin: 0, fontSize: '1rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span>🔐</span>
+        <div className="access-log-card">
+            <div className="access-log-header">
+                <h3 className="access-log-title">
+                    <span aria-hidden="true">🔐</span>
                     <span>Registro de Accesos al Sistema</span>
                 </h3>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <div className="access-log-controls">
                     {PERIOD_OPTIONS.map(opt => {
                         const active = period === opt.id
                         return (
@@ -720,16 +711,8 @@ function AccessLogFeedWidget() {
                                 key={opt.id}
                                 type="button"
                                 onClick={() => setPeriod(opt.id)}
-                                style={{
-                                    padding: '5px 10px',
-                                    borderRadius: '999px',
-                                    fontSize: '0.75rem',
-                                    fontWeight: 700,
-                                    cursor: 'pointer',
-                                    border: active ? '1px solid #38bdf8' : '1px solid rgba(148, 163, 184, 0.25)',
-                                    background: active ? 'rgba(56, 189, 248, 0.18)' : 'rgba(15, 23, 42, 0.45)',
-                                    color: active ? '#7dd3fc' : '#cbd5e1',
-                                }}
+                                className={`access-period-btn ${active ? 'is-active' : ''}`}
+                                aria-pressed={active}
                             >
                                 {opt.label}
                             </button>
@@ -739,102 +722,78 @@ function AccessLogFeedWidget() {
                         type="button"
                         onClick={() => setRefreshTick(t => t + 1)}
                         title="Actualizar registro de accesos"
-                        style={{
-                            padding: '5px 9px',
-                            borderRadius: '999px',
-                            fontSize: '0.75rem',
-                            cursor: 'pointer',
-                            border: '1px solid rgba(148, 163, 184, 0.25)',
-                            background: 'rgba(15, 23, 42, 0.45)',
-                            color: '#cbd5e1',
-                        }}
+                        aria-label="Actualizar registro de accesos"
+                        className="access-refresh-btn"
                     >
-                        🔄
+                        <span aria-hidden="true">🔄</span>
                     </button>
                 </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(115px, 1fr))', gap: '8px', marginBottom: '12px' }}>
-                <div style={{ background: 'rgba(15, 23, 42, 0.45)', borderRadius: '8px', padding: '8px 10px', border: '1px solid rgba(148,163,184,0.12)' }}>
-                    <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>Total Accesos</div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#f8fafc' }}>{data.total}</div>
+            <div className="access-stats-grid">
+                <div className="access-stat-card">
+                    <div className="access-stat-label">Total Accesos</div>
+                    <div className="access-stat-value">{data.total}</div>
                 </div>
-                <div style={{ background: 'rgba(16, 185, 129, 0.08)', borderRadius: '8px', padding: '8px 10px', border: '1px solid rgba(16,185,129,0.22)' }}>
-                    <div style={{ fontSize: '0.7rem', color: '#6ee7b7' }}>✅ Exitosos</div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#34d399' }}>{data.success_count}</div>
+                <div className="access-stat-card is-success">
+                    <div className="access-stat-label"><span aria-hidden="true">✅</span> Exitosos</div>
+                    <div className="access-stat-value">{data.success_count}</div>
                 </div>
-                <div style={{ background: 'rgba(239, 68, 68, 0.08)', borderRadius: '8px', padding: '8px 10px', border: '1px solid rgba(239,68,68,0.22)' }}>
-                    <div style={{ fontSize: '0.7rem', color: '#fca5a5' }}>🚫 Fallidos</div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#f87171' }}>{data.failure_count}</div>
+                <div className="access-stat-card is-failure">
+                    <div className="access-stat-label"><span aria-hidden="true">🚫</span> Fallidos</div>
+                    <div className="access-stat-value">{data.failure_count}</div>
                 </div>
-                <div style={{ background: 'rgba(56, 189, 248, 0.08)', borderRadius: '8px', padding: '8px 10px', border: '1px solid rgba(56,189,248,0.22)' }}>
-                    <div style={{ fontSize: '0.7rem', color: '#7dd3fc' }}>👥 Usuarios Únicos</div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#38bdf8' }}>{data.unique_users}</div>
+                <div className="access-stat-card is-info">
+                    <div className="access-stat-label"><span aria-hidden="true">👥</span> Usuarios Únicos</div>
+                    <div className="access-stat-value">{data.unique_users}</div>
                 </div>
             </div>
 
             {loading ? (
-                <div style={{ padding: '16px', textAlign: 'center', fontSize: '0.82rem', color: '#94a3b8' }}>
+                <div className="access-log-empty">
                     Cargando historial de accesos...
                 </div>
             ) : error ? (
-                <div style={{ padding: '12px', textAlign: 'center', fontSize: '0.82rem', color: '#fca5a5' }}>
+                <div className="access-log-error" role="alert">
                     {error}
                 </div>
             ) : data.logs.length === 0 ? (
-                <div style={{ padding: '16px', textAlign: 'center', fontSize: '0.82rem', color: '#94a3b8' }}>
+                <div className="access-log-empty">
                     Sin registros de acceso para este período.
                 </div>
             ) : (
-                <div style={{ maxHeight: '320px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '6px', paddingRight: '4px' }}>
+                <div className="access-log-list">
                     {data.logs.map(entry => {
                         const isSuccess = entry.action === 'LOGIN_SUCCESS'
                         return (
                             <div
                                 key={entry.id}
-                                style={{
-                                    display: 'flex',
-                                    justifyContent: 'space-between',
-                                    alignItems: 'center',
-                                    gap: '10px',
-                                    padding: '8px 10px',
-                                    borderRadius: '8px',
-                                    background: isSuccess ? 'rgba(15, 23, 42, 0.45)' : 'rgba(239, 68, 68, 0.08)',
-                                    border: isSuccess ? '1px solid rgba(148, 163, 184, 0.12)' : '1px solid rgba(239, 68, 68, 0.25)',
-                                    fontSize: '0.8rem',
-                                }}
+                                className={`access-log-row ${isSuccess ? 'is-success' : 'is-failure'}`}
                             >
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, flexWrap: 'wrap' }}>
-                                    <span style={{ fontWeight: 700, color: isSuccess ? '#34d399' : '#f87171', whiteSpace: 'nowrap' }}>
-                                        {isSuccess ? '✅ Ingreso' : '🚫 Fallido'}
+                                <div className="access-log-row-main">
+                                    <span className="access-log-status">
+                                        <span aria-hidden="true">{isSuccess ? '✅' : '🚫'}</span> {isSuccess ? 'Ingreso' : 'Fallido'}
                                     </span>
-                                    <span style={{ fontWeight: 600, color: '#f8fafc' }}>
+                                    <span className="access-log-name">
                                         {entry.nombre || entry.username || 'Desconocido'}
                                     </span>
                                     {entry.username && (
-                                        <span style={{ color: '#94a3b8' }}>@{entry.username}</span>
+                                        <span className="access-log-username">@{entry.username}</span>
                                     )}
                                     {entry.user_rol && (
-                                        <span style={{
-                                            fontSize: '0.7rem',
-                                            padding: '1px 6px',
-                                            borderRadius: '4px',
-                                            background: 'rgba(99, 102, 241, 0.2)',
-                                            color: '#c7d2fe',
-                                            fontWeight: 600,
-                                        }}>
+                                        <span className="access-role-badge">
                                             {entry.user_rol}
                                         </span>
                                     )}
                                     {!isSuccess && entry.details?.reason && (
-                                        <span style={{ fontSize: '0.72rem', color: '#fca5a5' }}>
+                                        <span className="access-log-reason">
                                             · {entry.details.reason}
                                         </span>
                                     )}
                                 </div>
-                                <div style={{ textAlign: 'right', flexShrink: 0, color: '#94a3b8', fontSize: '0.74rem' }}>
-                                    <div style={{ color: '#cbd5e1', fontWeight: 600 }}>{formatAccessTime(entry.created_at)}</div>
-                                    {entry.ip_address && <div>IP: {entry.ip_address}</div>}
+                                <div className="access-log-meta">
+                                    <div className="access-log-time">{formatAccessTime(entry.created_at)}</div>
+                                    {entry.ip_address && <div className="access-log-ip">IP: {entry.ip_address}</div>}
                                 </div>
                             </div>
                         )

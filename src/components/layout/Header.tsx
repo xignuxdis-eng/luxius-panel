@@ -95,11 +95,12 @@ export default function Header({ title, subtitle }: HeaderProps) {
             <div className="header-right">
                 {canViewAlerts && (
                     <button
+                        type="button"
                         className="header-action-btn header-stock-btn"
                         onClick={() => navigate('/stock')}
                         title={`${stockAlertCount} grupo(s) en riesgo de faltante de stock`}
                     >
-                        <span>🔔</span>
+                        <span aria-hidden="true">🔔</span>
                         <span>STOCK</span>
                         {stockAlertCount > 0 && (
                             <span className="header-stock-badge">
@@ -110,22 +111,24 @@ export default function Header({ title, subtitle }: HeaderProps) {
                 )}
 
                 <button
+                    type="button"
                     className="header-action-btn header-sync-btn"
                     onClick={handleQuickSync}
                     disabled={isSyncing}
                     title="Sincronizar datos de la base de datos y forzar actualización de versión"
                 >
-                    <span className={`header-sync-icon ${isSyncing ? 'spinning' : ''}`}>🔄</span>
+                    <span className={`header-sync-icon ${isSyncing ? 'spinning' : ''}`} aria-hidden="true">🔄</span>
                     <span>{isSyncing ? 'SINCRONIZANDO...' : 'SINCRONIZAR'}</span>
                 </button>
 
                 {user?.role !== 'cliente' && (
                     <button
+                        type="button"
                         className="header-action-btn header-arcade-btn"
                         onClick={() => setIsArcadeOpen(true)}
                         title="Abrir Arcade Center de Minijuegos"
                     >
-                        <span>🕹️</span>
+                        <span aria-hidden="true">🕹️</span>
                         <span>ARCADE</span>
                     </button>
                 )}
@@ -135,14 +138,20 @@ export default function Header({ title, subtitle }: HeaderProps) {
                     <span className="header-date">{dateString}</span>
                 </div>
 
-                <div className="header-user" onClick={() => setIsProfileOpen(true)} style={{ cursor: 'pointer' }}>
+                <button
+                    type="button"
+                    className="header-user"
+                    onClick={() => setIsProfileOpen(true)}
+                    aria-label="Abrir perfil de usuario"
+                    title="Abrir perfil de usuario"
+                >
                     <div className="header-avatar">
                         {avatarUrl ? (
-                            <img src={avatarUrl} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            <img src={avatarUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }} />
                         ) : null}
                     </div>
                     <span className="header-username">{user?.name || 'Usuario'}</span>
-                </div>
+                </button>
             </div>
 
             <PerfilModal isOpen={isProfileOpen} onClose={() => setIsProfileOpen(false)} />

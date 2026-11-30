@@ -23,10 +23,10 @@ export default function ABM() {
         return <Navigate to="/" replace />
     }
     return (
-        <div className="abm-page page animate-fade-in">
+        <div className="abm-page page">
             <Header title="Administración" subtitle="Gestión de entidades del sistema" />
 
-            <nav className="abm-tabs">
+            <nav className="abm-tabs" aria-label="Secciones de administración">
                 <NavLink to="/abm/tarifas" className={({ isActive }) => `tab-link ${isActive ? 'active' : ''}`}>Tarifas Xignux</NavLink>
                 <NavLink to="/abm/clientes" className={({ isActive }) => `tab-link ${isActive ? 'active' : ''}`}>Clientes</NavLink>
                 <NavLink to="/abm/servicios" className={({ isActive }) => `tab-link ${isActive ? 'active' : ''}`}>Servicios</NavLink>

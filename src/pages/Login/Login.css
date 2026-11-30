@@ -1,10 +1,11 @@
 .login-page {
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    overflow: hidden;
+    overflow-x: hidden;
+    background: var(--bg-main);
 }
 
 .login-background {
@@ -16,10 +17,7 @@
 .login-gradient {
     position: absolute;
     inset: 0;
-    background:
-        radial-gradient(circle at 20% 80%, rgba(255, 107, 0, 0.15), transparent 40%),
-        radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.1), transparent 40%),
-        var(--bg-main);
+    background: var(--bg-main);
 }
 
 .login-container {
@@ -32,13 +30,10 @@
 
 .login-card {
     background: var(--bg-card);
-    -webkit-backdrop-filter: var(--glass);
-    backdrop-filter: var(--glass);
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
-    padding: 40px;
-    box-shadow: var(--shadow-lg);
-    animation: fadeIn 0.6s ease;
+    padding: 36px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .login-header {
@@ -112,8 +107,17 @@
 }
 
 .form-group input {
-    padding: 14px 16px;
-    font-size: 15px;
+    padding: 12px 14px;
+    min-height: 48px;
+    font-size: max(1rem, 1em);
+}
+
+.form-group input:focus-visible,
+.password-toggle-btn:focus-visible,
+.login-button:focus-visible,
+.demo-login-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .form-error {
@@ -133,12 +137,13 @@
 
 .login-button {
     padding: 14px 24px;
-    background: linear-gradient(135deg, #c2410c, #9a3412);
+    background: #c2410c;
+    border: 1px solid #9a3412;
     color: #ffffff;
     font-size: 16px;
     font-weight: 600;
     border-radius: var(--radius-md);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    transition: transform 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -146,9 +151,11 @@
 }
 
 .login-button:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
-    filter: brightness(1.08);
+    background: #9a3412;
+}
+
+.login-button:active:not(:disabled) {
+    transform: scale(0.98);
 }
 
 .login-button:disabled {
@@ -169,23 +176,30 @@
 
 .password-toggle-btn {
     position: absolute;
-    right: 8px;
+    right: 4px;
     background: none;
     border: none;
     cursor: pointer;
-    font-size: 1.15rem;
+    color: var(--text-secondary);
+    min-width: 40px;
+    min-height: 40px;
     padding: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
     opacity: 0.85;
-    transition: opacity 0.2s;
+    transition: opacity 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
     user-select: none;
     border-radius: 6px;
 }
 
 .password-toggle-btn:hover {
     opacity: 1;
+    color: var(--text-main);
+}
+
+.password-toggle-btn:active {
+    transform: scale(0.94);
 }
 
 .demo-login-wrap {
@@ -195,6 +209,7 @@
 
 .demo-login-button {
     width: 100%;
+    min-height: 44px;
     padding: 10px 14px;
     background-color: rgba(56, 189, 248, 0.1);
     border: 1px solid rgba(56, 189, 248, 0.35);
@@ -207,12 +222,16 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .demo-login-button:hover:not(:disabled) {
     background-color: rgba(56, 189, 248, 0.18);
     border-color: rgba(56, 189, 248, 0.6);
+}
+
+.demo-login-button:active:not(:disabled) {
+    transform: scale(0.98);
 }
 
 [data-theme='light'] .demo-login-button,
@@ -271,10 +290,14 @@ body.light-theme .waking-server-banner {
 
 @media (prefers-reduced-motion: reduce) {
     .login-card,
-    .loading-spinner {
+    .loading-spinner,
+    .status-indicator-dot.checking {
         animation: none;
     }
-    .login-button {
+    .login-button,
+    .demo-login-button,
+    .password-toggle-btn,
+    .server-opt-btn {
         transition: none;
     }
 }
@@ -399,22 +422,18 @@ body.pixel-theme .login-button {
 
 .status-indicator-dot.online {
     background: #10b981;
-    box-shadow: 0 0 8px #10b981;
 }
 
 .status-indicator-dot.checking {
     background: #3b82f6;
-    animation: pulse 1s infinite alternate;
 }
 
 .status-indicator-dot.sleeping {
     background: #f59e0b;
-    box-shadow: 0 0 8px #f59e0b;
 }
 
 .status-indicator-dot.offline {
     background: #ef4444;
-    box-shadow: 0 0 8px #ef4444;
 }
 
 .server-text-main {
@@ -463,9 +482,7 @@ body.pixel-theme .login-button {
 .server-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.75);
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.78);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -506,7 +523,11 @@ body.pixel-theme .login-button {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    transition: all 0.2s;
+    transition: border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.server-opt-btn:active {
+    transform: scale(0.985);
 }
 
 .server-opt-btn:hover, .server-opt-btn.active {

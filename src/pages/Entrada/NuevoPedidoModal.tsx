@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
+import { CloudDownload } from 'lucide-react'
 import Modal from '@components/ui/Modal'
 import Button from '@components/ui/Button'
 import { UniversalFilePreview } from '@components/UniversalFilePreview'
@@ -2411,11 +2412,11 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
                                                 )}
                                                 {isCloudImporting && cloudImportStatus && (
                                                     <div style={{ marginTop: '8px', fontSize: '0.85rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', background: 'rgba(37,99,235,0.1)', padding: '6px 12px', borderRadius: '4px' }}>
-                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                                            <div className="spinner" style={{ width: '14px', height: '14px', border: '2px solid var(--accent)', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
-                                                            {cloudImportStatus}
+                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                                                            <CloudDownload size={16} aria-hidden="true" className="cloud-import-icon" style={{ flexShrink: 0 }} />
+                                                            <span style={{ overflowWrap: 'anywhere' }}>{cloudImportStatus}</span>
                                                         </div>
-                                                        <button type="button" onClick={handleCancelCloudImport} style={{ background: '#ef4444', color: '#fff', border: 'none', borderRadius: '4px', padding: '2px 8px', fontSize: '0.75rem', cursor: 'pointer', fontWeight: 600 }}>
+                                                        <button type="button" onClick={handleCancelCloudImport} style={{ background: '#ef4444', color: '#fff', border: 'none', borderRadius: '4px', padding: '2px 8px', fontSize: '0.75rem', cursor: 'pointer', fontWeight: 600, flexShrink: 0 }}>
                                                             Cancelar
                                                         </button>
                                                     </div>
@@ -2868,11 +2869,11 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
                                                 )}
                                                 {isCloudImporting && cloudImportStatus && (
                                                     <div style={{ marginTop: '10px', fontSize: '0.9rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', background: 'rgba(37,99,235,0.1)', padding: '8px 12px', borderRadius: '6px' }}>
-                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                                            <div className="spinner" style={{ width: '16px', height: '16px', border: '2px solid var(--accent)', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
-                                                            {cloudImportStatus}
+                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                                                            <CloudDownload size={18} aria-hidden="true" className="cloud-import-icon" style={{ flexShrink: 0 }} />
+                                                            <span style={{ overflowWrap: 'anywhere' }}>{cloudImportStatus}</span>
                                                         </div>
-                                                        <button type="button" onClick={handleCancelCloudImport} style={{ background: '#ef4444', color: '#fff', border: 'none', borderRadius: '4px', padding: '4px 10px', fontSize: '0.8rem', cursor: 'pointer', fontWeight: 600 }}>
+                                                        <button type="button" onClick={handleCancelCloudImport} style={{ background: '#ef4444', color: '#fff', border: 'none', borderRadius: '4px', padding: '4px 10px', fontSize: '0.8rem', cursor: 'pointer', fontWeight: 600, flexShrink: 0 }}>
                                                             Cancelar
                                                         </button>
                                                     </div>
@@ -3512,11 +3513,11 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
                                                     )}
                                                     {isCloudImporting && cloudImportStatus && (
                                                         <div style={{ marginTop: '6px', fontSize: '0.75rem', color: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', background: 'rgba(37,99,235,0.1)', padding: '4px 8px', borderRadius: '4px' }}>
-                                                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                                                <div className="spinner" style={{ width: '12px', height: '12px', border: '2px solid var(--accent)', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
-                                                                {cloudImportStatus}
+                                                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+                                                                <CloudDownload size={14} aria-hidden="true" className="cloud-import-icon" style={{ flexShrink: 0 }} />
+                                                                <span style={{ overflowWrap: 'anywhere' }}>{cloudImportStatus}</span>
                                                             </div>
-                                                            <button type="button" onClick={handleCancelCloudImport} style={{ background: '#ef4444', color: '#fff', border: 'none', borderRadius: '4px', padding: '2px 6px', fontSize: '0.7rem', cursor: 'pointer', fontWeight: 600 }}>
+                                                            <button type="button" onClick={handleCancelCloudImport} style={{ background: '#ef4444', color: '#fff', border: 'none', borderRadius: '4px', padding: '2px 6px', fontSize: '0.7rem', cursor: 'pointer', fontWeight: 600, flexShrink: 0 }}>
                                                                 Cancelar
                                                             </button>
                                                         </div>

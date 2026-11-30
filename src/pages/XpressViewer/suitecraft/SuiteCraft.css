@@ -18,8 +18,8 @@
 
 .suitecraft-root:fullscreen,
 .suitecraft-root.is-fullscreen {
-    height: 100vh;
-    width: 100vw;
+    height: 100dvh;
+    width: 100dvw;
     background: #05070b;
 }
 
@@ -34,9 +34,8 @@
     align-items: center;
     gap: 12px;
     padding: 0 10px 0 12px;
-    background: linear-gradient(180deg, #131c2e 0%, #0b0f16 100%);
+    background: #0d1322;
     border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
 }
 
 .suitecraft-brand {

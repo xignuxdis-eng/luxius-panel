@@ -385,7 +385,9 @@ def update_tool(tool_name, release_info):
         shutil.copytree(dest_dir, backup_dir)
 
     try:
-        # Extraer
+        # Limpiar versión previa (ya respaldada en backup_dir) y extraer
+        if os.path.exists(dest_dir):
+            shutil.rmtree(dest_dir)
         with zipfile.ZipFile(tmp_zip, 'r') as zip_ref:
             zip_ref.extractall(dest_dir)
 

@@ -38,21 +38,23 @@ export function EntradaToolbar({
     return (
         <>
             {/* ACTION BAR */}
-            <div className="filters-bar animate-slide-down" style={{ flexDirection: 'column', gap: '8px' }}>
+            <div className="filters-bar" style={{ flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', gap: '12px', flexWrap: 'wrap' }}>
                     <div className="filter-group">
-                        <div className="search-wrapper">
+                        <search className="search-wrapper">
                             <input
-                                type="text"
+                                type="search"
                                 placeholder="Buscar por Cliente, OT, ID, Etiqueta..."
+                                aria-label="Buscar por Cliente, OT, ID o Etiqueta"
                                 className="search-input"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                             />
-                        </div>
+                        </search>
 
                         <select
                             className="filter-select"
+                            aria-label="Filtrar por estado"
                             value={statusFilter}
                             onChange={(e) => {
                                 const val = e.target.value;
@@ -88,7 +90,7 @@ export function EntradaToolbar({
                                 <strong>{displayedTotals.ml.toFixed(2)}</strong> <small>ml</small>
                             </span>
                         </div>
-                        <Button variant="primary" onClick={onNewOrder} size="sm" className="btn-glow">
+                        <Button variant="primary" onClick={onNewOrder} size="sm">
                             + Nuevo Pedido
                         </Button>
                     </div>
@@ -99,9 +101,10 @@ export function EntradaToolbar({
                     <button
                         type="button"
                         className={`tag-chip ${tagFilter === '' ? 'is-active' : ''}`}
+                        aria-pressed={tagFilter === ''}
                         onClick={() => setTagFilter('')}
                     >
-                        🏷️ Todas ({orders.length})
+                        <span aria-hidden="true">🏷️</span> Todas ({orders.length})
                     </button>
                     {PRESET_ORDER_TAGS.map((tag: OrderTagDef) => {
                         const count = orders.filter(o => o.tags && o.tags.includes(tag.id)).length;
@@ -111,10 +114,11 @@ export function EntradaToolbar({
                                 key={tag.id}
                                 type="button"
                                 className={`tag-chip ${isActive ? 'is-active' : ''}`}
+                                aria-pressed={isActive}
                                 style={isActive ? { background: tag.bgColor, borderColor: tag.color, color: tag.color } : {}}
                                 onClick={() => setTagFilter(isActive ? '' : tag.id)}
                             >
-                                <span>{tag.icon}</span> {tag.label} {count > 0 && <span style={{ opacity: 0.85, fontSize: '0.65rem' }}>({count})</span>}
+                                <span aria-hidden="true">{tag.icon}</span> {tag.label} {count > 0 && <span style={{ opacity: 0.85, fontSize: '0.65rem' }}>({count})</span>}
                             </button>
                         );
                     })}
@@ -124,6 +128,8 @@ export function EntradaToolbar({
             {/* VIEW TABS */}
             <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
                 <button
+                    type="button"
+                    aria-pressed={viewTab === 'active'}
                     onClick={() => {
                         setViewTab('active');
                         if (statusFilter === 'entregado') setStatusFilter('');
@@ -133,12 +139,14 @@ export function EntradaToolbar({
                         fontWeight: viewTab === 'active' ? '700' : '400',
                         background: viewTab === 'active' ? 'var(--primary-color)' : 'var(--bg-tertiary)',
                         color: viewTab === 'active' ? '#fff' : 'var(--text-secondary)',
-                        transition: 'all 0.2s ease'
+                        transition: 'background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1)'
                     }}
                 >
-                    📋 OTs Activas ({baseOrders.filter(o => !['entregado', 'finalizado', 'eliminado'].includes(o.status)).length})
+                    <span aria-hidden="true">📋</span> OTs Activas ({baseOrders.filter(o => !['entregado', 'finalizado', 'eliminado'].includes(o.status)).length})
                 </button>
                 <button
+                    type="button"
+                    aria-pressed={viewTab === 'history'}
                     onClick={() => {
                         setViewTab('history');
                         if (statusFilter === 'orden' || statusFilter === 'preorden') setStatusFilter('');
@@ -148,12 +156,14 @@ export function EntradaToolbar({
                         fontWeight: viewTab === 'history' ? '700' : '400',
                         background: viewTab === 'history' ? 'var(--primary-color)' : 'var(--bg-tertiary)',
                         color: viewTab === 'history' ? '#fff' : 'var(--text-secondary)',
-                        transition: 'all 0.2s ease'
+                        transition: 'background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1)'
                     }}
                 >
-                    📜 Historial ({baseOrders.filter(o => ['impreso', 'entregado', 'finalizado', 'completo'].includes(o.status)).length})
+                    <span aria-hidden="true">📜</span> Historial ({baseOrders.filter(o => ['impreso', 'entregado', 'finalizado', 'completo'].includes(o.status)).length})
                 </button>
                 <button
+                    type="button"
+                    aria-pressed={viewTab === 'trash'}
                     onClick={() => {
                         setViewTab('trash');
                         setStatusFilter('');
@@ -163,10 +173,10 @@ export function EntradaToolbar({
                         fontWeight: viewTab === 'trash' ? '700' : '400',
                         background: viewTab === 'trash' ? '#475569' : 'var(--bg-tertiary)',
                         color: viewTab === 'trash' ? '#fff' : 'var(--text-secondary)',
-                        transition: 'all 0.2s ease'
+                        transition: 'background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1)'
                     }}
                 >
-                    🗑️ Papelera ({baseOrders.filter(o => o.status === 'eliminado').length})
+                    <span aria-hidden="true">🗑️</span> Papelera ({baseOrders.filter(o => o.status === 'eliminado').length})
                 </button>
             </div>
         </>

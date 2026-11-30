@@ -481,7 +481,7 @@ export default function Impresion() {
 
                     {/* Máquinas Estáticas Registradas */}
                     {maquinas.map((m) => (
-                        <div key={m.id} className="machine-badge animate-fade-in">
+                        <div key={m.id} className="machine-badge">
                             <span className={`status-indicator ${m.habilitada ? 'online' : 'offline'}`} />
                             <div className="machine-info">
                                 <span className="m-name">{m.categoria === 'corte' ? '📐' : '🖨️'} {m.nombre}</span>
@@ -494,16 +494,20 @@ export default function Impresion() {
 
             {/* Barra de búsqueda y herramientas de taller */}
             <div className="filters-bar" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', marginBottom: '14px' }}>
-                <input
-                    className="input-field"
-                    type="text"
-                    placeholder="Buscar por Cliente, OT, Material, Lote..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    style={{ flex: '1 1 240px', maxWidth: '360px' }}
-                />
+                <search style={{ flex: '1 1 240px', maxWidth: '360px' }}>
+                    <input
+                        className="input-field"
+                        type="search"
+                        aria-label="Buscar por Cliente, OT, Material o Lote"
+                        placeholder="Buscar por Cliente, OT, Material, Lote..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        style={{ width: '100%' }}
+                    />
+                </search>
                 <select
                     className="input-field"
+                    aria-label="Filtrar por Material"
                     value={materialFilter}
                     onChange={(e) => setMaterialFilter(e.target.value)}
                     title="Filtrar por Material"
@@ -515,6 +519,7 @@ export default function Impresion() {
                 </select>
                 <select
                     className="input-field"
+                    aria-label="Filtrar por Plotter"
                     value={plotterFilter}
                     onChange={(e) => setPlotterFilter(e.target.value as '' | 'rs640' | 'soljet')}
                     title="Filtrar por Plotter"
@@ -525,6 +530,7 @@ export default function Impresion() {
                 </select>
                 <select
                     className="input-field"
+                    aria-label="Filtrar por Corte"
                     value={corteFilter}
                     onChange={(e) => setCorteFilter(e.target.value as '' | 'con_corte' | 'sin_corte')}
                     title="Filtrar por Corte"
@@ -583,7 +589,7 @@ export default function Impresion() {
                 </div>
             )}
 
-            <div className="orders-table-container animate-fade-in">
+            <div className="orders-table-container" tabIndex={0} role="region" aria-label="Cola de impresión">
                 {loading ? (
                     <div className="loading-state">Cargando...</div>
                 ) : groupedOrders.length === 0 ? (
@@ -595,6 +601,7 @@ export default function Impresion() {
                                 <th style={{ width: '42px', textAlign: 'center' }}>
                                     <input
                                         type="checkbox"
+                                        aria-label="Seleccionar todas las órdenes"
                                         checked={displayedOrders.length > 0 && displayedOrders.every(o => selectedIds.has(String(o.id || o.ot)))}
                                         onChange={() => {
                                             if (displayedOrders.every(o => selectedIds.has(String(o.id || o.ot)))) {

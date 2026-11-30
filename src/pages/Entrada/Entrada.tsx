@@ -776,7 +776,7 @@ export default function Entrada() {
                     </span>
                 </div>
             )}
-            <div className="orders-table-container glass-panel animate-fade-in" style={{ animationDelay: '0.1s' }}>
+            <div className="orders-table-container" tabIndex={0} role="region" aria-label="Listado de órdenes">
                 {loading ? (
                     <div className="loading-state">
                         <div className="spinner"></div>
@@ -789,6 +789,7 @@ export default function Entrada() {
                                 <th style={{ width: '42px', textAlign: 'center' }}>
                                     <input
                                         type="checkbox"
+                                        aria-label="Seleccionar todas las órdenes"
                                         checked={displayedOrders.length > 0 && selectedIds.size === displayedOrders.length}
                                         onChange={toggleSelectAll}
                                         style={{ accentColor: 'var(--primary-color)', cursor: 'pointer', transform: 'scale(1.2)' }}

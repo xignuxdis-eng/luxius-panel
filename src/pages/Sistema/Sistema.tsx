@@ -299,10 +299,10 @@ function UtilidadesDB() {
 
 export default function Sistema() {
     return (
-        <div className="sistema-page page animate-fade-in">
+        <div className="sistema-page page">
             <Header title="Configuración de Sistema" subtitle="Administración avanzada y mantenimiento" />
 
-            <nav className="abm-tabs">
+            <nav className="abm-tabs" aria-label="Configuración del sistema">
                 <NavLink to="/sistema/onboarding" className={({ isActive }) => `tab-link ${isActive ? 'active' : ''}`}>🏢 Configuración Taller</NavLink>
                 <NavLink to="/sistema/usuarios" className={({ isActive }) => `tab-link ${isActive ? 'active' : ''}`}>Usuarios</NavLink>
                 <NavLink to="/sistema/permisos" className={({ isActive }) => `tab-link ${isActive ? 'active' : ''}`}>Permisos</NavLink>

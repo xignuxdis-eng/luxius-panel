@@ -45,13 +45,13 @@ export function FloatingBatchDock({
     if (selectedIds.size === 0) return null;
 
     return (
-        <div className="batch-actions-dock glass-panel">
+        <div className="batch-actions-dock">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'nowrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <span style={{ fontWeight: 800, color: 'var(--primary-color)', whiteSpace: 'nowrap' }}>{selectedIds.size} seleccionados</span>
-                    <Button variant="ghost" size="sm" onClick={() => setSelectedIds(new Set())} style={{ fontSize: '0.8rem', padding: '2px 8px' }}>✕</Button>
+                    <span style={{ fontWeight: 800, color: 'var(--primary-color)', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{selectedIds.size} seleccionados</span>
+                    <Button variant="ghost" size="sm" onClick={() => setSelectedIds(new Set())} aria-label="Limpiar selección" style={{ fontSize: '0.8rem', padding: '2px 8px' }}>✕</Button>
                 </div>
-                <div style={{ fontSize: '0.82rem', color: 'var(--text-color)', display: 'flex', gap: '0.75rem', borderLeft: '1px solid var(--border-color)', paddingLeft: '0.75rem', whiteSpace: 'nowrap', alignItems: 'center' }}>
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-color)', display: 'flex', gap: '0.75rem', borderLeft: '1px solid var(--border-color)', paddingLeft: '0.75rem', whiteSpace: 'nowrap', alignItems: 'center', fontVariantNumeric: 'tabular-nums' }}>
                     {selectedTotals.m2 > 0 && <span>m²: <strong>{selectedTotals.m2.toFixed(2)}</strong></span>}
                     {selectedTotals.ml > 0 && <span>ml: <strong>{selectedTotals.ml.toFixed(2)}</strong></span>}
                     {isAdmin && (
@@ -68,7 +68,6 @@ export function FloatingBatchDock({
                                 color: '#fbbf24',
                                 background: 'rgba(245, 158, 11, 0.22)',
                                 border: '1px solid rgba(245, 158, 11, 0.6)',
-                                boxShadow: '0 0 10px rgba(245, 158, 11, 0.3)',
                                 padding: '2px 8px',
                                 borderRadius: '12px',
                                 whiteSpace: 'nowrap',
@@ -78,7 +77,7 @@ export function FloatingBatchDock({
                             }}
                             title={`💡 ${vehicularSuggestion.message}\n${vehicularSuggestion.benefitText}\nClic para anidar únicamente los ${vehicularSuggestion.items.length} paños sugeridos.`}
                         >
-                            💡 Sugerencia: Anidar {vehicularSuggestion.items.length} paños ({vehicularSuggestion.totalLinearMeters.toFixed(2)} ml)
+                            <span aria-hidden="true">💡</span> Sugerencia: Anidar {vehicularSuggestion.items.length} paños ({vehicularSuggestion.totalLinearMeters.toFixed(2)} ml)
                         </button>
                     )}
                 </div>

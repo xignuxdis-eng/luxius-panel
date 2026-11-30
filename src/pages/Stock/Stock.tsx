@@ -599,23 +599,25 @@ export default function Stock() {
     const outCount = materiales.filter(m => (m.stockActual || 0) <= 0).length
 
     return (
-        <div className="stock-page page animate-fade-in">
+        <div className="stock-page page">
             <Header title="Gestión de Stock" subtitle="Control de inventario de materiales" />
 
             <div className="stock-controls">
-                <div className="search-bar">
-                    <span className="search-icon">🔍</span>
+                <search className="search-bar">
+                    <span className="search-icon" aria-hidden="true">🔍</span>
                     <input
-                        type="text"
+                        type="search"
+                        aria-label="Buscar material"
                         placeholder="Buscar material..."
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
                     />
-                </div>
+                </search>
                 <div className="stock-stats">
                     <button 
+                        type="button"
                         className="stat-pill" 
-                        style={{ cursor: 'pointer', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', gap: '6px' }}
+                        style={{ cursor: 'pointer', background: 'var(--bg-main)', border: '1px solid var(--border)', color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}
                         onClick={handleManualRefresh}
                         disabled={isRefreshing}
                         title="Sincronizar stock con la base de datos"

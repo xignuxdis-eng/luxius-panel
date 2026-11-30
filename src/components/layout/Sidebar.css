@@ -5,12 +5,12 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    height: 100vh;
+    height: 100dvh;
     position: sticky;
     top: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), padding 0.25s ease;
+    transition: width 0.22s cubic-bezier(0.23, 1, 0.32, 1), padding 0.22s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .sidebar.collapsed {
@@ -32,12 +32,12 @@
     color: var(--text-muted);
     font-size: 10px;
     cursor: pointer;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
     margin-left: auto;
 }
 
@@ -45,6 +45,10 @@
     background: rgba(255, 107, 0, 0.15);
     color: var(--accent);
     border-color: var(--accent);
+}
+
+.sidebar-collapse-btn:active {
+    transform: scale(0.92);
 }
 
 .sidebar.collapsed .sidebar-header {
@@ -134,7 +138,6 @@
 .logo-icon {
     font-size: 42px;
     color: var(--accent);
-    filter: drop-shadow(0 0 16px var(--accent-glow));
 }
 
 .logo-text {
@@ -143,7 +146,6 @@
     font-weight: 900;
     letter-spacing: -1.5px;
     color: var(--text-primary);
-    text-shadow: 0 0 25px rgba(255, 107, 0, 0.2);
 }
 
 .logo-subtitle {
@@ -182,7 +184,7 @@
     text-decoration: none;
     font-weight: 500;
     font-size: 15px;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .nav-item:hover {
@@ -190,9 +192,24 @@
     color: var(--text-primary);
 }
 
-.nav-item.active {
+.nav-item:active {
+    transform: scale(0.985);
+}
+
+.nav-item.active,
+.nav-item[aria-current="page"] {
     background-color: rgba(255, 107, 0, 0.12);
     color: var(--accent);
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.nav-item:focus-visible,
+.sidebar-collapse-btn:focus-visible,
+.sidebar-close-btn:focus-visible,
+.logout-btn:focus-visible,
+.sidebar-arcade-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .nav-icon {
@@ -316,7 +333,7 @@
 
     .sidebar.open {
         transform: translateX(0);
-        box-shadow: 12px 0 40px rgba(0, 0, 0, 0.75);
+        box-shadow: 4px 0 18px rgba(0, 0, 0, 0.38);
     }
 
     .sidebar-header {

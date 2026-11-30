@@ -39,6 +39,16 @@ export default function MainLayout({ children }: MainLayoutProps) {
         setIsSidebarOpen(false)
     }, [location.pathname])
 
+    // Close mobile drawer on Escape
+    useEffect(() => {
+        if (!isSidebarOpen) return
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsSidebarOpen(false)
+        }
+        document.addEventListener('keydown', handleKeyDown)
+        return () => document.removeEventListener('keydown', handleKeyDown)
+    }, [isSidebarOpen])
+
     // FAB actions for desktop & mobile — dispatch clicks to toggle widgets
     const fabActions = [
         {
@@ -100,8 +110,9 @@ export default function MainLayout({ children }: MainLayoutProps) {
                     onClick={() => setIsSidebarOpen(prev => !prev)}
                     aria-label="Abrir menú de navegación"
                     aria-expanded={isSidebarOpen}
+                    aria-controls="main-sidebar"
                 >
-                    <span className="hamburger-icon">☰</span>
+                    <span className="hamburger-icon" aria-hidden="true">☰</span>
                 </button>
                 <div className="mobile-topbar-brand">
                     <span className="mobile-topbar-icon">✦</span>

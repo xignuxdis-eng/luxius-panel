@@ -104,46 +104,56 @@ export const XpressViewer: React.FC<XpressViewerProps> = ({
                     <span className="xpress-brand-title">LuXius Studio</span>
                 </div>
 
-                <div className="xpress-nav-tabs">
+                <div className="xpress-nav-tabs" role="tablist" aria-label="Herramientas de LuXius Studio">
                     <button 
                         type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'viewer'}
                         className={`xpress-nav-tab ${activeTab === 'viewer' ? 'active' : ''}`}
                         onClick={() => handleTabChange('viewer')}
                     >
-                        👁️ Visor & Medición
+                        <span aria-hidden="true">👁️</span> Visor & Medición
                     </button>
                     <button 
                         type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'redrawer'}
                         className={`xpress-nav-tab ${activeTab === 'redrawer' ? 'active' : ''}`}
                         onClick={() => handleTabChange('redrawer')}
                     >
-                        ✏️ Redrawer & Vectorizador
+                        <span aria-hidden="true">✏️</span> Redrawer & Vectorizador
                         <span className="xpress-tab-pill">VECTOR</span>
                     </button>
                     <button 
                         type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'printsheeter'}
                         className={`xpress-nav-tab ${activeTab === 'printsheeter' ? 'active' : ''}`}
                         onClick={() => handleTabChange('printsheeter')}
                     >
-                        🧩 Mosaicos & Nesting HD
+                        <span aria-hidden="true">🧩</span> Mosaicos & Nesting HD
                         <span className="xpress-tab-pill" style={{ background: '#0284c7', color: '#fff' }}>PRINT SHEETER</span>
                     </button>
                     <button 
                         type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'photocraft'}
                         className={`xpress-nav-tab ${activeTab === 'photocraft' ? 'active' : ''}`}
                         onClick={() => handleTabChange('photocraft')}
                         title="PhotoCraft — Editor ráster y retoque de imágenes (Storytold)"
                     >
-                        🖼️ PhotoCraft
+                        <span aria-hidden="true">🖼️</span> PhotoCraft
                         <span className="xpress-tab-pill" style={{ background: '#db2777', color: '#fff' }}>RÁSTER</span>
                     </button>
                     <button 
                         type="button"
+                        role="tab"
+                        aria-selected={activeTab === 'vectorcraft'}
                         className={`xpress-nav-tab ${activeTab === 'vectorcraft' ? 'active' : ''}`}
                         onClick={() => handleTabChange('vectorcraft')}
                         title="VectorCraft — Editor vectorial, curvas Bézier y SVG (Storytold)"
                     >
-                        ✒️ VectorCraft
+                        <span aria-hidden="true">✒️</span> VectorCraft
                         <span className="xpress-tab-pill" style={{ background: '#0891b2', color: '#fff' }}>VECTOR</span>
                     </button>
                 </div>

@@ -1,9 +1,5 @@
 @import '../../styles/pages.css';
 
-.dashboard {
-    animation: fadeIn 0.5s ease;
-}
-
 .dashboard-topbar {
     display: flex;
     justify-content: space-between;
@@ -64,6 +60,18 @@
     color: var(--text-primary);
 }
 
+.dashboard-briefing-btn:active,
+.dashboard-mode-btn:active {
+    transform: scale(0.97);
+}
+
+.dashboard-briefing-btn:focus-visible,
+.dashboard-mode-btn:focus-visible,
+.stat-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 .dashboard-mode-btn.is-active {
     background-color: #0284c7;
     color: #ffffff;
@@ -90,21 +98,19 @@
 
 .stat-card {
     background: var(--bg-card);
-    backdrop-filter: var(--glass);
     border: 1px solid var(--border);
     padding: 16px;
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
-    transition: all 0.3s ease;
+    transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.18s cubic-bezier(0.23, 1, 0.32, 1);
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
 .stat-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent-glow);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--accent);
 }
 
 .stat-label {
@@ -485,4 +491,280 @@
 .alerts-list::-webkit-scrollbar-thumb {
     background: rgba(239, 68, 68, 0.2);
     border-radius: 10px;
+}
+
+/* ==========================================================================
+   Registro de Accesos al Sistema (Dark + Light High Contrast)
+   ========================================================================== */
+.access-log-card {
+    margin-top: 1rem;
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+}
+
+.access-log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.access-log-title {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.access-log-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.access-period-btn,
+.access-refresh-btn {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    color: var(--text-secondary);
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.access-period-btn:hover,
+.access-refresh-btn:hover {
+    border-color: #0284c7;
+    color: var(--text-primary);
+}
+
+.access-period-btn:active,
+.access-refresh-btn:active {
+    transform: scale(0.96);
+}
+
+.access-period-btn:focus-visible,
+.access-refresh-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.access-period-btn.is-active {
+    border-color: #0284c7;
+    background: rgba(56, 189, 248, 0.18);
+    color: #7dd3fc;
+}
+
+.access-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 115px), 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.access-stat-card {
+    background: var(--bg-main);
+    border-radius: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+}
+
+.access-stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.access-stat-value {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+}
+
+.access-stat-card.is-success {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.28);
+}
+.access-stat-card.is-success .access-stat-label { color: #6ee7b7; }
+.access-stat-card.is-success .access-stat-value { color: #34d399; }
+
+.access-stat-card.is-failure {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.28);
+}
+.access-stat-card.is-failure .access-stat-label { color: #fca5a5; }
+.access-stat-card.is-failure .access-stat-value { color: #f87171; }
+
+.access-stat-card.is-info {
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.28);
+}
+.access-stat-card.is-info .access-stat-label { color: #7dd3fc; }
+.access-stat-card.is-info .access-stat-value { color: #38bdf8; }
+
+.access-log-empty {
+    padding: 16px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.access-log-error {
+    padding: 12px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #fca5a5;
+}
+
+.access-log-list {
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-right: 4px;
+}
+
+.access-log-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+}
+
+.access-log-row.is-failure {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.28);
+}
+
+.access-log-row-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.access-log-status {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.access-log-row.is-success .access-log-status { color: #34d399; }
+.access-log-row.is-failure .access-log-status { color: #f87171; }
+
+.access-log-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.access-log-username {
+    color: var(--text-muted);
+}
+
+.access-role-badge {
+    font-size: 0.7rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(99, 102, 241, 0.2);
+    color: #c7d2fe;
+    font-weight: 600;
+}
+
+.access-log-reason {
+    font-size: 0.74rem;
+    color: #fca5a5;
+}
+
+.access-log-meta {
+    text-align: right;
+    flex-shrink: 0;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.access-log-time {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.access-log-ip {
+    color: var(--text-muted);
+}
+
+/* Light Mode High-Contrast Overrides */
+[data-theme='light'] .access-period-btn.is-active,
+body.light-theme .access-period-btn.is-active {
+    background: #0284c7;
+    border-color: #0369a1;
+    color: #ffffff;
+}
+
+[data-theme='light'] .access-stat-card.is-success,
+body.light-theme .access-stat-card.is-success {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+}
+[data-theme='light'] .access-stat-card.is-success .access-stat-label { color: #047857; }
+[data-theme='light'] .access-stat-card.is-success .access-stat-value { color: #065f46; }
+
+[data-theme='light'] .access-stat-card.is-failure,
+body.light-theme .access-stat-card.is-failure {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+[data-theme='light'] .access-stat-card.is-failure .access-stat-label { color: #b91c1c; }
+[data-theme='light'] .access-stat-card.is-failure .access-stat-value { color: #991b1b; }
+
+[data-theme='light'] .access-stat-card.is-info,
+body.light-theme .access-stat-card.is-info {
+    background: #eff6ff;
+    border-color: #93c5fd;
+}
+[data-theme='light'] .access-stat-card.is-info .access-stat-label { color: #0369a1; }
+[data-theme='light'] .access-stat-card.is-info .access-stat-value { color: #0c4a6e; }
+
+[data-theme='light'] .access-log-error,
+body.light-theme .access-log-error {
+    color: #b91c1c;
+}
+
+[data-theme='light'] .access-log-row.is-success .access-log-status,
+body.light-theme .access-log-row.is-success .access-log-status {
+    color: #047857;
+}
+
+[data-theme='light'] .access-log-row.is-failure,
+body.light-theme .access-log-row.is-failure {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+[data-theme='light'] .access-log-row.is-failure .access-log-status,
+body.light-theme .access-log-row.is-failure .access-log-status,
+[data-theme='light'] .access-log-reason,
+body.light-theme .access-log-reason {
+    color: #b91c1c;
+}
+
+[data-theme='light'] .access-role-badge,
+body.light-theme .access-role-badge {
+    background: #e0e7ff;
+    color: #3730a3;
 }

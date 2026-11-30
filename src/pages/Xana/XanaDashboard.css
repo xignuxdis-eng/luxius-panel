@@ -1,9 +1,9 @@
 .xana-dashboard-container {
     padding: 2rem;
-    color: #e2e8f0;
+    color: var(--text-primary);
     font-family: var(--font-sans);
-    min-height: 100vh;
-    background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+    min-height: 100dvh;
+    background: var(--bg-main);
 }
 
 .xana-header {
@@ -62,19 +62,27 @@
     font-weight: 600;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
     border: none;
 }
 
+.xana-btn:active {
+    transform: scale(0.97);
+}
+
+.xana-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 .xana-btn-primary {
-    background: linear-gradient(135deg, #9333ea, #3b82f6);
+    background: #6d28d9;
+    border: 1px solid #5b21b6;
     color: #ffffff;
-    box-shadow: 0 4px 15px rgba(147, 51, 234, 0.3);
 }
 
 .xana-btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(147, 51, 234, 0.5);
+    background: #5b21b6;
 }
 
 .xana-btn-secondary {

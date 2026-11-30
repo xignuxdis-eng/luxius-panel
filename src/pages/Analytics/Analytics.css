@@ -3,7 +3,7 @@
     max-width: 1600px;
     margin: 0 auto;
     color: var(--text-primary);
-    min-height: calc(100vh - 80px);
+    min-height: calc(100dvh - 80px);
 }
 
 .analytics-header {
@@ -37,7 +37,7 @@
     font-weight: 500;
     font-size: 0.85rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -47,6 +47,20 @@
     border-color: var(--accent);
     color: var(--accent);
     background: var(--accent-light);
+}
+
+.btn-sync:active:not(:disabled),
+.btn-export:active {
+    transform: scale(0.97);
+}
+
+.btn-sync:focus-visible,
+.btn-export:focus-visible,
+.search-box input:focus-visible,
+.detail-filter-layer select:focus-visible,
+.date-filters input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 .btn-sync:disabled {
@@ -62,11 +76,6 @@
     margin-bottom: 32px;
 }
 
-.stat-card.highlight {
-    border: 1px solid var(--accent);
-    background: var(--accent-light);
-}
-
 .stat-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -75,17 +84,18 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    transition: all 0.2s ease;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
     box-shadow: var(--shadow-sm);
 }
 
 .stat-card.highlight {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
-    border-color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid var(--accent);
 }
 
 .stat-card.special {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.05) 100%);
+    background: var(--bg-card);
     border-color: #10b981;
 }
 
@@ -270,18 +280,19 @@
 }
 
 .stat-card.business {
-    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(255, 255, 255, 0.02) 100%);
+    background: var(--bg-card);
     border: 1px solid var(--border);
     font-variant-numeric: tabular-nums;
 }
 
 .stat-card.business.alert {
-    border-color: rgba(239, 68, 68, 0.4);
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, transparent 100%);
+    border-color: rgba(239, 68, 68, 0.45);
+    background: var(--bg-card);
 }
 
 .stat-card.business.highlight {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
+    background: var(--accent-light);
+    border-color: var(--accent);
 }
 
 .fs-v-small {
@@ -354,13 +365,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    height: 100dvh;
     color: var(--text-muted);
     font-family: inherit;
 }
 
 .animate-fade-in {
-    animation: fadeIn 0.4s ease-out;
+    animation: none;
 }
 
 .syncing svg {
@@ -487,17 +498,14 @@
 
 .dot-success {
     background: #10b981;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
 }
 
 .dot-warning {
     background: #f59e0b;
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
 }
 
 .dot-danger {
     background: #ef4444;
-    box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
 }
 
 .detail-filter-layer {
@@ -554,14 +562,13 @@
     padding: 8px 16px;
     border-radius: 6px;
     font-weight: 500;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
     border: none;
     cursor: pointer;
 }
 
 .btn-export:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
+    opacity: 0.92;
 }
 
 .efficiency-badge {

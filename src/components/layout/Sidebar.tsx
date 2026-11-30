@@ -55,11 +55,11 @@ export default function Sidebar({ isOpen = false, onClose, isCollapsed = false, 
     });
 
     return (
-        <aside className={`sidebar ${isOpen ? 'open' : ''} ${isCollapsed ? 'collapsed' : ''}`}>
+        <aside id="main-sidebar" className={`sidebar ${isOpen ? 'open' : ''} ${isCollapsed ? 'collapsed' : ''}`}>
             <div className="sidebar-header">
                 <div className="sidebar-logo">
                     <div className="logo-brand">
-                        <span className="logo-icon" title="LuXius">✦</span>
+                        <span className="logo-icon" title="LuXius" aria-hidden="true">✦</span>
                         {!isCollapsed && <span className="logo-text">LuXius</span>}
                     </div>
                     {!isCollapsed && <span className="logo-subtitle">...núcleo operativo de XignuX</span>}
@@ -70,7 +70,8 @@ export default function Sidebar({ isOpen = false, onClose, isCollapsed = false, 
                         className="sidebar-collapse-btn"
                         onClick={onToggleCollapse}
                         title={isCollapsed ? "Expandir menú lateral" : "Colapsar menú lateral (Modo Taller)"}
-                        aria-label="Colapsar menú lateral"
+                        aria-label={isCollapsed ? "Expandir menú lateral" : "Colapsar menú lateral"}
+                        aria-expanded={!isCollapsed}
                     >
                         {isCollapsed ? '▶' : '◀'}
                     </button>

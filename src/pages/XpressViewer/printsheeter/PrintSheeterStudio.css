@@ -5,7 +5,7 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    min-height: calc(100vh - 120px);
+    min-height: calc(100dvh - 120px);
     background: #090d16;
     color: #e2e8f0;
     font-family: var(--font-sans);
@@ -46,7 +46,7 @@
     font-weight: 600;
     border-radius: 6px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ps-mode-btn:hover {
@@ -54,10 +54,20 @@
     background: rgba(255, 255, 255, 0.05);
 }
 
+.ps-mode-btn:active,
+.ps-btn:active {
+    transform: scale(0.97);
+}
+
+.ps-mode-btn:focus-visible,
+.ps-btn:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
 .ps-mode-btn.active {
     background: #0284c7;
     color: #ffffff;
-    box-shadow: 0 0 12px rgba(2, 132, 199, 0.4);
 }
 
 .ps-topbar-actions {
@@ -76,7 +86,7 @@
     border-radius: 6px;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ps-btn-primary {
@@ -87,7 +97,6 @@
 
 .ps-btn-primary:hover {
     background: #0369a1;
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
 }
 
 .ps-btn-secondary {
@@ -208,7 +217,8 @@
     justify-content: space-between;
 }
 
-.ps-input, .ps-select {
+.ps-input,
+.ps-select {
     background: #111827;
     border: 1px solid #1f2937;
     border-radius: 6px;
@@ -219,7 +229,8 @@
     transition: border-color 0.15s;
 }
 
-.ps-input:focus, .ps-select:focus {
+.ps-input:focus,
+.ps-select:focus {
     border-color: #38bdf8;
     box-shadow: 0 0 6px rgba(56, 189, 248, 0.2);
 }
@@ -315,7 +326,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-image: 
+    background-image:
         radial-gradient(#1e293b 1px, transparent 1px),
         radial-gradient(#111827 1px, #070a10 1px);
     background-size: 40px 40px, 10px 10px;
@@ -337,25 +348,24 @@
     bottom: 18px;
     right: 18px;
     display: flex;
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 8px;
     padding: 4px;
     gap: 4px;
-    backdrop-filter: blur(8px);
     z-index: 10;
 }
 
 .ps-overlay-btn {
     background: transparent;
     border: none;
-    color: #94a3b8;
+    color: #cbd5e1;
     padding: 6px 10px;
     border-radius: 4px;
     font-size: 0.82rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .ps-overlay-btn:hover {
@@ -363,20 +373,29 @@
     background: rgba(255, 255, 255, 0.1);
 }
 
+.ps-overlay-btn:active {
+    transform: scale(0.95);
+}
+
+.ps-overlay-btn:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
+
 .ps-stats-floating-badge {
     position: absolute;
     top: 18px;
     left: 18px;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(56, 189, 248, 0.3);
     border-radius: 8px;
     padding: 8px 14px;
-    backdrop-filter: blur(8px);
     display: flex;
     flex-direction: column;
     gap: 3px;
     font-size: 0.76rem;
     color: #cbd5e1;
+    font-variant-numeric: tabular-nums;
     z-index: 10;
 }
 

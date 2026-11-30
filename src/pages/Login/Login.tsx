@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
+import { Eye, EyeOff } from 'lucide-react'
 import { useAuthStore } from '@store/authStore'
 import { isCapacitorNative } from '@/data/db'
 import { SHOW_DEMO_BUTTON } from '@/config/demoConfig'
@@ -84,11 +85,17 @@ export default function Login() {
                                 type="text"
                                 placeholder="Ingresá tu usuario"
                                 autoComplete="username"
+                                autoCapitalize="none"
+                                autoCorrect="off"
+                                spellCheck={false}
+                                enterKeyHint="next"
+                                required
                                 aria-invalid={Boolean(errors.username)}
+                                aria-describedby={errors.username ? 'username-error' : undefined}
                                 {...register('username', { required: 'Usuario es requerido' })}
                             />
                             {errors.username && (
-                                <span className="form-error" role="alert">{errors.username.message}</span>
+                                <span id="username-error" className="form-error" role="alert">{errors.username.message}</span>
                             )}
                         </div>
 
@@ -100,7 +107,10 @@ export default function Login() {
                                     type={showPassword ? 'text' : 'password'}
                                     placeholder="Ingresá tu contraseña"
                                     autoComplete="current-password"
+                                    enterKeyHint="done"
+                                    required
                                     aria-invalid={Boolean(errors.password)}
+                                    aria-describedby={errors.password ? 'password-error' : undefined}
                                     {...register('password', { required: 'Contraseña es requerida' })}
                                 />
                                 <button
@@ -111,11 +121,11 @@ export default function Login() {
                                     aria-pressed={showPassword}
                                     title={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                                 >
-                                    {showPassword ? '🙈' : '👁️'}
+                                    {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
                                 </button>
                             </div>
                             {errors.password && (
-                                <span className="form-error" role="alert">{errors.password.message}</span>
+                                <span id="password-error" className="form-error" role="alert">{errors.password.message}</span>
                             )}
                         </div>
 

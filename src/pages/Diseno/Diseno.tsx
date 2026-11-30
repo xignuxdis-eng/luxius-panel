@@ -114,162 +114,86 @@ export default function Diseno() {
             <Header title="Artista" subtitle="Cola de trabajos y gestión de previews" />
 
             {/* Quick Studio Bar for Artist */}
-            <div style={{
-                background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 41, 59, 0.9) 100%)',
-                border: '1px solid rgba(56, 189, 248, 0.25)',
-                borderRadius: '10px',
-                padding: '12px 18px',
-                marginBottom: '16px',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '12px',
-                boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
-            }}>
+            <div className="diseno-studio-bar">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                    <span style={{ fontSize: '1.8rem' }}>👁️</span>
+                    <span style={{ fontSize: '1.8rem' }} aria-hidden="true">👁️</span>
                     <div>
-                        <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className="diseno-studio-title">
                             Xpress Studio & Vectorizador AI
-                            <span style={{ fontSize: '0.7rem', background: '#0284c7', color: '#fff', padding: '2px 8px', borderRadius: '12px', fontWeight: 600 }}>ROL ARTISTA</span>
+                            <span className="diseno-role-pill">ROL ARTISTA</span>
                         </div>
-                        <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '2px' }}>
+                        <div className="diseno-studio-desc">
                             Visor HD de archivos pesados, calibrador de demasías/sangrado, paleta de colores CMYK y vectorizador ImageTracer.
                         </div>
                     </div>
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>
                     <button
+                        type="button"
                         onClick={() => navigate('/xpress-viewer')}
-                        style={{
-                            background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
-                            color: '#fff',
-                            border: 'none',
-                            padding: '7px 14px',
-                            borderRadius: '6px',
-                            fontSize: '0.85rem',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '6px',
-                            boxShadow: '0 2px 8px rgba(2, 132, 199, 0.3)'
-                        }}
+                        className="diseno-studio-btn diseno-studio-btn-primary"
                     >
-                        👁️ Abrir Visor HD
+                        <span aria-hidden="true">👁️</span> Abrir Visor HD
                     </button>
                     <button
+                        type="button"
                         onClick={() => navigate('/xpress-viewer?tab=redrawer')}
-                        style={{
-                            background: 'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)',
-                            color: '#fff',
-                            border: 'none',
-                            padding: '7px 14px',
-                            borderRadius: '6px',
-                            fontSize: '0.85rem',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '6px',
-                            boxShadow: '0 2px 8px rgba(124, 58, 237, 0.3)'
-                        }}
+                        className="diseno-studio-btn diseno-studio-btn-secondary"
                     >
-                        ✨ Redrawer Studio
+                        <span aria-hidden="true">✨</span> Redrawer Studio
                     </button>
                 </div>
             </div>
 
             {/* Tabs for Designer: En Diseño vs Seguimiento de Publicados */}
-            <div style={{ display: 'flex', gap: '8px', marginBottom: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <div className="diseno-view-tabs">
                 <button
+                    type="button"
+                    aria-pressed={viewTab === 'diseno'}
                     onClick={() => setViewTab('diseno')}
-                    style={{
-                        padding: '7px 16px',
-                        borderRadius: '8px',
-                        border: '1px solid',
-                        borderColor: viewTab === 'diseno' ? '#e879a8' : 'rgba(255,255,255,0.1)',
-                        background: viewTab === 'diseno' ? 'rgba(232, 121, 168, 0.2)' : 'rgba(15, 23, 42, 0.6)',
-                        color: viewTab === 'diseno' ? '#f472b6' : '#94a3b8',
-                        fontWeight: 600,
-                        fontSize: '0.85rem',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px'
-                    }}
+                    className={`diseno-view-tab ${viewTab === 'diseno' ? 'is-active-pink' : ''}`}
                 >
-                    🎨 En Diseño {isDesigner ? '(Mis Tareas)' : ''}
+                    <span aria-hidden="true">🎨</span> En Diseño {isDesigner ? '(Mis Tareas)' : ''}
                 </button>
                 <button
+                    type="button"
+                    aria-pressed={viewTab === 'seguimiento'}
                     onClick={() => setViewTab('seguimiento')}
-                    style={{
-                        padding: '7px 16px',
-                        borderRadius: '8px',
-                        border: '1px solid',
-                        borderColor: viewTab === 'seguimiento' ? '#38bdf8' : 'rgba(255,255,255,0.1)',
-                        background: viewTab === 'seguimiento' ? 'rgba(56, 189, 248, 0.2)' : 'rgba(15, 23, 42, 0.6)',
-                        color: viewTab === 'seguimiento' ? '#38bdf8' : '#94a3b8',
-                        fontWeight: 600,
-                        fontSize: '0.85rem',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px'
-                    }}
+                    className={`diseno-view-tab ${viewTab === 'seguimiento' ? 'is-active-cyan' : ''}`}
                 >
-                    🚀 Seguimiento de Publicados (Impresión / Taller)
+                    <span aria-hidden="true">🚀</span> Seguimiento de Publicados (Impresión / Taller)
                 </button>
                 <button
+                    type="button"
+                    aria-pressed={viewTab === 'todos'}
                     onClick={() => setViewTab('todos')}
-                    style={{
-                        padding: '7px 16px',
-                        borderRadius: '8px',
-                        border: '1px solid',
-                        borderColor: viewTab === 'todos' ? '#a855f7' : 'rgba(255,255,255,0.1)',
-                        background: viewTab === 'todos' ? 'rgba(168, 85, 247, 0.2)' : 'rgba(15, 23, 42, 0.6)',
-                        color: viewTab === 'todos' ? '#c084fc' : '#94a3b8',
-                        fontWeight: 600,
-                        fontSize: '0.85rem',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px'
-                    }}
+                    className={`diseno-view-tab ${viewTab === 'todos' ? 'is-active-purple' : ''}`}
                 >
-                    📂 Todos {isDesigner ? 'Mis Trabajos' : ''}
+                    <span aria-hidden="true">📂</span> Todos {isDesigner ? 'Mis Trabajos' : ''}
                 </button>
 
                 {isDesigner && (
-                    <span style={{
-                        marginLeft: 'auto',
-                        fontSize: '0.75rem',
-                        background: 'rgba(56, 189, 248, 0.1)',
-                        color: '#7dd3fc',
-                        border: '1px solid rgba(56, 189, 248, 0.25)',
-                        padding: '4px 10px',
-                        borderRadius: '6px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px'
-                    }}>
-                        🔒 Filtro de privacidad activo: Solo visualizas tus propios trabajos
+                    <span className="diseno-privacy-pill">
+                        <span aria-hidden="true">🔒</span> Filtro de privacidad activo: Solo visualizas tus propios trabajos
                     </span>
                 )}
             </div>
 
             <div className="filters-bar">
                 <div className="filter-group">
-                    <input
-                        className="input-field"
-                        type="text"
-                        placeholder="Buscar por Cliente, OT, ID, Material..."
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                    />
+                    <search>
+                        <input
+                            className="input-field"
+                            type="search"
+                            aria-label="Buscar por Cliente, OT, ID o Material"
+                            placeholder="Buscar por Cliente, OT, ID, Material..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                    </search>
                     <select
                         className="input-field"
+                        aria-label="Filtrar por estado"
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
                         title="Filtrar por Estado"
@@ -292,7 +216,7 @@ export default function Diseno() {
                 </div>
             </div>
 
-            <div className="orders-table-container">
+            <div className="orders-table-container" tabIndex={0} role="region" aria-label="Trabajos de diseño">
                 {loading ? (
                     <div style={{ padding: '2rem', textAlign: 'center', color: '#888' }}>Cargando trabajos...</div>
                 ) : filteredOrders.length === 0 ? (
@@ -312,7 +236,7 @@ export default function Diseno() {
                         </thead>
                         <tbody>
                             {filteredOrders.map(order => (
-                                <tr key={order.id} className="fade-in">
+                                <tr key={order.id}>
                                     <td>
                                         <span className="ot-badge">{order.ot || `OT-${order.id}`}</span>
                                         <div className="text-xs text-muted" style={{ marginTop: '4px' }}>#{order.id}</div>

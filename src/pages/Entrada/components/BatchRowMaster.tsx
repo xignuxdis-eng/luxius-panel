@@ -209,7 +209,7 @@ export const BatchRowMaster = React.memo(function BatchRowMaster({
                                                     {matCode && (
                                                         <span className="material-tag-sm" style={{ fontSize: '0.68rem' }}>{matCode}</span>
                                                     )}
-                                                    <span style={{ fontSize: '0.68rem', color: '#94a3b8' }}>⌀ {bobinaLabel}</span>
+                                                    <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', fontWeight: 600 }}>⌀ {bobinaLabel}</span>
                                                     <span className="m2-text font-mono" style={{ fontWeight: 800, color: 'var(--metric-cyan)', fontSize: '0.82rem' }}>
                                                         {mlVal.toFixed(2)} ml
                                                     </span>
@@ -222,8 +222,8 @@ export const BatchRowMaster = React.memo(function BatchRowMaster({
                                             );
                                         })}
                                         {desglose.length > 1 && (
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '2px', marginTop: '1px' }}>
-                                                <span style={{ fontSize: '0.65rem', color: '#64748b' }}>TOTAL</span>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', borderTop: '1px solid var(--border)', paddingTop: '2px', marginTop: '1px' }}>
+                                                <span style={{ fontSize: '0.65rem', color: 'var(--text-secondary)', fontWeight: 600 }}>TOTAL</span>
                                                 <span className="m2-text font-mono" style={{ fontWeight: 800, color: 'var(--metric-cyan)', fontSize: '0.88rem' }}>
                                                     {item.totalConsumption.ml.toFixed(2)} ml
                                                 </span>
