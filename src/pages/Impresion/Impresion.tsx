@@ -647,6 +647,10 @@ export default function Impresion() {
                                             onOpenChat={(o) => setChatOrder(o)}
                                             onOpenSuiteCraft={handleOpenSuiteCraft}
                                             onOpenPdfMode={(o) => setPdfModeTarget({ orders: [o], label: o.ot || `OT-${o.id}` })}
+                                            onOpenBatchPdfMode={(batchOrders, batchName) => {
+                                                if (!isAdmin || batchOrders.length === 0) return
+                                                setPdfModeTarget({ orders: batchOrders, label: `Lote: ${batchName} (${batchOrders.length} órdenes)` })
+                                            }}
                                             onGenerateLabel={(o) => generateProductionLabel([o])}
                                             onEditOrder={(o) => {
                                                 if (!isAdmin) return

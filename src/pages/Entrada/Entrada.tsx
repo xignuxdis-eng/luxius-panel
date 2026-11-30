@@ -854,6 +854,7 @@ export default function Entrada() {
                                                 navigate(`/xpress-viewer?fileUrl=${encodeURIComponent(firstFile)}&fileName=${encodeURIComponent(prod)}&orderId=${o.id}&tab=suitecraft`);
                                             }}
                                             onOpenPdfMode={(o) => openPdfModeModal([o], `Presupuesto ${o.ot || o.id}`)}
+                                            onOpenBatchPdfMode={(batchOrders, batchName) => openPdfModeModal(batchOrders, `Lote: ${batchName} (${batchOrders.length} órdenes)`)}
                                             onGenerateLabel={(o) => generateProductionLabel([o])}
                                             onEditOrder={handleEditOrder}
                                             onStatusSingle={(o) => {

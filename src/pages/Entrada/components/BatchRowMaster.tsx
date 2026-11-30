@@ -38,6 +38,7 @@ export interface BatchRowMasterProps {
     onOpenChat: (order: Order) => void;
     onOpenSuiteCraft: (order: Order) => void;
     onOpenPdfMode: (order: Order) => void;
+    onOpenBatchPdfMode?: (orders: Order[], batchName: string) => void;
     onGenerateLabel: (order: Order) => void;
     onEditOrder: (order: Order) => void;
     onStatusSingle: (order: Order) => void;
@@ -72,6 +73,7 @@ export const BatchRowMaster = React.memo(function BatchRowMaster({
     onOpenChat,
     onOpenSuiteCraft,
     onOpenPdfMode,
+    onOpenBatchPdfMode,
     onGenerateLabel,
     onEditOrder,
     onStatusSingle,
@@ -436,22 +438,36 @@ export const BatchRowMaster = React.memo(function BatchRowMaster({
                                         <span>📐</span> Nesting Studio 2D
                                     </button>
                                     {!restrictToProduction && (
-                                        <button
-                                            type="button"
-                                            className="action-menu-item"
-                                            onClick={() => {
-                                                setActionMenuOrderId(null);
-                                                const clientObj = allClientes.find(c => String(c.id) === String(item.primaryOrder.clientId));
-                                                generatePdfClientReport(item.orders, {
-                                                    clienteNombre: item.primaryOrder.clienteNombre,
-                                                    clienteEmpresa: clientObj?.empresa,
-                                                    clienteTelefono: clientObj?.telefono,
-                                                    clienteEmail: clientObj?.email
-                                                });
-                                            }}
-                                        >
-                                            <span>📄</span> Reporte PDF para el cliente
-                                        </button>
+                                        <>
+                                            {onOpenBatchPdfMode && (
+                                                <button
+                                                    type="button"
+                                                    className="action-menu-item"
+                                                    onClick={() => {
+                                                        setActionMenuOrderId(null);
+                                                        onOpenBatchPdfMode(item.orders, item.batchName);
+                                                    }}
+                                                >
+                                                    <span>📄</span> Presupuesto PDF
+                                                </button>
+                                            )}
+                                            <button
+                                                type="button"
+                                                className="action-menu-item"
+                                                onClick={() => {
+                                                    setActionMenuOrderId(null);
+                                                    const clientObj = allClientes.find(c => String(c.id) === String(item.primaryOrder.clientId));
+                                                    generatePdfClientReport(item.orders, {
+                                                        clienteNombre: item.primaryOrder.clienteNombre,
+                                                        clienteEmpresa: clientObj?.empresa,
+                                                        clienteTelefono: clientObj?.telefono,
+                                                        clienteEmail: clientObj?.email
+                                                    });
+                                                }}
+                                            >
+                                                <span>📄</span> Reporte PDF para el cliente
+                                            </button>
+                                        </>
                                     )}
                                     <button
                                         type="button"

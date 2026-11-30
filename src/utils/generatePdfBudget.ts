@@ -736,9 +736,11 @@ export async function generatePdfBudget(order: Order, options: BudgetPdfOptions 
 
 export async function generatePdfBatch(orders: Order[], options: BudgetPdfOptions = {}) {
     const mode = options.mode || 'detallado'
+    const firstClient = (orders[0]?.clienteNombre || '').trim()
+    const allSameClient = Boolean(firstClient) && orders.every(o => (o.clienteNombre || '').trim() === firstClient)
     await generatePdfClientReport(orders, {
-        clienteNombre: `Consolidado de ${orders.length} Órdenes`,
-        tituloReporte: 'CONSOLIDADO DE ÓRDENES DE TRABAJO',
+        clienteNombre: allSameClient ? firstClient : `Consolidado de ${orders.length} Órdenes`,
+        tituloReporte: mode === 'simplificado' ? 'DETALLE SIMPLIFICADO DE ÓRDENES' : 'PRESUPUESTO CONSOLIDADO',
         mode
     })
 }

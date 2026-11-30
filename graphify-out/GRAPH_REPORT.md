@@ -1,18 +1,18 @@
 # Graph Report - Sitio XignuX  (2026-11-30)
 
 ## Corpus Check
-- 472 files · ~794,985 words
+- 472 files · ~795,210 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 185 file(s) not represented in the graph (top: (none) 63, .css 49, .xml 10)
 - WARNING: 185 of 882 files seen (21%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 4232 nodes · 8593 edges · 290 communities (232 shown, 58 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 380 edges (avg confidence: 0.92)
+- 4232 nodes · 8590 edges · 290 communities (232 shown, 58 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 381 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1d81c0c5`
+- Built from commit: `c1da732e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -283,9 +283,9 @@
 - XpressViewer
 
 ## God Nodes (most connected - your core abstractions)
-1. `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` - 137 edges
+1. `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` - 138 edges
 2. `react` - 127 edges
-3. `Order` - 85 edges
+3. `Order` - 84 edges
 4. `Button()` - 70 edges
 5. `WorkshopCanvasPixi()` - 67 edges
 6. `getMateriales()` - 51 edges
@@ -295,28 +295,28 @@
 10. `__wbg_get_imports()` - 45 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `✅ Fase 5 — Módulos Avanzados (COMPLETADA 27/09/2026)` --references--> `NuevoPedidoModal()`  [INFERRED]
-  XANA_MEMORIA_SISTEMA.md → src/pages/Entrada/NuevoPedidoModal.tsx
-- `🧹 `react-hooks/exhaustive-deps`: de 39 a 28 — 19/10/2026` --references--> `NuevoPedidoModal()`  [INFERRED]
-  XANA_MEMORIA_SISTEMA.md → src/pages/Entrada/NuevoPedidoModal.tsx
 - `B. Generador de Presupuestos y OTs en PDF` --references--> `batchOptimizePdfThumbnails()`  [INFERRED]
   XANA_MEMORIA_SISTEMA.md → src/utils/pdfImageOptimizer.ts
 - `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `GameInfo`  [INFERRED]
   XANA_MEMORIA_SISTEMA.md → src/components/arcade/ArcadeModal.tsx
 - `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `destroyTextureCache()`  [INFERRED]
   XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopSprites.ts
+- `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `getTextureCacheSize()`  [INFERRED]
+  XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopSprites.ts
+- `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `Chore`  [INFERRED]
+  XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopWorkers.ts
 
 ## Import Cycles
-- 2-file cycle: `src/data/db/cache.ts -> src/data/db/inventory.db.ts -> src/data/db/cache.ts`
 - 2-file cycle: `src/pages/Dashboard/CalendarView.tsx -> src/pages/Dashboard/DayDetailsModal.tsx -> src/pages/Dashboard/CalendarView.tsx`
-- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CalidadesView.tsx -> src/pages/ABM/ABM.tsx`
-- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CombosView.tsx -> src/pages/ABM/ABM.tsx`
-- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/MaterialesView.tsx -> src/pages/ABM/ABM.tsx`
-- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/ClientesView.tsx -> src/pages/ABM/ABM.tsx`
-- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/TarifasXignuxView.tsx -> src/pages/ABM/ABM.tsx`
 - 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/BancosView.tsx -> src/pages/ABM/ABM.tsx`
 - 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CajasView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CalidadesView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/ClientesView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CombosView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/MaterialesView.tsx -> src/pages/ABM/ABM.tsx`
 - 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/MonedasView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/TarifasXignuxView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/data/db/cache.ts -> src/data/db/inventory.db.ts -> src/data/db/cache.ts`
 - 3-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CombosView.tsx -> src/pages/ABM/ComboModal.tsx -> src/pages/ABM/ABM.tsx`
 - 3-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/ClientesView.tsx -> src/pages/ABM/ClienteReporteModal.tsx -> src/pages/ABM/ABM.tsx`
 
@@ -332,7 +332,7 @@ Nodes (16): getLogisticas(), LogisticsModalProps, buildManualPrecioDetalle(), Co
 
 ### Community 2 - "NuevoPedidoModal.tsx"
 Cohesion: 0.05
-Nodes (32): Header(), HeaderProps, BriefingData, MorningBriefingModal(), MorningBriefingModalProps, getDashboardNotes(), getUsuarios(), saveDashboardNotes() (+24 more)
+Nodes (19): BriefingData, MorningBriefingModal(), MorningBriefingModalProps, getDashboardNotes(), saveDashboardNotes(), AccessLogEntry, AccessLogFeedWidget(), AccessLogsResponse (+11 more)
 
 ### Community 3 - "workshopWorkers.ts"
 Cohesion: 0.08
@@ -347,8 +347,8 @@ Cohesion: 0.30
 Nodes (4): 1. Qué hace hoy el legacy (hechos leídos del código), 7. BLOQUE C: Fase 3 (personajes y lógica de diff), AudioEngine, audioOut()
 
 ### Community 6 - "stockForecast.ts"
-Cohesion: 0.12
-Nodes (21): Stock(), auditMaterials(), findMaterial(), MaterialAuditResult, MissingVariation, syncMaterialVariations(), ACTIVE_STATUSES, canViewStockAlerts() (+13 more)
+Cohesion: 0.09
+Nodes (27): Header(), HeaderProps, Reportes(), Stock(), Resource, resources, Utilidades(), auditMaterials() (+19 more)
 
 ### Community 7 - "workshopAlerts.ts"
 Cohesion: 0.06
@@ -443,8 +443,8 @@ Cohesion: 0.19
 Nodes (16): panelStyle, sectionTitle, WorkerSheetCard(), buildWorkerSheet(), describeActivity(), feminize(), getRoleLabel(), getStationName() (+8 more)
 
 ### Community 30 - "generateLabelPdf.ts"
-Cohesion: 0.09
-Nodes (42): SharedFileViewerModal(), API_URL, resolveMediaUrl(), BASE, ARTEGRA_BOLD_BASE64, ARTEGRA_SEMIBOLD_BASE64, buildLabelHtml(), escHtml() (+34 more)
+Cohesion: 0.08
+Nodes (43): SharedFileViewerModal(), API_URL, resolveMediaUrl(), BASE, Impresion(), ARTEGRA_BOLD_BASE64, ARTEGRA_SEMIBOLD_BASE64, buildLabelHtml() (+35 more)
 
 ### Community 31 - "3. Módulos del Sistema"
 Cohesion: 0.06
@@ -519,8 +519,8 @@ Cohesion: 0.16
 Nodes (18): buscar_presupuesto_por_archivo(), construir_ruta_carpetas(), _ejecutar_con_reintentos(), ensure_orphan_queue_table(), get_db_connection(), get_drive_service(), get_or_create_folder(), get_r2_client() (+10 more)
 
 ### Community 49 - "App.tsx"
-Cohesion: 0.06
-Nodes (44): react-router-dom, ABM, Analytics, App(), Dashboard, Diseno, Entrada, Impresion (+36 more)
+Cohesion: 0.07
+Nodes (45): react-router-dom, ABM, Analytics, App(), Dashboard, Diseno, Entrada, Impresion (+37 more)
 
 ### Community 50 - "🎉 ESTADO: COMPLETAMENTE FUNCIONAL"
 Cohesion: 0.08
@@ -799,8 +799,8 @@ Cohesion: 0.18
 Nodes (10): 1. Resumen Ejecutivo, 2. Matriz Detallada de Ejecución (23 Probes), 3. Conclusión de Gate A4, 4.1 Casos de Precio y Cotización, 4.2 Casos de Dimensiones y Tolerancias, 4.3 Casos de Órdenes y Clientes, 4.4 Casos de RAG / Manuales de Taller, 4.5 Casos de Negación Explícita (+2 more)
 
 ### Community 123 - "6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas"
-Cohesion: 0.11
-Nodes (28): OrderChatModal(), computeDesde(), computeLabel(), PeriodFilter, startOfMonth(), startOfWeek(), StockNewsFeed(), TIPO_META (+20 more)
+Cohesion: 0.09
+Nodes (33): OrderChatModal(), computeDesde(), computeLabel(), PeriodFilter, startOfMonth(), startOfWeek(), StockNewsFeed(), TIPO_META (+25 more)
 
 ### Community 124 - "🚀 Parte 3: Hoja de Ruta de Implementación (5 Fases con Gates Integrados)"
 Cohesion: 0.18
@@ -1257,16 +1257,16 @@ Nodes (3): XpressViewerModal(), XpressViewerModalProps, XpressViewer()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` connect `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` to `react`, `EditBatchModal.tsx`, `NuevoPedidoModal.tsx`, `workshopWorkers.ts`, `types/index.ts`, `stockForecast.ts`, `workshopAlerts.ts`, `workshopPet.ts`, `workshopEvents.ts`, `Order`, `WorkerCrew`, `calculateItemPriceDetailed`, `pricingEngine.ts`, `RedrawerStudio.tsx`, `🧠 XANA MEMORIA DEL SISTEMA - CONTEXTO MAESTRO DEL ECOSISTEMA LUXIUS`, `WorkshopCanvasPixi`, `🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias`, `NestingStudioModal.tsx`, `SnesEmulatorGame.tsx`, `system.db.ts`, `MovimientoStock`, `getMateriales`, `cache.ts`, `workshopSheets.ts`, `generateLabelPdf.ts`, `LuxiusApp`, `XpressViewer`, `ArcadeModal.tsx`, `scripts/sync_r2_to_drive.py`, `App.tsx`, `WorkshopDashboard.tsx`, `CalendarEventModal.tsx`, `10. 🔄 Migración Integral y Rescate de Datos: Neon -> Supabase (11/10/2026)`, `machines.db.ts`, `PrepressInspectorTab.tsx`, `UniversalFilePreview.tsx`, `WorkshopFx`, `SuiteCraft.tsx`, `fileMetadataParser.ts`, `ripLogReconcile.ts`, `Analytics.tsx`?**
-  _High betweenness centrality (0.108) - this node is a cross-community bridge._
-- **Are the 135 inferred relationships involving `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` (e.g. with `.init()` and `buscar_presupuesto_por_archivo()`) actually correct?**
-  _`6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` has 135 INFERRED edges - model-reasoned connections that need verification._
+  _High betweenness centrality (0.110) - this node is a cross-community bridge._
+- **Are the 136 inferred relationships involving `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` (e.g. with `.init()` and `buscar_presupuesto_por_archivo()`) actually correct?**
+  _`6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` has 136 INFERRED edges - model-reasoned connections that need verification._
 - **Should `react` be split into smaller, more focused modules?**
   _Cohesion score 0.08180708180708181 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `react` to `characters.ts`, `EditBatchModal.tsx`, `NuevoPedidoModal.tsx`, `ArkanoidGame.tsx`, `types/index.ts`, `stockForecast.ts`, `workshopAlerts.ts`, `XanaAssistant.tsx`, `workshopPet.ts`, `workshopSeason.ts`, `Order`, `MediaPlayer.tsx`, `RedrawerStudio.tsx`, `main.tsx`, `NestingStudioModal.tsx`, `SnesEmulatorGame.tsx`, `system.db.ts`, `TetrisGame.tsx`, `getMateriales`, `workshopSheets.ts`, `generateLabelPdf.ts`, `XpressViewer`, `PrintSheeterStudio.tsx`, `ArcadeModal.tsx`, `package.json`, `GameShell.tsx`, `App.tsx`, `WorkshopDashboard.tsx`, `SnesSaveStatesModal.tsx`, `CalendarEventModal.tsx`, `FloatingAlarm.tsx`, `PrepressInspectorTab.tsx`, `dependencies`, `saveOrden`, `UniversalFilePreview.tsx`, `SuiteCraft.tsx`, `ripLogReconcile.ts`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`, `Analytics.tsx`?**
-  _High betweenness centrality (0.074) - this node is a cross-community bridge._
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Order` (e.g. with `Datos del plotter` and `10. 🔄 Migración Integral y Rescate de Datos: Neon -> Supabase (11/10/2026)`) actually correct?**
   _`Order` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `NuevoPedidoModal.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.04748490945674044 - nodes in this community are weakly interconnected._
-- **Why does `send_orphan_batch_summary()` connect `scripts/sync_r2_to_drive.py` to `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`, `R2 to Drive/sync_r2_to_drive.py`?**
-  _High betweenness centrality (0.023) - this node is a cross-community bridge._
+  _Cohesion score 0.050980392156862744 - nodes in this community are weakly interconnected._
+- **Why does `WorkshopCanvasPixi()` connect `workshopAlerts.ts` to `WorkerSnapshot`, `workshopPet.ts`, `workshopSeason.ts`, `workshopEvents.ts`, `WorkshopSky`, `WorkerCrew`, `WorkshopPet`, `WorkshopCanvasPixi`, `workshopAnimalSound.ts`, `getMateriales`, `workshopSheets.ts`, `App.tsx`, `WorkshopDashboard.tsx`, `workshopStationProps.ts`, `workshopSpriteOverrides.ts`, `workshopVoice.ts`, `machines.db.ts`, `workshopGuests.ts`, `WorkshopFx`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._

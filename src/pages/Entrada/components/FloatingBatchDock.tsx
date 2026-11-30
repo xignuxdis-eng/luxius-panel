@@ -163,9 +163,9 @@ export function FloatingBatchDock({
                     size="sm"
                     onClick={onBatchPdf}
                     style={{ backgroundColor: '#059669', color: '#fff', border: 'none', fontSize: '0.8rem' }}
-                    title="PDF Masivo"
+                    title="Generar Presupuesto PDF de las órdenes seleccionadas (Detallado o Simplificado)"
                 >
-                    📚 PDF Masivo
+                    📄 Presupuesto PDF
                 </Button>
                 <Button
                     variant="primary"
