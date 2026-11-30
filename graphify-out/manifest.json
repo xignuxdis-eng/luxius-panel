@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "public/version.json": {
-    "mtime": 1796079611.8458776,
-    "seen": 1796079677.5433958,
-    "ast_hash": "2207bf945b0a1d443c217aa5923d42db",
+    "mtime": 1796080531.9969392,
+    "seen": 1796080590.81665,
+    "ast_hash": "829c7538094411909ed02f33e156fcbc",
     "semantic_hash": ""
   },
   "public/workshop-content.json": {
@@ -972,9 +972,9 @@
     "semantic_hash": ""
   },
   "src/components/workshop/StationModal.tsx": {
-    "mtime": 1794191378.2804759,
-    "seen": 1795113894.1950111,
-    "ast_hash": "57e564484d50976cf9b31dd84d55eae9",
+    "mtime": 1796080520.483838,
+    "seen": 1796080590.8388188,
+    "ast_hash": "41d45d1e55a3bdb79b4bfe90cf11374d",
     "semantic_hash": ""
   },
   "src/components/workshop/StationSheetCard.tsx": {
@@ -1206,9 +1206,9 @@
     "semantic_hash": ""
   },
   "src/components/workshop/workshopPixiUtils.ts": {
-    "mtime": 1792930088.3205473,
-    "seen": 1795113894.1950111,
-    "ast_hash": "1b968f81c848807679d506a066fffdef",
+    "mtime": 1796080520.5825772,
+    "seen": 1796080590.8463185,
+    "ast_hash": "c960fd22e5b8581beb5800604d4dd53e",
     "semantic_hash": ""
   },
   "src/components/workshop/workshopRadio.ts": {
@@ -1374,9 +1374,9 @@
     "semantic_hash": ""
   },
   "src/data/db/machines.db.ts": {
-    "mtime": 1792930244.7492929,
-    "seen": 1795113894.1950111,
-    "ast_hash": "86efa5d96f080327fe40b22530da5287",
+    "mtime": 1796080520.7340412,
+    "seen": 1796080590.852914,
+    "ast_hash": "96bd729d27461d05d06cef1f77104961",
     "semantic_hash": ""
   },
   "src/data/db/maquinas.json": {
@@ -1440,9 +1440,9 @@
     "semantic_hash": ""
   },
   "src/data/demoSandboxData.ts": {
-    "mtime": 1792909377.7064624,
-    "seen": 1795113894.1950111,
-    "ast_hash": "b166ffc185c1c922ebf6920e363a7876",
+    "mtime": 1796080520.8416886,
+    "seen": 1796080590.854439,
+    "ast_hash": "3d6c471bd4ac43d7ddfe5f8015470df7",
     "semantic_hash": ""
   },
   "src/db.ts": {
@@ -1662,9 +1662,9 @@
     "semantic_hash": ""
   },
   "src/pages/Entrada/NuevoPedidoModal.tsx": {
-    "mtime": 1796079639.3661253,
-    "seen": 1796079677.5884514,
-    "ast_hash": "f2666593bf9265235a1675bdaf716b79",
+    "mtime": 1796080521.179621,
+    "seen": 1796080590.8624768,
+    "ast_hash": "315c6c1554647d76e15c717662c70c8a",
     "semantic_hash": ""
   },
   "src/pages/Entrada/StatusChangeModal.tsx": {
@@ -1752,9 +1752,9 @@
     "semantic_hash": ""
   },
   "src/pages/Impresion/Impresion.tsx": {
-    "mtime": 1796073489.2353535,
-    "seen": 1796079677.5900102,
-    "ast_hash": "2fc5b0f040b99b577185996e62c6498c",
+    "mtime": 1796080521.2956762,
+    "seen": 1796080590.8649876,
+    "ast_hash": "0434f2c6833e02a72a585ffd63ac5815",
     "semantic_hash": ""
   },
   "src/pages/Login/Login.tsx": {
@@ -2496,9 +2496,9 @@
     "semantic_hash": ""
   },
   "XANA_MEMORIA_SISTEMA.md": {
-    "mtime": 1796079575.5456924,
-    "seen": 1796079677.6144512,
-    "ast_hash": "485fdaa5a9a35ea1d4e5a4d2dcd18dd9",
+    "mtime": 1796080448.2047946,
+    "seen": 1796080590.8920634,
+    "ast_hash": "332bad02836c11e8a8d7da7a50717ab1",
     "semantic_hash": ""
   },
   "docs/IMPGESV2_analysis.md": {

@@ -64,7 +64,6 @@ export default function Impresion() {
 
     // Filters
     const [searchTerm, setSearchTerm] = useState('')
-    const [plotterFilter, setPlotterFilter] = useState<'' | 'rs640' | 'soljet'>('')
     const [corteFilter, setCorteFilter] = useState<'' | 'con_corte' | 'sin_corte'>('')
     const [materialFilter, setMaterialFilter] = useState('')
 
@@ -197,18 +196,12 @@ export default function Impresion() {
 
             if (materialFilter && order.material !== materialFilter) return false
 
-            if (plotterFilter) {
-                const isSoljet = order.maquinaId === 2 || (order.ancho && Number(order.ancho) > 1.60)
-                if (plotterFilter === 'soljet' && !isSoljet) return false
-                if (plotterFilter === 'rs640' && isSoljet) return false
-            }
-
             if (corteFilter === 'con_corte' && !order.corte) return false
             if (corteFilter === 'sin_corte' && order.corte) return false
 
             return true
         })
-    }, [orders, activeTab, searchTerm, materialFilter, plotterFilter, corteFilter])
+    }, [orders, activeTab, searchTerm, materialFilter, corteFilter])
 
     const groupedOrders = useMemo<GroupedItem[]>(() => {
         return groupOrdersIntoBatches(displayedOrders, selectedIds, allMateriales, allClientes)
@@ -519,17 +512,6 @@ export default function Impresion() {
                 </select>
                 <select
                     className="input-field"
-                    aria-label="Filtrar por Plotter"
-                    value={plotterFilter}
-                    onChange={(e) => setPlotterFilter(e.target.value as '' | 'rs640' | 'soljet')}
-                    title="Filtrar por Plotter"
-                >
-                    <option value="">Todos los Plotters</option>
-                    <option value="rs640">RS-640 (≤ 1.6m)</option>
-                    <option value="soljet">SolJet (1.9m)</option>
-                </select>
-                <select
-                    className="input-field"
                     aria-label="Filtrar por Corte"
                     value={corteFilter}
                     onChange={(e) => setCorteFilter(e.target.value as '' | 'con_corte' | 'sin_corte')}
@@ -539,14 +521,13 @@ export default function Impresion() {
                     <option value="con_corte">📐 Solo con Corte</option>
                     <option value="sin_corte">Sin Corte</option>
                 </select>
-                {(searchTerm || materialFilter || plotterFilter || corteFilter) && (
+                {(searchTerm || materialFilter || corteFilter) && (
                     <button
                         type="button"
                         className="btn-telemetry-toggle"
                         onClick={() => {
                             setSearchTerm('')
                             setMaterialFilter('')
-                            setPlotterFilter('')
                             setCorteFilter('')
                         }}
                     >

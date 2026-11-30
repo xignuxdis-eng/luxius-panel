@@ -216,25 +216,13 @@ export const getPixiStations = (): StationConfig[] => {
             id: 'corte',
             title: 'Refilado',
             description: 'Mesa de corte manual, refilado y trillado.',
-            x: 184,
+            x: 224,
             y: 164,
             width: 68,
             height: 62,
             color: '#ec4899',
             icon: '✂️',
             propsScale: 0.58
-        },
-        {
-            id: 'plotter_corte',
-            title: 'Plotter Corte',
-            description: 'Mimaki CG-60SR (0.60m) - Medio corte y troquelado.',
-            x: 270,
-            y: 164,
-            width: 84,
-            height: 64,
-            color: '#06b6d4',
-            icon: '📐',
-            propsScale: 0.65
         },
         {
             id: 'caja',
@@ -260,45 +248,15 @@ export const ordersForStation = (stationId: StationId, ordersList: Order[]): Ord
     if (stationId === 'diseno') return ordersList.filter(o => o.status === 'diseno' || o.status === 'rebotado');
     if (stationId === 'plotter1') {
         // Roland RS-640 (1.60m)
-        return ordersList.filter(o => {
-            if (o.status !== 'orden') return false;
-            if (o.maquinaId === 1 || o.maquinaId === 901) return true;
-            if (o.maquinaId === 2 || o.maquinaId === 902) return false;
-            const w = Math.min(Number(o.ancho) || 0, Number(o.alto) || 0);
-            const realW = w > 20 ? w / 100 : w;
-            return realW <= 1.60;
-        });
-    }
-    if (stationId === 'plotter2') {
-        // Roland SolJet Pro III (1.90m)
-        return ordersList.filter(o => {
-            if (o.status !== 'orden') return false;
-            if (o.maquinaId === 2 || o.maquinaId === 902) return true;
-            if (o.maquinaId === 1 || o.maquinaId === 901) return false;
-            const w = Math.min(Number(o.ancho) || 0, Number(o.alto) || 0);
-            const realW = w > 20 ? w / 100 : w;
-            return realW > 1.60;
-        });
+        return ordersList.filter(o => o.status === 'orden');
     }
     if (stationId.startsWith('maquina_')) {
         const mId = parseInt(stationId.replace('maquina_', ''), 10);
         return ordersList.filter(o => o.status === 'orden' && o.maquinaId === mId);
     }
-    // Sector nuevo: Plotter de corte (Mimaki CG-60SR)
-    if (stationId === 'plotter_corte') {
-        return ordersList.filter(o => {
-            const hasCorte = o.corte && (o.corte.tipo === 'medio' || o.corte.tipo === 'completo');
-            if (!hasCorte) return false;
-            return o.status === 'impreso' || o.status === 'orden' || o.status === 'post';
-        });
-    }
-    // Refilado manual: órdenes impresas sin corte en plotter (o con corte ya finalizado)
+    // Refilado manual y terminación post-impresión
     if (stationId === 'corte') {
-        return ordersList.filter(o => {
-            const hasPlotterCorte = o.corte && (o.corte.tipo === 'medio' || o.corte.tipo === 'completo');
-            if (hasPlotterCorte && o.corte?.estado !== 'cortado') return false;
-            return o.status === 'impreso' || o.status === 'post';
-        });
+        return ordersList.filter(o => o.status === 'impreso' || o.status === 'post');
     }
     if (stationId === 'empaque') return ordersList.filter(o => o.status === 'completo');
     if (stationId === 'despacho') return ordersList.filter(o => o.status === 'entregado');

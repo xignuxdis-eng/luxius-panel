@@ -21,26 +21,6 @@ export const DEFAULT_MAQUINAS: Maquina[] = [
         ancho: 1.60,
         estado: 'online',
         habilitada: true
-    },
-    {
-        id: 2,
-        nombre: 'Roland SolJet Pro III',
-        tipo: 'Plotter Gran Formato',
-        categoria: 'impresion',
-        anchoMaximo: 1.90,
-        ancho: 1.90,
-        estado: 'online',
-        habilitada: true
-    },
-    {
-        id: 3,
-        nombre: 'Mimaki CG-60SR',
-        tipo: 'Plotter de Corte',
-        categoria: 'corte',
-        anchoMaximo: 0.60,
-        ancho: 0.60,
-        estado: 'online',
-        habilitada: true
     }
 ];
 
@@ -61,26 +41,20 @@ function healMaquinasList(list: Maquina[]): { list: Maquina[], changed: boolean 
         return { list: [...DEFAULT_MAQUINAS], changed: true };
     }
     let changed = false;
-    const cloned = list.map(m => ({ ...m }));
+    // Quitar SolJet Pro III y Mimaki CG-60SR si quedaron cacheadas en localStorage/API
+    const filtered = list
+        .filter(m => !/soljet|mimaki/i.test(m.nombre || ''))
+        .map(m => ({ ...m }));
 
-    // Identificar impresoras (no de corte)
-    const printMachines = cloned.filter(m => !isCutMachine(m));
-
-    // Si la segunda impresora tiene ID 2 o repite el nombre de la primera o dice RS-640:
-    if (printMachines.length >= 2) {
-        const m1 = printMachines[0];
-        const m2 = printMachines[1];
-        if (m2.id === 2 || m2.nombre === m1.nombre || m2.nombre.toLowerCase().includes('640') || m2.anchoMaximo === 1.90) {
-            if (m2.nombre !== 'Roland SolJet Pro III' || m2.anchoMaximo !== 1.90) {
-                m2.nombre = 'Roland SolJet Pro III';
-                m2.anchoMaximo = 1.90;
-                m2.ancho = 1.90;
-                m2.tipo = 'Plotter Gran Formato';
-                m2.categoria = 'impresion';
-                changed = true;
-            }
-        }
+    if (filtered.length !== list.length) {
+        changed = true;
     }
+
+    if (filtered.length === 0) {
+        return { list: [...DEFAULT_MAQUINAS], changed: true };
+    }
+
+    const printMachines = filtered.filter(m => !isCutMachine(m));
 
     // Asegurar que la primera impresora sea RS-640 (1.60m)
     if (printMachines.length >= 1) {
@@ -93,23 +67,7 @@ function healMaquinasList(list: Maquina[]): { list: Maquina[], changed: boolean 
         }
     }
 
-    // Asegurar que el Plotter de corte Mimaki CG-60SR esté presente
-    const hasCutter = cloned.some(m => isCutMachine(m) || m.id === 3 || m.nombre.toLowerCase().includes('mimaki'));
-    if (!hasCutter) {
-        cloned.push({
-            id: 3,
-            nombre: 'Mimaki CG-60SR',
-            tipo: 'Plotter de Corte',
-            categoria: 'corte',
-            anchoMaximo: 0.60,
-            ancho: 0.60,
-            estado: 'online',
-            habilitada: true
-        });
-        changed = true;
-    }
-
-    return { list: cloned, changed };
+    return { list: filtered, changed };
 }
 
 export function getMaquinas(): Maquina[] {

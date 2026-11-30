@@ -79,14 +79,13 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
     const watchedMaquinaId = watch('maquinaId')
     const watchedCorteTipo = watch('corteTipo')
 
-    // Verificación de escala de plotters (RS-640: 1.60m máx | SolJet Pro III: 1.90m máx)
+    // Verificación de escala de plotter (RS-640: 1.60m máx)
     const numW = Number(watchedAncho) || 0
     const numH = Number(watchedAlto) || 0
     const realW = numW > 20 ? numW / 100 : numW
     const realH = numH > 20 ? numH / 100 : numH
     const minDim = (realW > 0 && realH > 0) ? Math.min(realW, realH) : (realW || realH || 0)
     const exceedsRS640 = minDim > 1.60
-    const exceedsSoljet = minDim > 1.90
 
     const [isParticular, setIsParticular] = useState<boolean>(() => {
         return !!(order as any)?.esParticular;
@@ -2645,7 +2644,7 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
                                         </div>
                                     )}
 
-                                    {/* Selector de Plotter de Impresión y Servicio de Corte Mimaki */}
+                                    {/* Selector de Plotter de Impresión y Servicio de Corte */}
                                     <div className="form-group" style={{ gridColumn: 'span 4', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', marginTop: '6px' }}>
                                         {/* Plotter de Impresión (solo personal interno) */}
                                         {user?.role !== 'cliente' && (
@@ -2660,28 +2659,25 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
                                                         <span>🖨️</span> Plotter de Impresión
                                                     </label>
                                                     {exceedsRS640 && (
-                                                        <span style={{ fontSize: '0.7rem', padding: '2px 6px', borderRadius: '4px', background: '#0284c7', color: '#fff', fontWeight: 700 }}>
-                                                            Ancho &gt; 1.60m: SolJet Pro III
+                                                        <span style={{ fontSize: '0.7rem', padding: '2px 6px', borderRadius: '4px', background: '#d97706', color: '#fff', fontWeight: 700 }}>
+                                                            Supera 1.60m (paños)
                                                         </span>
                                                     )}
                                                 </div>
                                                 <select
                                                     {...register('maquinaId', { valueAsNumber: true })}
-                                                    value={exceedsRS640 ? 2 : (watchedMaquinaId || 1)}
+                                                    value={watchedMaquinaId || 1}
                                                     onChange={(e) => setValue('maquinaId', Number(e.target.value))}
                                                     className="input-field"
                                                     style={{ width: '100%', fontSize: '0.85rem' }}
                                                 >
-                                                    <option value={1} disabled={exceedsRS640}>
-                                                        Roland VersaArt RS-640 (Ancho máx: 1.60m){exceedsRS640 ? ' — No cabe' : ''}
-                                                    </option>
-                                                    <option value={2}>
-                                                        Roland SolJet Pro III (Ancho máx: 1.90m)
+                                                    <option value={1}>
+                                                        Roland VersaArt RS-640 (Ancho máx: 1.60m)
                                                     </option>
                                                 </select>
-                                                {exceedsSoljet && (
+                                                {exceedsRS640 && (
                                                     <div style={{ fontSize: '0.72rem', color: '#f59e0b', marginTop: '4px' }}>
-                                                        ⚠️ Medida ({minDim.toFixed(2)}m) supera 1.90m. Requerirá armado por paños/soldadura.
+                                                        ⚠️ Medida ({minDim.toFixed(2)}m) supera 1.60m. Requerirá armado por paños/soldadura.
                                                     </div>
                                                 )}
                                             </div>

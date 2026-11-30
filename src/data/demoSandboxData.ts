@@ -95,26 +95,6 @@ export const DEMO_MAQUINAS: Maquina[] = [
         ancho: 1.60,
         estado: 'online',
         habilitada: true
-    },
-    {
-        id: 902,
-        nombre: 'Roland SolJet Pro III',
-        tipo: 'Plotter Gran Formato',
-        categoria: 'impresion',
-        anchoMaximo: 1.90,
-        ancho: 1.90,
-        estado: 'online',
-        habilitada: true
-    },
-    {
-        id: 903,
-        nombre: 'Mimaki CG-60SR',
-        tipo: 'Plotter de Corte',
-        categoria: 'corte',
-        anchoMaximo: 0.60,
-        ancho: 0.60,
-        estado: 'online',
-        habilitada: true
     }
 ]
 

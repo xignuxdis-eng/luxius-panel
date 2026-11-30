@@ -29,8 +29,7 @@ export const StationModal: React.FC<StationModalProps> = ({
 
     const getStationRoute = (id: StationId): { path: string; label: string } => {
         if (id === 'diseno') return { path: '/diseno', label: 'Área de Diseño' };
-        if (id === 'plotter1' || id === 'plotter2' || id.startsWith('maquina_')) return { path: '/impresion', label: 'Listado de Impresión' };
-        if (id === 'plotter_corte') return { path: '/impresion', label: 'Plotter de Corte' };
+        if (id === 'plotter1' || id.startsWith('maquina_')) return { path: '/impresion', label: 'Listado de Impresión' };
         if (id === 'insumos') return { path: '/stock', label: 'Stock & Materiales' };
         if (id === 'corte') return { path: '/impresion', label: 'Refilado / Impresión' };
         if (id === 'empaque') return { path: '/entrada', label: 'Empaque / Órdenes' };
@@ -52,13 +51,10 @@ export const StationModal: React.FC<StationModalProps> = ({
 
         const printMs = maquinas.filter(m => !isCutMachine(m));
         const m1 = (maquinas.find(m => m.id === 1)?.nombre || printMs[0]?.nombre || 'ROLAND RS-640 (1.60M)').toUpperCase();
-        const m2 = (maquinas.find(m => m.id === 2)?.nombre || printMs[1]?.nombre || 'ROLAND SOLJET PRO III (1.90M)').toUpperCase();
 
         switch (stationId) {
             case 'diseno': return '🖥️ ÁREA DE DISEÑO & PRE-PRENSA';
             case 'plotter1': return `🖨️ ${m1}`;
-            case 'plotter2': return `🖨️ ${m2}`;
-            case 'plotter_corte': return '📐 PLOTTER DE CORTE';
             case 'insumos': return '🎨 STOCK DE INSUMOS & MATERIALES';
             case 'corte': return '✂️ MESA DE REFILADO & CORTE';
             case 'empaque': return '📦 MESA DE EMPAQUETADO';
@@ -78,31 +74,9 @@ export const StationModal: React.FC<StationModalProps> = ({
             case 'diseno':
                 return orders.filter(o => o.status === 'diseno' || o.status === 'rebotado' || o.status === 'relevamiento');
             case 'plotter1':
-                return orders.filter(o => {
-                    if (o.status !== 'orden') return false;
-                    if (o.maquinaId === 1 || o.maquinaId === 901) return true;
-                    if (o.maquinaId === 2 || o.maquinaId === 902) return false;
-                    const w = Math.min(Number(o.ancho) || 0, Number(o.alto) || 0);
-                    const realW = w > 20 ? w / 100 : w;
-                    return realW <= 1.60;
-                });
-            case 'plotter2':
-                return orders.filter(o => {
-                    if (o.status !== 'orden') return false;
-                    if (o.maquinaId === 2 || o.maquinaId === 902) return true;
-                    if (o.maquinaId === 1 || o.maquinaId === 901) return false;
-                    const w = Math.min(Number(o.ancho) || 0, Number(o.alto) || 0);
-                    const realW = w > 20 ? w / 100 : w;
-                    return realW > 1.60;
-                });
-            case 'plotter_corte':
-                return orders.filter(o => o.corte && (o.corte.tipo === 'medio' || o.corte.tipo === 'completo') && (o.status === 'impreso' || o.status === 'orden' || o.status === 'post'));
+                return orders.filter(o => o.status === 'orden');
             case 'corte':
-                return orders.filter(o => {
-                    const hasCorte = o.corte && (o.corte.tipo === 'medio' || o.corte.tipo === 'completo');
-                    if (hasCorte && o.corte?.estado !== 'cortado') return false;
-                    return o.status === 'impreso' || o.status === 'post';
-                });
+                return orders.filter(o => o.status === 'impreso' || o.status === 'post');
             case 'empaque':
                 return orders.filter(o => o.status === 'completo');
             case 'despacho':
@@ -315,7 +289,7 @@ export const StationModal: React.FC<StationModalProps> = ({
                                     </span>
                                 </div>
                                 {isPrinting && tele.current_job && (
-                                    <div style={{ backgroundColor: '#1e293b', padding: '8px', borderRadius: '3px', borderLeft: '3px solid #38bdf8', marginBottom: '8px' }}>
+                                    <div style={{ backgroundColor: '#1e293b', padding: '8px', borderRadius: '3px', border: '1px solid #38bdf8', marginBottom: '8px' }}>
                                         <div style={{ fontSize: '9px', color: '#f8fafc', fontWeight: 'bold' }}>
                                             📄 {tele.current_job.job_name}
                                         </div>
@@ -450,7 +424,7 @@ export const StationModal: React.FC<StationModalProps> = ({
                                             </>
                                         )}
 
-                                        {(stationId === 'plotter1' || stationId === 'plotter2') && (
+                                        {stationId === 'plotter1' && (
                                             <button
                                                 onClick={() => {
                                                     audioEngine.playPrintSweep();
@@ -467,35 +441,6 @@ export const StationModal: React.FC<StationModalProps> = ({
                                                 }}
                                             >
                                                 🖨️ Imprimir
-                                            </button>
-                                        )}
-
-                                        {stationId === 'plotter_corte' && (
-                                            <button
-                                                onClick={async () => {
-                                                    audioEngine.playScissorsCut();
-                                                    const updatedCorte = {
-                                                        tipo: order.corte?.tipo || 'medio',
-                                                        estado: (order.corte?.estado === 'cortado' ? 'pendiente' : 'cortado') as any,
-                                                        maquinaId: order.corte?.maquinaId || 3
-                                                    };
-                                                    const { saveOrden } = await import('@/data/db');
-                                                    await saveOrden({ ...order, corte: updatedCorte });
-                                                    if (onUpdateOrderStatus) onUpdateOrderStatus(order.id, order.status);
-                                                }}
-                                                style={{
-                                                    backgroundColor: order.corte?.estado === 'cortado' ? '#10b981' : '#0284c7',
-                                                    color: '#fff',
-                                                    border: '1px solid #ffffff',
-                                                    padding: '6px 8px',
-                                                    borderRadius: '3px',
-                                                    fontSize: '8px',
-                                                    cursor: 'pointer',
-                                                    fontWeight: 'bold'
-                                                }}
-                                                title="Marcar corte en plotter como completado"
-                                            >
-                                                {order.corte?.estado === 'cortado' ? '✅ Cortado' : '⚡ Marcar Cortado'}
                                             </button>
                                         )}
 
