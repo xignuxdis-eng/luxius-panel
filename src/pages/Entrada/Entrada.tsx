@@ -92,6 +92,8 @@ export default function Entrada() {
     const [statusFilter, setStatusFilter] = useState('orden')
     const [calidadFilter] = useState('')
     const [materialFilter, setMaterialFilter] = useState('')
+    const [bobinaFilter, setBobinaFilter] = useState('')
+    const [terminacionFilter, setTerminacionFilter] = useState('')
     const [categoryFilter, setCategoryFilter] = useState('')
     const [tagFilter, setTagFilter] = useState<string>('')
     const [tagPopoverOrderId, setTagPopoverOrderId] = useState<number | string | null>(null)
@@ -110,7 +112,7 @@ export default function Entrada() {
     // Clear selection when switching tabs or changing filters
     useEffect(() => {
         setSelectedIds(new Set())
-    }, [viewTab, searchTerm, statusFilter, materialFilter, categoryFilter, tagFilter])
+    }, [viewTab, searchTerm, statusFilter, materialFilter, bobinaFilter, terminacionFilter, categoryFilter, tagFilter])
 
     const { user } = useAuthStore()
     const isAdmin = (user?.role as string) === 'administrador' || (user?.role as string) === 'principal' || (user?.role as string) === 'sistema'
@@ -214,6 +216,37 @@ export default function Entrada() {
             const matchesCategory = categoryFilter === '' || order.category === categoryFilter;
             const matchesTag = !tagFilter || (order.tags && order.tags.includes(tagFilter));
 
+            let matchesBobina = true;
+            if (bobinaFilter !== '') {
+                const orderBobina = getConsumptionUtil(order, allMateriales).bobina;
+                matchesBobina = orderBobina !== null && Math.abs(parseFloat(orderBobina) - parseFloat(bobinaFilter)) < 0.015;
+            }
+
+            let matchesTerminacion = true;
+            if (terminacionFilter !== '') {
+                const activeSrvKeys = Object.entries(order.servicios || {})
+                    .filter(([, v]) => Boolean(v))
+                    .map(([k]) => k);
+                const hasLaminado = Boolean(order.laminado) || activeSrvKeys.some(k => /lam/i.test(k));
+                const hasCorte = Boolean(order.corte && (order.corte.tipo === 'medio' || order.corte.tipo === 'completo'));
+                const hasAnyFinishing = hasLaminado || hasCorte || Boolean(order.panelizado) || Boolean(order.bordado) || (order.accesorios && order.accesorios.length > 0) || (order.portabanners || 0) > 0 || activeSrvKeys.length > 0;
+
+                if (terminacionFilter === '__laminado') {
+                    matchesTerminacion = hasLaminado;
+                } else if (terminacionFilter === '__corte') {
+                    matchesTerminacion = hasCorte;
+                } else if (terminacionFilter === '__panelizado') {
+                    matchesTerminacion = Boolean(order.panelizado);
+                } else if (terminacionFilter === '__con_terminaciones') {
+                    matchesTerminacion = hasAnyFinishing;
+                } else if (terminacionFilter === '__sin_terminaciones') {
+                    matchesTerminacion = !hasAnyFinishing;
+                } else if (terminacionFilter.startsWith('srv:')) {
+                    const targetKey = terminacionFilter.slice(4);
+                    matchesTerminacion = Boolean(order.servicios && order.servicios[targetKey]);
+                }
+            }
+
             const isArtista = isDesignerRole(user?.role);
             const isImpresor = user?.role === 'impresion';
             const isRelevantForImpresor = ['orden', 'impreso', 'post', 'completo', 'entregado'].includes(order.status);
@@ -241,9 +274,53 @@ export default function Entrada() {
 
             if (isImpresor && !isRelevantForImpresor) return false;
 
-            return matchesSearch && matchesCalidad && matchesMaterial && matchesCategory && matchesTag;
+            return matchesSearch && matchesCalidad && matchesMaterial && matchesBobina && matchesTerminacion && matchesCategory && matchesTag;
         });
-    }, [orders, searchTerm, calidadFilter, materialFilter, categoryFilter, tagFilter, user, allClientes]);
+    }, [orders, searchTerm, calidadFilter, materialFilter, bobinaFilter, terminacionFilter, categoryFilter, tagFilter, user, allClientes, allMateriales]);
+
+    // Opciones dinámicas para combos de Material, Ancho de Bobina y Terminaciones
+    const availableMaterials = useMemo(() => {
+        const codes = new Set<string>();
+        orders.forEach(o => {
+            if (o.status !== 'eliminado' && o.material && o.material.trim()) {
+                codes.add(o.material.trim());
+            }
+        });
+        return Array.from(codes)
+            .map(code => {
+                const mat = allMateriales.find(m => m.codigo.toLowerCase() === code.toLowerCase());
+                return {
+                    code,
+                    label: mat?.descripcion ? `${code} — ${mat.descripcion}` : code
+                };
+            })
+            .sort((a, b) => a.label.localeCompare(b.label, 'es'));
+    }, [orders, allMateriales]);
+
+    const availableBobinas = useMemo(() => {
+        const widths = new Set<string>();
+        orders.forEach(o => {
+            if (o.status === 'eliminado') return;
+            if (materialFilter && o.material !== materialFilter) return;
+            const b = getConsumptionUtil(o, allMateriales).bobina;
+            if (b) {
+                const num = parseFloat(b);
+                if (!Number.isNaN(num) && num > 0) widths.add(num.toFixed(2));
+            }
+        });
+        return Array.from(widths).sort((a, b) => parseFloat(a) - parseFloat(b));
+    }, [orders, materialFilter, allMateriales]);
+
+    const availableServiceKeys = useMemo(() => {
+        const keys = new Set<string>();
+        orders.forEach(o => {
+            if (o.status === 'eliminado' || !o.servicios) return;
+            Object.entries(o.servicios).forEach(([k, v]) => {
+                if (v) keys.add(k);
+            });
+        });
+        return Array.from(keys).sort((a, b) => a.localeCompare(b, 'es'));
+    }, [orders]);
 
     const filteredOrders = useMemo(() => {
         if (!statusFilter) return baseOrders;
@@ -504,6 +581,8 @@ export default function Entrada() {
         setSearchTerm('')
         setStatusFilter('')
         setMaterialFilter('')
+        setBobinaFilter('')
+        setTerminacionFilter('')
         setCategoryFilter('')
         setTagFilter('')
     }
@@ -733,6 +812,18 @@ export default function Entrada() {
                 setSearchTerm={setSearchTerm}
                 statusFilter={statusFilter}
                 setStatusFilter={setStatusFilter}
+                materialFilter={materialFilter}
+                setMaterialFilter={(val) => {
+                    setMaterialFilter(val)
+                    setBobinaFilter('')
+                }}
+                availableMaterials={availableMaterials}
+                bobinaFilter={bobinaFilter}
+                setBobinaFilter={setBobinaFilter}
+                availableBobinas={availableBobinas}
+                terminacionFilter={terminacionFilter}
+                setTerminacionFilter={setTerminacionFilter}
+                availableServiceKeys={availableServiceKeys}
                 onClearFilters={handleClearFilters}
                 displayedOrdersCount={displayedOrders.length}
                 displayedTotals={displayedTotals}

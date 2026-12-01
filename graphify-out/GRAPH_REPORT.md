@@ -1,18 +1,18 @@
 # Graph Report - Sitio XignuX  (2026-11-30)
 
 ## Corpus Check
-- 472 files · ~796,151 words
+- 472 files · ~796,885 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 185 file(s) not represented in the graph (top: (none) 63, .css 49, .xml 10)
 - WARNING: 185 of 882 files seen (21%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 4240 nodes · 8630 edges · 280 communities (222 shown, 58 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 386 edges (avg confidence: 0.92)
+- 4240 nodes · 8631 edges · 280 communities (222 shown, 58 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 387 edges (avg confidence: 0.92)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e88c4d95`
+- Built from commit: `15f776a5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -273,7 +273,7 @@
 - materialAudit.ts
 
 ## God Nodes (most connected - your core abstractions)
-1. `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` - 143 edges
+1. `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` - 144 edges
 2. `react` - 127 edges
 3. `Order` - 78 edges
 4. `Button()` - 68 edges
@@ -285,28 +285,28 @@
 10. `__wbg_get_imports()` - 45 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Sesión 03/10/2026: Roadmap Ítems 1, 3 y 4 — Etiquetas Operativas, Bot de Telegram Fase 1 y Gate A4 Certificado (completado)` --references--> `saveOrden()`  [INFERRED]
-  XANA_MEMORIA_SISTEMA.md → src/data/db/orders.db.ts
-- `Módulo 4: Taller y Planificación (Nesting 2D & Lotes)` --references--> `mergeOrdersIntoBatch()`  [INFERRED]
-  docs/roadmaps/ROADMAP_MANUAL_OPERATIVO_LUXIUS.md → src/data/db/orders.db.ts
-- `Sesión 05/10/2026: Motor de Nesting 2D en Bobina Continua y Unificación de Lotes (completado)` --references--> `mergeOrdersIntoBatch()`  [INFERRED]
-  XANA_MEMORIA_SISTEMA.md → src/data/db/orders.db.ts
 - `B. Generador de Presupuestos y OTs en PDF` --references--> `batchOptimizePdfThumbnails()`  [INFERRED]
   XANA_MEMORIA_SISTEMA.md → src/utils/pdfImageOptimizer.ts
 - `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `GameInfo`  [INFERRED]
   XANA_MEMORIA_SISTEMA.md → src/components/arcade/ArcadeModal.tsx
+- `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `destroyTextureCache()`  [INFERRED]
+  XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopSprites.ts
+- `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `getTextureCacheSize()`  [INFERRED]
+  XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopSprites.ts
+- `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `Chore`  [INFERRED]
+  XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopWorkers.ts
 
 ## Import Cycles
-- 2-file cycle: `src/data/db/cache.ts -> src/data/db/inventory.db.ts -> src/data/db/cache.ts`
 - 2-file cycle: `src/pages/Dashboard/CalendarView.tsx -> src/pages/Dashboard/DayDetailsModal.tsx -> src/pages/Dashboard/CalendarView.tsx`
-- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/BancosView.tsx -> src/pages/ABM/ABM.tsx`
-- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CalidadesView.tsx -> src/pages/ABM/ABM.tsx`
 - 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/ClientesView.tsx -> src/pages/ABM/ABM.tsx`
-- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CombosView.tsx -> src/pages/ABM/ABM.tsx`
 - 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/MaterialesView.tsx -> src/pages/ABM/ABM.tsx`
-- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/MonedasView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CalidadesView.tsx -> src/pages/ABM/ABM.tsx`
 - 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/TarifasXignuxView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/BancosView.tsx -> src/pages/ABM/ABM.tsx`
 - 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CajasView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CombosView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/MonedasView.tsx -> src/pages/ABM/ABM.tsx`
+- 2-file cycle: `src/data/db/cache.ts -> src/data/db/inventory.db.ts -> src/data/db/cache.ts`
 - 3-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/CombosView.tsx -> src/pages/ABM/ComboModal.tsx -> src/pages/ABM/ABM.tsx`
 - 3-file cycle: `src/pages/ABM/ABM.tsx -> src/pages/ABM/ClientesView.tsx -> src/pages/ABM/ClienteReporteModal.tsx -> src/pages/ABM/ABM.tsx`
 
@@ -1206,17 +1206,17 @@ Nodes (5): auditMaterials(), findMaterial(), MaterialAuditResult, MissingVariati
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` connect `pricingEngine.ts` to `data/db.ts`, `Modal`, `NuevoPedidoModal.tsx`, `orderFileDownloader.ts`, `Entrada.tsx`, `stockForecast.ts`, `Order`, `workshopPet.ts`, `workshopEvents.ts`, `MobileWorkshopApp.tsx`, `WorkerCrew`, `🧠 XANA MEMORIA DEL SISTEMA - CONTEXTO MAESTRO DEL ECOSISTEMA LUXIUS`, `RedrawerStudio.tsx`, `WorkshopCanvasPixi.tsx`, `🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias`, `NestingStudioModal.tsx`, `SnesEmulatorGame.tsx`, `system.db.ts`, `getMateriales`, `cache.ts`, `workshopSheets.ts`, `generateLabelPdf.ts`, `LuxiusApp`, `materialAudit.ts`, `ArcadeModal.tsx`, `scripts/sync_r2_to_drive.py`, `App.tsx`, `workshopWorkers.ts`, `WorkshopCanvasPixi`, `machines.db.ts`, `UniversalFilePreview.tsx`, `WorkshopFx`, `SuiteCraft.tsx`, `fileMetadataParser.ts`, `ripLogReconcile.ts`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`?**
-  _High betweenness centrality (0.113) - this node is a cross-community bridge._
-- **Are the 141 inferred relationships involving `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` (e.g. with `.init()` and `buscar_presupuesto_por_archivo()`) actually correct?**
-  _`6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` has 141 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `react` connect `MobileWorkshopApp.tsx` to `data/db.ts`, `Modal`, `NuevoPedidoModal.tsx`, `ArkanoidGame.tsx`, `orderFileDownloader.ts`, `AudioEngine`, `Entrada.tsx`, `Order`, `XanaAssistant.tsx`, `workshopPet.ts`, `MediaPlayer.tsx`, `pricingEngine.ts`, `RedrawerStudio.tsx`, `WorkshopCanvasPixi.tsx`, `NestingStudioModal.tsx`, `SnesEmulatorGame.tsx`, `system.db.ts`, `TetrisGame.tsx`, `cache.ts`, `getMateriales`, `workshopSheets.ts`, `generateLabelPdf.ts`, `PrintSheeterStudio.tsx`, `ArcadeModal.tsx`, `pricing.db.ts`, `package.json`, `GameShell.tsx`, `App.tsx`, `XanaBoard.tsx`, `SnesSaveStatesModal.tsx`, `main.tsx`, `machines.db.ts`, `PrepressInspectorTab.tsx`, `dependencies`, `formatOTNumber`, `UniversalFilePreview.tsx`, `SuiteCraft.tsx`, `ripLogReconcile.ts`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`?**
+  _High betweenness centrality (0.090) - this node is a cross-community bridge._
+- **Are the 142 inferred relationships involving `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` (e.g. with `.init()` and `buscar_presupuesto_por_archivo()`) actually correct?**
+  _`6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` has 142 INFERRED edges - model-reasoned connections that need verification._
 - **Should `data/db.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.07198748043818466 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `MobileWorkshopApp.tsx` to `data/db.ts`, `Modal`, `NuevoPedidoModal.tsx`, `ArkanoidGame.tsx`, `orderFileDownloader.ts`, `AudioEngine`, `Entrada.tsx`, `Order`, `XanaAssistant.tsx`, `workshopPet.ts`, `MediaPlayer.tsx`, `pricingEngine.ts`, `RedrawerStudio.tsx`, `WorkshopCanvasPixi.tsx`, `NestingStudioModal.tsx`, `SnesEmulatorGame.tsx`, `system.db.ts`, `TetrisGame.tsx`, `cache.ts`, `getMateriales`, `workshopSheets.ts`, `generateLabelPdf.ts`, `PrintSheeterStudio.tsx`, `ArcadeModal.tsx`, `pricing.db.ts`, `package.json`, `GameShell.tsx`, `App.tsx`, `XanaBoard.tsx`, `SnesSaveStatesModal.tsx`, `main.tsx`, `machines.db.ts`, `PrepressInspectorTab.tsx`, `dependencies`, `formatOTNumber`, `UniversalFilePreview.tsx`, `SuiteCraft.tsx`, `ripLogReconcile.ts`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+- **Why does `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` connect `pricingEngine.ts` to `data/db.ts`, `Modal`, `NuevoPedidoModal.tsx`, `orderFileDownloader.ts`, `Entrada.tsx`, `stockForecast.ts`, `Order`, `workshopPet.ts`, `workshopEvents.ts`, `MobileWorkshopApp.tsx`, `WorkerCrew`, `🧠 XANA MEMORIA DEL SISTEMA - CONTEXTO MAESTRO DEL ECOSISTEMA LUXIUS`, `RedrawerStudio.tsx`, `WorkshopCanvasPixi.tsx`, `🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias`, `NestingStudioModal.tsx`, `SnesEmulatorGame.tsx`, `system.db.ts`, `getMateriales`, `cache.ts`, `workshopSheets.ts`, `generateLabelPdf.ts`, `LuxiusApp`, `materialAudit.ts`, `ArcadeModal.tsx`, `scripts/sync_r2_to_drive.py`, `App.tsx`, `workshopWorkers.ts`, `WorkshopCanvasPixi`, `machines.db.ts`, `UniversalFilePreview.tsx`, `WorkshopFx`, `SuiteCraft.tsx`, `fileMetadataParser.ts`, `ripLogReconcile.ts`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`?**
+  _High betweenness centrality (0.088) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `Order` (e.g. with `Datos del plotter` and `10. 🔄 Migración Integral y Rescate de Datos: Neon -> Supabase (11/10/2026)`) actually correct?**
   _`Order` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Modal` be split into smaller, more focused modules?**
   _Cohesion score 0.0953058321479374 - nodes in this community are weakly interconnected._
 - **Why does `WorkshopCanvasPixi()` connect `WorkshopCanvasPixi` to `data/db.ts`, `AudioEngine`, `Order`, `workshopPet.ts`, `workshopSeason.ts`, `workshopEvents.ts`, `WorkshopSky`, `WorkerCrew`, `WorkshopPet`, `pricingEngine.ts`, `WorkshopCanvasPixi.tsx`, `cache.ts`, `workshopSheets.ts`, `App.tsx`, `workshopStationProps.ts`, `4. Sub-etapas (cada una = 1 commit local + captura con marca + `SESION_LOG.md`)`, `workshopVoice.ts`, `workshopSpriteOverrides.ts`, `machines.db.ts`, `workshopGuests.ts`, `WorkshopFx`, `workshopBubbles.ts`?**
-  _High betweenness centrality (0.032) - this node is a cross-community bridge._
+  _High betweenness centrality (0.026) - this node is a cross-community bridge._

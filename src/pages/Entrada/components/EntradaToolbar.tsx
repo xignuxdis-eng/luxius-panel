@@ -7,6 +7,15 @@ export interface EntradaToolbarProps {
     setSearchTerm: (s: string) => void;
     statusFilter: string;
     setStatusFilter: (s: string) => void;
+    materialFilter: string;
+    setMaterialFilter: (m: string) => void;
+    availableMaterials: Array<{ code: string; label: string }>;
+    bobinaFilter: string;
+    setBobinaFilter: (b: string) => void;
+    availableBobinas: string[];
+    terminacionFilter: string;
+    setTerminacionFilter: (t: string) => void;
+    availableServiceKeys: string[];
     onClearFilters: () => void;
     displayedOrdersCount: number;
     displayedTotals: { m2: number; ml: number };
@@ -24,6 +33,15 @@ export function EntradaToolbar({
     setSearchTerm,
     statusFilter,
     setStatusFilter,
+    materialFilter,
+    setMaterialFilter,
+    availableMaterials,
+    bobinaFilter,
+    setBobinaFilter,
+    availableBobinas,
+    terminacionFilter,
+    setTerminacionFilter,
+    availableServiceKeys,
     onClearFilters,
     displayedOrdersCount,
     displayedTotals,
@@ -35,6 +53,19 @@ export function EntradaToolbar({
     viewTab,
     setViewTab
 }: EntradaToolbarProps) {
+    const activeScopeParts: string[] = [];
+    if (materialFilter) activeScopeParts.push(materialFilter);
+    if (bobinaFilter) activeScopeParts.push(`${bobinaFilter}m`);
+    if (terminacionFilter) {
+        const tLabel =
+            terminacionFilter === '__laminado' ? 'Laminado'
+            : terminacionFilter === '__corte' ? 'Corte'
+            : terminacionFilter === '__panelizado' ? 'Panelizado'
+            : terminacionFilter === '__con_terminaciones' ? 'Con Term.'
+            : terminacionFilter === '__sin_terminaciones' ? 'Sin Term.'
+            : terminacionFilter.replace(/^srv:/, '');
+        activeScopeParts.push(tLabel);
+    }
     return (
         <>
             {/* ACTION BAR */}
@@ -73,11 +104,72 @@ export function EntradaToolbar({
                             <option value="entregado">Entregado</option>
                         </select>
 
+                        <select
+                            className="filter-select"
+                            aria-label="Filtrar por material"
+                            value={materialFilter}
+                            onChange={(e) => setMaterialFilter(e.target.value)}
+                            title="Filtrar órdenes por material"
+                        >
+                            <option value="">Todos los Materiales</option>
+                            {availableMaterials.map(mat => (
+                                <option key={mat.code} value={mat.code}>{mat.label}</option>
+                            ))}
+                        </select>
+
+                        <select
+                            className="filter-select"
+                            aria-label="Filtrar por ancho de bobina"
+                            value={bobinaFilter}
+                            onChange={(e) => setBobinaFilter(e.target.value)}
+                            title="Filtrar órdenes por ancho de bobina"
+                            disabled={availableBobinas.length === 0}
+                        >
+                            <option value="">Todos los Anchos</option>
+                            {availableBobinas.map(b => (
+                                <option key={b} value={b}>Bobina {b}m</option>
+                            ))}
+                        </select>
+
+                        <select
+                            className="filter-select"
+                            aria-label="Filtrar por terminaciones"
+                            value={terminacionFilter}
+                            onChange={(e) => setTerminacionFilter(e.target.value)}
+                            title="Filtrar órdenes por terminaciones o servicios"
+                        >
+                            <option value="">Todas las Terminaciones</option>
+                            <option value="__laminado">Con Laminado</option>
+                            <option value="__corte">Con Corte (MEDC / CORT)</option>
+                            <option value="__panelizado">Con Panelizado</option>
+                            <option value="__con_terminaciones">Con cualquier terminación</option>
+                            <option value="__sin_terminaciones">Sin terminaciones</option>
+                            {availableServiceKeys.length > 0 && (
+                                <optgroup label="Servicios específicos">
+                                    {availableServiceKeys.map(k => (
+                                        <option key={k} value={`srv:${k}`}>{k}</option>
+                                    ))}
+                                </optgroup>
+                            )}
+                        </select>
+
                         <Button variant="ghost" onClick={onClearFilters} size="sm">Limpiar</Button>
                     </div>
 
                     <div className="filter-actions">
                         <div className="results-summary-pills">
+                            {activeScopeParts.length > 0 && (
+                                <>
+                                    <span
+                                        className="summary-pill"
+                                        style={{ color: 'var(--primary-color)', fontWeight: 700 }}
+                                        title={`Filtro activo: ${activeScopeParts.join(' · ')}`}
+                                    >
+                                        {activeScopeParts.join(' · ')}
+                                    </span>
+                                    <span className="summary-divider">·</span>
+                                </>
+                            )}
                             <span className="summary-pill summary-pill-orders" title="Total de órdenes en la vista actual">
                                 <strong>{displayedOrdersCount}</strong> {displayedOrdersCount === 1 ? 'orden' : 'órdenes'}
                             </span>
