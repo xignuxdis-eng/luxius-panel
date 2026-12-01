@@ -5,6 +5,8 @@ import {
     formatArgTime,
     formatArgDate,
     formatArgDateTime,
+    toArgIsoDate,
+    addDaysArgIsoDate,
 } from './dateTime';
 
 describe('dateTime (hora fija de Argentina America/Argentina/Buenos_Aires)', () => {
@@ -36,5 +38,7 @@ describe('dateTime (hora fija de Argentina America/Argentina/Buenos_Aires)', () 
     it('formatea fechas en zona horaria de Argentina cuando en UTC ya cambió el día', () => {
         // 2026-11-15 01:00 UTC es todavía 14/11/2026 22:00 en Argentina
         expect(formatArgDate('2026-11-15T01:00:00Z', { day: '2-digit', month: '2-digit' })).toBe('14/11');
+        expect(toArgIsoDate('2026-11-15T01:00:00Z')).toBe('2026-11-14');
+        expect(addDaysArgIsoDate(2, '2026-11-15T01:00:00Z')).toBe('2026-11-16');
     });
 });

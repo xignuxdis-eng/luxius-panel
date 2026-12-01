@@ -3,6 +3,7 @@ import { XIGNUX_LOGO_LIGHT } from './logoBase64Light'
 import { resolveMediaUrl } from '@/data/db'
 import { batchOptimizePdfThumbnails } from './pdfImageOptimizer'
 import { generatePdfClientReport } from './generatePdfClientReport'
+import { formatArgDate } from './dateTime'
 
 export type BudgetPdfMode = 'detallado' | 'simplificado'
 
@@ -437,7 +438,7 @@ function buildOrderPageHtml(order: Order, mode: BudgetPdfMode, artworkItems: Art
     const dpiQuality = getDpiQuality(dpi)
 
     const otDisplay = order.ot || `OT-${strId(order.id)}`
-    const fecha = order.createdAt ? new Date(order.createdAt).toLocaleDateString('es-AR') : new Date().toLocaleDateString('es-AR')
+    const fecha = formatArgDate(order.createdAt ?? new Date())
 
     const totalNum = Number(order.total || order.subtotal || 0)
     const subtotalNum = Number(order.subtotal || order.total || 0)

@@ -9,6 +9,7 @@ import { API_URL, fetchWithTimeout } from './client';
 import { getMateriales } from './inventory.db';
 import { enrichOrdersWithCurrentStock } from '@/utils/stockForecast';
 import { formatOTNumber } from '@/utils/orderNumber';
+import { toArgIsoDate } from '@/utils/dateTime';
 
 export type { UpdateBatchGroupParams };
 
@@ -260,7 +261,7 @@ export async function saveOrden(order: Partial<Order>): Promise<Order> {
         archivosOriginales: order.archivosOriginales || [],
         fechaCreacion: order.fechaCreacion || now.toISOString(),
         createdAt: (order as any).createdAt || now.toISOString(),
-        fechaEntrega: order.fechaEntrega || now.toISOString().split('T')[0],
+        fechaEntrega: order.fechaEntrega || toArgIsoDate(now),
         ...order,
         id: Number(nextSeqId) || getNextSequentialId(localOrders),
         ot: otCode,

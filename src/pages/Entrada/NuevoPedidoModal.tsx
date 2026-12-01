@@ -6,6 +6,7 @@ import Button from '@components/ui/Button'
 import { UniversalFilePreview } from '@components/UniversalFilePreview'
 import { PDFDocument } from 'pdf-lib'
 import { getClientes, getMateriales, getCalidades, DEFAULT_CALIDADES, saveOrden, deleteOrden, getLogisticas, uploadFile, saveCliente, API_URL, getServiciosActivos, resolveMediaUrl, getCombos, getServicios, getAuthHeaders, refreshCollection, type ComboData } from '@data/db'
+import { addDaysArgIsoDate, getArgTodayIsoDate } from '@/utils/dateTime'
 import * as pdfjsLib from 'pdfjs-dist';
 // @ts-ignore
 import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.mjs?url';
@@ -64,7 +65,7 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
             copias: 1,
             calidad: '',
             prioridad: 0,
-            fechaEntrega: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            fechaEntrega: addDaysArgIsoDate(2),
             demasiasConfig: { top: false, bottom: false, left: false, right: false }
         }) as any
     })
@@ -267,7 +268,7 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
                 nombre: cleanName,
                 empresa: 'Particular',
                 habilitado: true,
-                fechaInicio: new Date().toISOString().split('T')[0]
+                fechaInicio: getArgTodayIsoDate()
             });
             setClientes(prev => [newC, ...prev]);
             handleSelectClient(newC);
@@ -1676,7 +1677,7 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
                     email: (user as any).email || '',
                     responsable: user.username,
                     habilitado: true,
-                    fechaInicio: new Date().toISOString().split('T')[0]
+                    fechaInicio: getArgTodayIsoDate()
                 });
                 data.clienteId = newClient.id;
             }
@@ -1858,7 +1859,7 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
                                 creadoPor: (order as any)?.creadoPor || user?.username || (user?.id ? String(user?.id) : undefined),
                                 usuarioId: (order as any)?.usuarioId || user?.id,
                                 fechaCreacion: new Date().toString(),
-                                fechaEntrega: data.fechaEntrega || new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                                fechaEntrega: data.fechaEntrega || addDaysArgIsoDate(2),
                                 tags: selectedTags,
                                 esParticular: isParticular,
                                 maquinaId: (itemAncho && itemAncho > 1.60) ? 2 : (Number(data.maquinaId) || 1),

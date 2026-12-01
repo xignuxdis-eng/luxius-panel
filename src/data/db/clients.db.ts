@@ -11,6 +11,7 @@ import {
 } from './cache';
 import { DEMO_CLIENTES } from '../demoSandboxData';
 import { API_URL, getAuthHeaders, fetchWithTimeout, syncDelete } from './client';
+import { getArgTodayIsoDate } from '@/utils/dateTime';
 
 export function getClientes(): Cliente[] {
     if (isDemoMode()) {
@@ -116,7 +117,7 @@ export async function saveCliente(cliente: Partial<Cliente>): Promise<Cliente> {
             vip: cliente.vip || false,
             categoria: cliente.categoria || 'Consumidor Final',
             responsable: cliente.responsable || 'Mostrador',
-            fechaInicio: cliente.fechaInicio || new Date().toISOString().split('T')[0],
+            fechaInicio: cliente.fechaInicio || getArgTodayIsoDate(),
             username: cliente.username || '',
             preciosEspeciales: cliente.preciosEspeciales || {}
         };

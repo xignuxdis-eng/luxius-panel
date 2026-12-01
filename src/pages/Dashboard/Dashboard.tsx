@@ -7,6 +7,7 @@ import { getStats, getOrdenes, getMateriales, saveOrden, getAuthHeaders, API_URL
 import CalendarView from './CalendarView'
 import QuickNotes from './QuickNotes'
 import { Order, isDesignerRole, isDesignerOwner } from '@/types'
+import { getArgTodayIsoDate } from '@/utils/dateTime'
 import './Dashboard.css'
 
 import WorkshopDashboard from '@components/workshop/WorkshopDashboard'
@@ -62,7 +63,7 @@ export default function Dashboard() {
                 // 4. Load Printer specific stats
                 if (user?.role === 'impresion') {
                     const allOrders = await getOrdenes()
-                    const today = new Date().toISOString().split('T')[0]
+                    const today = getArgTodayIsoDate()
 
                     // Filter for Printer:
                     // 1. Pending to print (status: 'orden')

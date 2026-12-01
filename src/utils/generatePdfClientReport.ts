@@ -2,6 +2,7 @@ import type { Order } from '@/types'
 import { XIGNUX_LOGO_LIGHT, XIGNUX_LOGO_BASE64 } from './logoBase64Light'
 import { resolveMediaUrl, getMateriales } from '@/data/db'
 import { getConsumption } from '@/pages/Entrada/utils/entradaCalculations'
+import { formatArgDate, formatArgDateTime, getArgTodayIsoDate } from './dateTime'
 import { batchOptimizePdfThumbnails } from './pdfImageOptimizer'
 
 const KNOWN_MATERIALS: Record<string, string> = {
@@ -58,18 +59,12 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
         </html>
     `)
 
-    const fechaEmision = new Date().toLocaleDateString('es-AR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-    })
+    const fechaEmision = formatArgDateTime(new Date())
 
     const clienteNombre = options.clienteNombre || 'Todos los Clientes'
     const tituloReporte = options.tituloReporte || 'ESTADO DE CUENTA Y REPORTES DE TRABAJOS'
     const isSimplified = options.mode === 'simplificado'
-    const pdfFilename = `Reporte_Cliente_${clienteNombre.replace(/[^a-zA-Z0-9]/g, '_')}_${new Date().toISOString().split('T')[0]}.pdf`
+    const pdfFilename = `Reporte_Cliente_${clienteNombre.replace(/[^a-zA-Z0-9]/g, '_')}_${getArgTodayIsoDate()}.pdf`
 
     const formatCurrency = (val: number) => {
         return `$${val.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
@@ -143,7 +138,7 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
         totalSaldo += saldo
 
         const otDisplay = order.ot || `OT-${order.id}`
-        const fecha = order.createdAt ? new Date(order.createdAt).toLocaleDateString('es-AR') : '-'
+        const fecha = order.createdAt ? formatArgDate(order.createdAt) : '-'
         
         let desc = (order.nombreTarea || order.observaciones || '').trim()
         if (!desc || desc.startsWith('Proyecto #') || desc.startsWith('Proyecto OT-')) {

@@ -99,3 +99,36 @@ export function formatArgDateTime(
         hour12: false,
     });
 }
+
+/**
+ * Devuelve la fecha en formato `YYYY-MM-DD` siempre en zona horaria de Argentina (UTC-3).
+ * Evita que después de las 21:00 ART `.toISOString().split('T')[0]` devuelva el día siguiente (UTC).
+ */
+export function toArgIsoDate(
+    input?: string | number | Date | null,
+    fallback = ''
+): string {
+    const d = input === undefined ? new Date() : parseServerDate(input);
+    if (!d) return fallback;
+
+    return new Intl.DateTimeFormat('en-CA', {
+        timeZone: ARGENTINA_TIME_ZONE,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).format(d);
+}
+
+/** Devuelve la fecha actual (`YYYY-MM-DD`) en zona horaria de Argentina. */
+export function getArgTodayIsoDate(): string {
+    return toArgIsoDate(new Date());
+}
+
+/** Suma `days` días a una fecha (por defecto hoy) y devuelve `YYYY-MM-DD` en hora Argentina. */
+export function addDaysArgIsoDate(
+    days: number,
+    base?: string | number | Date | null
+): string {
+    const d = base === undefined ? new Date() : (parseServerDate(base) ?? new Date());
+    return toArgIsoDate(new Date(d.getTime() + days * 86400000));
+}

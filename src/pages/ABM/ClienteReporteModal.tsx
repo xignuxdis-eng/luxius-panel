@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import Button from '@components/ui/Button'
 import { getOrdenes } from '@data/db'
 import { generatePdfClientReport } from '@/utils/generatePdfClientReport'
+import { getArgTodayIsoDate, toArgIsoDate } from '@/utils/dateTime'
 import type { Cliente, Order } from '@/types'
 import './ABM.css'
 
@@ -54,12 +55,12 @@ export default function ClienteReporteModal({ cliente, isOpen, onClose }: Client
 
             // Date filter
             if (dateFrom && o.createdAt) {
-                const d = new Date(o.createdAt).toISOString().split('T')[0]
-                if (d < dateFrom) return false
+                const d = toArgIsoDate(o.createdAt)
+                if (d && d < dateFrom) return false
             }
             if (dateTo && o.createdAt) {
-                const d = new Date(o.createdAt).toISOString().split('T')[0]
-                if (d > dateTo) return false
+                const d = toArgIsoDate(o.createdAt)
+                if (d && d > dateTo) return false
             }
 
             return true
@@ -94,20 +95,20 @@ export default function ClienteReporteModal({ cliente, isOpen, onClose }: Client
         }
         if (preset === 'month') {
             const first = new Date(now.getFullYear(), now.getMonth(), 1)
-            setDateFrom(first.toISOString().split('T')[0])
-            setDateTo(now.toISOString().split('T')[0])
+            setDateFrom(toArgIsoDate(first))
+            setDateTo(getArgTodayIsoDate())
             return
         }
         if (preset === '30days') {
             const d30 = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000)
-            setDateFrom(d30.toISOString().split('T')[0])
-            setDateTo(now.toISOString().split('T')[0])
+            setDateFrom(toArgIsoDate(d30))
+            setDateTo(getArgTodayIsoDate())
             return
         }
         if (preset === 'year') {
             const firstYear = new Date(now.getFullYear(), 0, 1)
-            setDateFrom(firstYear.toISOString().split('T')[0])
-            setDateTo(now.toISOString().split('T')[0])
+            setDateFrom(toArgIsoDate(firstYear))
+            setDateTo(getArgTodayIsoDate())
             return
         }
     }

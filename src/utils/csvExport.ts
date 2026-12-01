@@ -1,3 +1,5 @@
+import { getArgTodayIsoDate } from './dateTime'
+
 /**
  * Utility to export JSON data to CSV
  */
@@ -29,7 +31,7 @@ export const exportToCSV = (data: any[], fileName: string) => {
     const link = document.createElement('a');
 
     link.setAttribute('href', url);
-    link.setAttribute('download', `${fileName}_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `${fileName}_${getArgTodayIsoDate()}.csv`);
     link.style.visibility = 'hidden';
 
     document.body.appendChild(link);

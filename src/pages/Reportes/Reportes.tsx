@@ -3,6 +3,7 @@ import Header from '@components/layout/Header'
 import Button from '@components/ui/Button'
 import { getOrdenes, getClientes, getMateriales } from '@data/db'
 import { generatePdfClientReport } from '@/utils/generatePdfClientReport'
+import { getArgTodayIsoDate, toArgIsoDate } from '@/utils/dateTime'
 import type { Order } from '@/types'
 import './Reportes.css'
 
@@ -51,20 +52,20 @@ export default function Reportes() {
         }
         if (preset === 'month') {
             const firstDay = new Date(now.getFullYear(), now.getMonth(), 1)
-            setDateFrom(firstDay.toISOString().split('T')[0])
-            setDateTo(now.toISOString().split('T')[0])
+            setDateFrom(toArgIsoDate(firstDay))
+            setDateTo(getArgTodayIsoDate())
             return
         }
         if (preset === '30days') {
             const d30 = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000)
-            setDateFrom(d30.toISOString().split('T')[0])
-            setDateTo(now.toISOString().split('T')[0])
+            setDateFrom(toArgIsoDate(d30))
+            setDateTo(getArgTodayIsoDate())
             return
         }
         if (preset === 'year') {
             const firstYear = new Date(now.getFullYear(), 0, 1)
-            setDateFrom(firstYear.toISOString().split('T')[0])
-            setDateTo(now.toISOString().split('T')[0])
+            setDateFrom(toArgIsoDate(firstYear))
+            setDateTo(getArgTodayIsoDate())
             return
         }
     }
@@ -105,12 +106,12 @@ export default function Reportes() {
 
             // Date range filter
             if (dateFrom && order.createdAt) {
-                const orderDate = new Date(order.createdAt).toISOString().split('T')[0]
-                if (orderDate < dateFrom) return false
+                const orderDate = toArgIsoDate(order.createdAt)
+                if (orderDate && orderDate < dateFrom) return false
             }
             if (dateTo && order.createdAt) {
-                const orderDate = new Date(order.createdAt).toISOString().split('T')[0]
-                if (orderDate > dateTo) return false
+                const orderDate = toArgIsoDate(order.createdAt)
+                if (orderDate && orderDate > dateTo) return false
             }
 
             // Text search
@@ -257,7 +258,7 @@ export default function Reportes() {
         const url = URL.createObjectURL(blob)
         const link = document.createElement('a')
         link.setAttribute('href', url)
-        link.setAttribute('download', `Reporte_XignuX_${new Date().toISOString().split('T')[0]}.csv`)
+        link.setAttribute('download', `Reporte_XignuX_${getArgTodayIsoDate()}.csv`)
         document.body.appendChild(link)
         link.click()
         document.body.removeChild(link)

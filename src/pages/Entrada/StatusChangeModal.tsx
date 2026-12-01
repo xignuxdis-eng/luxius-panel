@@ -4,6 +4,7 @@ import type { Order } from '@/types'
 import { saveOrden, getUsuarios, deleteOrden, saveBatchOrders, deductStockForOrder, revertStockForOrder } from '@data/db'
 import { useState, useMemo } from 'react'
 import { useAuthStore } from '@store/authStore'
+import { addDaysArgIsoDate } from '@/utils/dateTime'
 
 interface StatusChangeModalProps {
     isOpen: boolean
@@ -26,7 +27,7 @@ const statusOptions = [
 export default function StatusChangeModal({ isOpen, onClose, order, batchOrders }: StatusChangeModalProps) {
     const [selectedArtistaId, setSelectedArtistaId] = useState<number | undefined>(order?.artistaId)
     const [selectedCategory, setSelectedCategory] = useState<'diseno' | 'impresion' | undefined>(order?.category)
-    const [selectedFechaEntrega, setSelectedFechaEntrega] = useState<string>(order?.fechaEntrega || new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0])
+    const [selectedFechaEntrega, setSelectedFechaEntrega] = useState<string>(order?.fechaEntrega || addDaysArgIsoDate(2))
     const [saving, setSaving] = useState(false)
     const { user } = useAuthStore()
 

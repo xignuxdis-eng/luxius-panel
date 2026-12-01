@@ -1,5 +1,6 @@
 import type { MovimientoStock } from '@/types'
 import { XIGNUX_LOGO_LIGHT } from './logoBase64Light'
+import { formatArgDateTime, getArgTodayIsoDate } from './dateTime'
 
 export interface StockReportOptions {
     periodo: string
@@ -32,10 +33,8 @@ export function generateStockReportPdf(movimientos: MovimientoStock[], options: 
         return
     }
 
-    const fechaEmision = new Date().toLocaleString('es-AR', {
-        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
-    })
-    const pdfFilename = `Historial_Stock_XignuX_${new Date().toISOString().split('T')[0]}.pdf`
+    const fechaEmision = formatArgDateTime(new Date())
+    const pdfFilename = `Historial_Stock_XignuX_${getArgTodayIsoDate()}.pdf`
 
     const totalIngresos = movimientos
         .filter(m => m.tipo === 'ingreso' || m.tipo === 'inicial')
