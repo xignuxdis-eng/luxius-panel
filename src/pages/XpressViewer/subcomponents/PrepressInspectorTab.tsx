@@ -934,7 +934,9 @@ export const PrepressInspectorTab: React.FC<PrepressInspectorProps> = ({
     });
 
     const handleMouseDown = (e: React.MouseEvent) => {
-        if (toolMode === 'pan') {
+        // Pan por defecto en modo 'none' o 'pan', o con botón central
+        if (toolMode === 'pan' || toolMode === 'none' || e.button === 1) {
+            e.preventDefault();
             setIsPanning(true);
             return;
         }
@@ -948,7 +950,7 @@ export const PrepressInspectorTab: React.FC<PrepressInspectorProps> = ({
     };
 
     const handleMouseMove = (e: React.MouseEvent) => {
-        if (isPanning && toolMode === 'pan') {
+        if (isPanning && (toolMode === 'pan' || toolMode === 'none')) {
             setPan(prev => ({
                 x: prev.x + e.movementX,
                 y: prev.y + e.movementY
@@ -963,12 +965,20 @@ export const PrepressInspectorTab: React.FC<PrepressInspectorProps> = ({
     };
 
     const handleMouseUp = () => {
-        if (toolMode === 'pan') {
-            setIsPanning(false);
-        }
-        if (toolMode === 'measure') {
-            setIsMeasuring(false);
-        }
+        if (isPanning) setIsPanning(false);
+        if (isMeasuring) setIsMeasuring(false);
+    };
+
+    const handleViewportWheel = (e: React.WheelEvent) => {
+        if (!previewUrl) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        setZoom(prev => Math.min(10, Math.max(0.1, Number((prev * factor).toFixed(3)))));
+    };
+
+    const handleResetView = () => {
+        setZoom(1);
+        setPan({ x: 0, y: 0 });
     };
 
     const handleImageLoad = () => {
@@ -1037,34 +1047,169 @@ export const PrepressInspectorTab: React.FC<PrepressInspectorProps> = ({
                             </div>
                         </div>
                     ) : (
-                        <div className="xpress-preview-container">
+                        <div className="xpress-viewer-shell">
+                            {/* Barra superior fija (fuera del lienzo para no tapar la imagen) */}
+                            <div className="xpress-toolbar-dock" onClick={(e) => e.stopPropagation()}>
+                                <div className="xpress-toolbar">
+                                    <button type="button" className="xpress-tool-btn" onClick={() => setZoom(z => Math.max(0.1, Number((z * 0.85).toFixed(3))))} title="Alejar (-)">➖</button>
+                                    <button
+                                        type="button"
+                                        className="xpress-zoom-reset-btn"
+                                        onClick={handleResetView}
+                                        title="Clic para restablecer zoom al 100% y centrar"
+                                    >
+                                        {Math.round(zoom * 100)}%
+                                    </button>
+                                    <button type="button" className="xpress-tool-btn" onClick={() => setZoom(z => Math.min(10, Number((z * 1.15).toFixed(3))))} title="Acercar (+)">➕</button>
+                                    <button type="button" className="xpress-tool-btn" onClick={handleResetView} title="Ajustar y centrar (doble clic en lienzo)">↺</button>
+
+                                    {totalPages > 1 && (
+                                        <>
+                                            <div className="xpress-toolbar-sep" />
+                                            <button
+                                                type="button"
+                                                className="xpress-tool-btn"
+                                                disabled={currentPage <= 1 || isRenderingPage}
+                                                onClick={() => goToPage(currentPage - 1)}
+                                                title="Página Anterior (←)"
+                                            >
+                                                ◀
+                                            </button>
+                                            <span className="xpress-page-chip">
+                                                {currentPage}/{totalPages}
+                                            </span>
+                                            <button
+                                                type="button"
+                                                className="xpress-tool-btn"
+                                                disabled={currentPage >= totalPages || isRenderingPage}
+                                                onClick={() => goToPage(currentPage + 1)}
+                                                title="Página Siguiente (→)"
+                                            >
+                                                ▶
+                                            </button>
+                                        </>
+                                    )}
+
+                                    <div className="xpress-toolbar-sep" />
+                                    <button
+                                        type="button"
+                                        className={`xpress-tool-btn ${toolMode === 'pan' || toolMode === 'none' ? 'active' : ''}`}
+                                        onClick={() => setToolMode('pan')}
+                                        title="Mover imagen (arrastrá en cualquier parte del visor)"
+                                    >
+                                        ✋
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={`xpress-tool-btn ${toolMode === 'measure' ? 'active' : ''}`}
+                                        onClick={() => setToolMode(toolMode === 'measure' ? 'pan' : 'measure')}
+                                        title="Regla / Medición digital"
+                                    >
+                                        📏
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={`xpress-tool-btn ${toolMode === 'bleed' ? 'active' : ''}`}
+                                        onClick={() => setToolMode(toolMode === 'bleed' ? 'pan' : 'bleed')}
+                                        title="Guías de Corte y Demasía"
+                                    >
+                                        ✂️
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className={`xpress-tool-btn ${simulateSolvent ? 'active-warn' : ''}`}
+                                        onClick={() => setSimulateSolvent(s => !s)}
+                                        title={simulateSolvent ? 'Desactivar Simulación Solvente' : 'Simular Virado Solvente (CMYK)'}
+                                    >
+                                        🧪
+                                    </button>
+
+                                    <div className="xpress-toolbar-sep" />
+                                    <button
+                                        type="button"
+                                        className="xpress-studio-pill-btn pill-indigo"
+                                        onClick={() => onNavigateTab('redrawer')}
+                                        title="Abrir en Redrawer (Vectorizar y Redibujar)"
+                                    >
+                                        <span aria-hidden="true">✏️</span>
+                                        <span>Redrawer</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="xpress-studio-pill-btn pill-sky"
+                                        onClick={() => setShowUpscalerModal(true)}
+                                        title="Super-Resolución IA (Real-ESRGAN Vulkan)"
+                                    >
+                                        <span aria-hidden="true">✨</span>
+                                        <span>Escalar IA</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="xpress-studio-pill-btn pill-pink"
+                                        onClick={() => onNavigateTab('photocraft')}
+                                        title="Abrir en PhotoCraft (Editor Ráster)"
+                                    >
+                                        <span aria-hidden="true">🖼️</span>
+                                        <span>PhotoCraft</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        className="xpress-studio-pill-btn pill-teal"
+                                        onClick={() => onNavigateTab('vectorcraft')}
+                                        title="Abrir en VectorCraft (Editor Vectorial)"
+                                    >
+                                        <span aria-hidden="true">✒️</span>
+                                        <span>VectorCraft</span>
+                                    </button>
+                                    <div className="xpress-toolbar-sep" />
+                                    <button
+                                        type="button"
+                                        className="xpress-tool-btn xpress-tool-close"
+                                        onClick={() => { if (onClose) { onClose(); } else { handleClear(); } }}
+                                        title="Cerrar archivo"
+                                        aria-label="Cerrar archivo"
+                                    >
+                                        ✕
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Lienzo de previsualización 100% libre */}
+                            <div
+                                className="xpress-preview-container"
+                                onWheel={handleViewportWheel}
+                                onMouseDown={handleMouseDown}
+                                onMouseMove={handleMouseMove}
+                                onMouseUp={handleMouseUp}
+                                onMouseLeave={handleMouseUp}
+                                onDoubleClick={() => {
+                                    if (toolMode === 'pan' || toolMode === 'none') handleResetView();
+                                }}
+                                style={{
+                                    cursor: toolMode === 'measure'
+                                        ? 'crosshair'
+                                        : (toolMode === 'pan' || toolMode === 'none')
+                                            ? (isPanning ? 'grabbing' : 'grab')
+                                            : 'default'
+                                }}
+                            >
                             {isProcessing ? (
                                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
                                     <div className="spinner" style={{ width: '40px', height: '40px', border: '4px solid var(--accent)', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
                                     <span style={{ color: '#94a3b8' }}>{statusText}</span>
                                 </div>
                             ) : previewUrl ? (
-                                <div 
-                                    className="xpress-interactive-wrapper" 
-                                    style={{ 
-                                        position: 'relative', 
-                                        display: 'inline-block', 
-                                        maxWidth: '100%', 
-                                        maxHeight: '100%', 
-                                        cursor: toolMode === 'measure' ? 'crosshair' : toolMode === 'pan' ? (isPanning ? 'grabbing' : 'grab') : 'default',
+                                <div
+                                    className="xpress-interactive-wrapper"
+                                    style={{
+                                        position: 'relative',
+                                        display: 'inline-block',
+                                        maxWidth: '96%',
+                                        maxHeight: '96%',
                                         transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
                                         transformOrigin: 'center center',
                                         transition: isPanning ? 'none' : 'transform 0.1s ease-out'
                                     }}
-                                    onWheel={(e) => {
-                                        if (toolMode === 'pan' || toolMode === 'none' || toolMode === 'measure' || toolMode === 'bleed') {
-                                            setZoom(prev => Math.min(Math.max(0.1, prev + e.deltaY * -0.001), 10));
-                                        }
-                                    }}
-                                    onMouseDown={handleMouseDown}
-                                    onMouseMove={handleMouseMove}
-                                    onMouseUp={handleMouseUp}
-                                    onMouseLeave={handleMouseUp}
                                 >
                                     <img 
                                         ref={imageRef}
@@ -1228,35 +1373,11 @@ export const PrepressInspectorTab: React.FC<PrepressInspectorProps> = ({
                                 </div>
                             )}
                             
-                            {totalPages > 1 && (
-                                <div className="xpress-pagination-bar">
-                                    <button
-                                        type="button"
-                                        className="xpress-page-nav-btn"
-                                        disabled={currentPage <= 1 || isRenderingPage}
-                                        onClick={(e) => { e.stopPropagation(); goToPage(currentPage - 1); }}
-                                        title="Página Anterior (←)"
-                                    >
-                                        ◀ Anterior
-                                    </button>
-                                    <span className="xpress-page-indicator">
-                                        Página <strong>{currentPage}</strong> de <strong>{totalPages}</strong>
-                                    </span>
-                                    <button
-                                        type="button"
-                                        className="xpress-page-nav-btn"
-                                        disabled={currentPage >= totalPages || isRenderingPage}
-                                        onClick={(e) => { e.stopPropagation(); goToPage(currentPage + 1); }}
-                                        title="Página Siguiente (→)"
-                                    >
-                                        Siguiente ▶
-                                    </button>
-                                </div>
-                            )}
+                            </div>
 
-                            <div className="xpress-bottom-dock-container">
-                                {/* Barra de Aprobación Técnica y Pase a Impresión */}
+                            {/* Barra inferior fija de aprobación técnica (fuera del lienzo) */}
                             {order && (
+                                <div className="xpress-bottom-dock-container">
                                 <div className="xpress-order-action-dock" onClick={(e) => e.stopPropagation()}>
                                     <div className="xpress-dock-order-info">
                                         <span style={{ fontWeight: 800, color: '#38bdf8', background: 'rgba(56, 189, 248, 0.15)', padding: '2px 8px', borderRadius: '4px' }}>
@@ -1305,173 +1426,8 @@ export const PrepressInspectorTab: React.FC<PrepressInspectorProps> = ({
                                         </button>
                                     </div>
                                 </div>
+                                </div>
                             )}
-
-                                <div className="xpress-toolbar">
-                                <button className="xpress-tool-btn" onClick={(e) => { e.stopPropagation(); setZoom(z => Math.max(0.1, z - 0.2)); }} title="Alejar">➖</button>
-                                <span style={{color: '#fff', fontSize: '0.8rem', minWidth: '40px', textAlign: 'center'}}>{Math.round(zoom * 100)}%</span>
-                                <button className="xpress-tool-btn" onClick={(e) => { e.stopPropagation(); setZoom(z => Math.min(10, z + 0.2)); }} title="Acercar">➕</button>
-                                
-                                {totalPages > 1 && (
-                                    <>
-                                        <div style={{ width: '1px', background: 'rgba(255,255,255,0.2)', margin: '0 4px' }}></div>
-                                        <button 
-                                            type="button"
-                                            className="xpress-tool-btn" 
-                                            disabled={currentPage <= 1 || isRenderingPage} 
-                                            onClick={(e) => { e.stopPropagation(); goToPage(currentPage - 1); }} 
-                                            title="Página Anterior (←)"
-                                        >
-                                            ◀
-                                        </button>
-                                        <span style={{ color: '#fff', fontSize: '0.8rem', minWidth: '36px', textAlign: 'center', fontWeight: 700 }}>
-                                            {currentPage}/{totalPages}
-                                        </span>
-                                        <button 
-                                            type="button"
-                                            className="xpress-tool-btn" 
-                                            disabled={currentPage >= totalPages || isRenderingPage} 
-                                            onClick={(e) => { e.stopPropagation(); goToPage(currentPage + 1); }} 
-                                            title="Página Siguiente (→)"
-                                        >
-                                            ▶
-                                        </button>
-                                    </>
-                                )}
-
-                                <div style={{ width: '1px', background: 'rgba(255,255,255,0.2)', margin: '0 8px' }}></div>
-                                <button 
-                                    className={`xpress-tool-btn ${toolMode === 'pan' ? 'active' : ''}`} 
-                                    onClick={(e) => { e.stopPropagation(); setToolMode(toolMode === 'pan' ? 'none' : 'pan'); }} 
-                                    title="Mano (Navegar)"
-                                    style={toolMode === 'pan' ? { background: 'var(--accent)' } : {}}
-                                >
-                                    ✋
-                                </button>
-                                <button 
-                                    className={`xpress-tool-btn ${toolMode === 'measure' ? 'active' : ''}`} 
-                                    onClick={(e) => { e.stopPropagation(); setToolMode(toolMode === 'measure' ? 'none' : 'measure'); }} 
-                                    title="Regla / Cintrón Digital"
-                                    style={toolMode === 'measure' ? { background: 'var(--accent)' } : {}}
-                                >
-                                    📏
-                                </button>
-                                <button 
-                                    className={`xpress-tool-btn ${toolMode === 'bleed' ? 'active' : ''}`} 
-                                    onClick={(e) => { e.stopPropagation(); setToolMode(toolMode === 'bleed' ? 'none' : 'bleed'); }} 
-                                    title="Guías de Corte y Demasía"
-                                    style={toolMode === 'bleed' ? { background: 'var(--accent)' } : {}}
-                                >
-                                    ✂️
-                                </button>
-                                <button 
-                                    className={`xpress-tool-btn ${simulateSolvent ? 'active' : ''}`} 
-                                    onClick={(e) => { e.stopPropagation(); setSimulateSolvent(s => !s); }} 
-                                    title={simulateSolvent ? "Desactivar Simulación Solvente" : "Simular Virado Solvente (CMYK)"}
-                                    style={simulateSolvent ? { background: '#d97706', color: '#fff' } : {}}
-                                >
-                                    🧪
-                                </button>
-                                <button 
-                                    type="button"
-                                    className="xpress-tool-btn" 
-                                    onClick={(e) => { 
-                                        e.stopPropagation(); 
-                                        onNavigateTab('redrawer');
-                                    }} 
-                                    title="Abrir en Redrawer (Vectorizar y Redibujar)"
-                                    style={{
-                                        background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-                                        width: 'auto',
-                                        padding: '0 12px',
-                                        borderRadius: '18px',
-                                        fontWeight: 700,
-                                        fontSize: '0.78rem',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '5px',
-                                        boxShadow: '0 2px 10px rgba(79, 70, 229, 0.4)'
-                                    }}
-                                >
-                                    <span>✏️</span>
-                                    <span>Redrawer</span>
-                                </button>
-                                <button 
-                                    type="button"
-                                    className="xpress-tool-btn" 
-                                    onClick={(e) => { 
-                                        e.stopPropagation(); 
-                                        setShowUpscalerModal(true);
-                                    }} 
-                                    title="Super-Resolución IA (Real-ESRGAN Vulkan)"
-                                    style={{
-                                        background: 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)',
-                                        width: 'auto',
-                                        padding: '0 12px',
-                                        borderRadius: '18px',
-                                        fontWeight: 700,
-                                        fontSize: '0.78rem',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '5px',
-                                        boxShadow: '0 2px 10px rgba(6, 182, 212, 0.4)'
-                                    }}
-                                >
-                                    <span>✨</span>
-                                    <span>Escalar IA</span>
-                                </button>
-                                <button 
-                                    type="button"
-                                    className="xpress-tool-btn" 
-                                    onClick={(e) => { 
-                                        e.stopPropagation(); 
-                                        onNavigateTab('photocraft');
-                                    }} 
-                                    title="Abrir en PhotoCraft (Editor Ráster)"
-                                    style={{
-                                        background: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
-                                        width: 'auto',
-                                        padding: '0 12px',
-                                        borderRadius: '18px',
-                                        fontWeight: 700,
-                                        fontSize: '0.78rem',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '5px',
-                                        boxShadow: '0 2px 10px rgba(236, 72, 153, 0.4)'
-                                    }}
-                                >
-                                    <span>🖼️</span>
-                                    <span>PhotoCraft</span>
-                                </button>
-                                <button 
-                                    type="button"
-                                    className="xpress-tool-btn" 
-                                    onClick={(e) => { 
-                                        e.stopPropagation(); 
-                                        onNavigateTab('vectorcraft');
-                                    }} 
-                                    title="Abrir en VectorCraft (Editor Vectorial)"
-                                    style={{
-                                        background: 'linear-gradient(135deg, #0891b2 0%, #0284c7 100%)',
-                                        width: 'auto',
-                                        padding: '0 12px',
-                                        borderRadius: '18px',
-                                        fontWeight: 700,
-                                        fontSize: '0.78rem',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '5px',
-                                        boxShadow: '0 2px 10px rgba(8, 145, 178, 0.4)'
-                                    }}
-                                >
-                                    <span>✒️</span>
-                                    <span>VectorCraft</span>
-                                </button>
-                                <div style={{ width: '1px', background: 'rgba(255,255,255,0.2)', margin: '0 8px' }}></div>
-                                <button className="xpress-tool-btn" onClick={(e) => { e.stopPropagation(); if (onClose) { onClose(); } else { handleClear(); } }} title="Cerrar archivo">❌</button>
-                            </div>
-                            </div>
                         </div>
                     )}
                 </div>

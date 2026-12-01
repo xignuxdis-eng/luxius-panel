@@ -288,7 +288,7 @@ export async function saveOrden(order: Partial<Order>): Promise<Order> {
             localOrders.unshift(newOrder);
         }
     }
-    
+
     try {
         localStorage.setItem('luxius_session_ordenes', JSON.stringify(localOrders));
         localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));

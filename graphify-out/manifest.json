@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "public/version.json": {
-    "mtime": 1796086615.211764,
-    "seen": 1796086675.2937295,
-    "ast_hash": "c48a97c1a03e51846d2b208bd3586fc5",
+    "mtime": 1796088272.2541893,
+    "seen": 1796088320.6987026,
+    "ast_hash": "c03049f7b3ee3c546bb885dc736b02fc",
     "semantic_hash": ""
   },
   "public/workshop-content.json": {
@@ -1344,8 +1344,8 @@
     "semantic_hash": ""
   },
   "src/data/db/clients.db.ts": {
-    "mtime": 1796086485.792145,
-    "seen": 1796086675.333077,
+    "mtime": 1796087163.4523523,
+    "seen": 1796088320.7358794,
     "ast_hash": "e7144c6772f10b1025ca888306bd29e6",
     "semantic_hash": ""
   },
@@ -1398,9 +1398,9 @@
     "semantic_hash": ""
   },
   "src/data/db/orders.db.ts": {
-    "mtime": 1796086480.6341593,
-    "seen": 1796086675.3340735,
-    "ast_hash": "3e807cd9b84668ceb989c19db2c69d13",
+    "mtime": 1796087163.5960796,
+    "seen": 1796088320.7369063,
+    "ast_hash": "eaff66d2b3f3ade95b5a70f9b80b3bfe",
     "semantic_hash": ""
   },
   "src/data/db/pricing.db.ts": {
@@ -1488,8 +1488,8 @@
     "semantic_hash": ""
   },
   "src/pages/ABM/ClienteReporteModal.tsx": {
-    "mtime": 1796086442.6886957,
-    "seen": 1796086675.3388534,
+    "mtime": 1796087163.7646,
+    "seen": 1796088320.7398975,
     "ast_hash": "ea87ca7e044912f8728c934fa92bbe7e",
     "semantic_hash": ""
   },
@@ -1626,8 +1626,8 @@
     "semantic_hash": ""
   },
   "src/pages/Dashboard/Dashboard.tsx": {
-    "mtime": 1796086392.9731426,
-    "seen": 1796086675.343377,
+    "mtime": 1796087163.9512825,
+    "seen": 1796088320.7449157,
     "ast_hash": "0d2f19c79bdf1ab62c19e3d35b207430",
     "semantic_hash": ""
   },
@@ -1662,14 +1662,14 @@
     "semantic_hash": ""
   },
   "src/pages/Entrada/NuevoPedidoModal.tsx": {
-    "mtime": 1796086496.2982702,
-    "seen": 1796086675.3443778,
+    "mtime": 1796087164.2557962,
+    "seen": 1796088320.7463868,
     "ast_hash": "74a846bfa718737664e10beb6d9adf75",
     "semantic_hash": ""
   },
   "src/pages/Entrada/StatusChangeModal.tsx": {
-    "mtime": 1796086447.834826,
-    "seen": 1796086675.3443778,
+    "mtime": 1796087164.3314278,
+    "seen": 1796088320.7463868,
     "ast_hash": "adb1728ae92e2c47c8d56d8a4dad3ece",
     "semantic_hash": ""
   },
@@ -1866,8 +1866,8 @@
     "semantic_hash": ""
   },
   "src/pages/Reportes/Reportes.tsx": {
-    "mtime": 1796086434.7481632,
-    "seen": 1796086675.352494,
+    "mtime": 1796087164.5347314,
+    "seen": 1796088320.753001,
     "ast_hash": "1a9c785128a99f3367d4791fe2c3639b",
     "semantic_hash": ""
   },
@@ -1998,9 +1998,9 @@
     "semantic_hash": ""
   },
   "src/pages/XpressViewer/subcomponents/PrepressInspectorTab.tsx": {
-    "mtime": 1793717021.4042802,
-    "seen": 1795113894.1950111,
-    "ast_hash": "4aef480f5ccf4107dd62934b44716bd7",
+    "mtime": 1796088098.4436975,
+    "seen": 1796088320.758029,
+    "ast_hash": "9eeee863804111e1c8df860b8f1532fe",
     "semantic_hash": ""
   },
   "src/pages/XpressViewer/subcomponents/RejectOrderModal.tsx": {
@@ -2136,8 +2136,8 @@
     "semantic_hash": ""
   },
   "src/utils/csvExport.ts": {
-    "mtime": 1796086387.8856816,
-    "seen": 1796086675.3620665,
+    "mtime": 1796087164.584445,
+    "seen": 1796088320.763566,
     "ast_hash": "94c800029c985cca5e0aac85a3dca74b",
     "semantic_hash": ""
   },
@@ -2166,20 +2166,20 @@
     "semantic_hash": ""
   },
   "src/utils/generatePdfBudget.ts": {
-    "mtime": 1796086376.9846413,
-    "seen": 1796086675.3630638,
+    "mtime": 1796087164.723081,
+    "seen": 1796088320.764069,
     "ast_hash": "7a6f4a939779798fa86fd7d3e5e13476",
     "semantic_hash": ""
   },
   "src/utils/generatePdfClientReport.ts": {
-    "mtime": 1796086344.3536446,
-    "seen": 1796086675.3630638,
+    "mtime": 1796087164.8362038,
+    "seen": 1796088320.764069,
     "ast_hash": "c94bafc5e30d6ebaa45d2a4e899c603a",
     "semantic_hash": ""
   },
   "src/utils/generateStockReportPdf.ts": {
-    "mtime": 1796086382.1116693,
-    "seen": 1796086675.3630638,
+    "mtime": 1796087164.8772676,
+    "seen": 1796088320.764069,
     "ast_hash": "a80ba8d40c1b8662a2763a2648cd6133",
     "semantic_hash": ""
   },
@@ -2496,9 +2496,9 @@
     "semantic_hash": ""
   },
   "XANA_MEMORIA_SISTEMA.md": {
-    "mtime": 1796086517.327514,
-    "seen": 1796086675.374048,
-    "ast_hash": "4ca8f20772a83b5f14bb538230acfe98",
+    "mtime": 1796088241.109079,
+    "seen": 1796088320.776101,
+    "ast_hash": "848c532c98b2fa9463b467710260e95a",
     "semantic_hash": ""
   },
   "docs/IMPGESV2_analysis.md": {
