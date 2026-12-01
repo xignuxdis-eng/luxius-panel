@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "public/version.json": {
-    "mtime": 1796082321.2977762,
-    "seen": 1796082358.930527,
-    "ast_hash": "e09204b301c12607e57f53657fb59830",
+    "mtime": 1796083410.0349674,
+    "seen": 1796083453.6445851,
+    "ast_hash": "99b4a6e737294363ea76016c3ef1b0ea",
     "semantic_hash": ""
   },
   "public/workshop-content.json": {
@@ -696,9 +696,9 @@
     "semantic_hash": ""
   },
   "src/components/FilePreviewModal.tsx": {
-    "mtime": 1796082267.8358316,
-    "seen": 1796082358.9413242,
-    "ast_hash": "05edf0b979afb0af4cc7c5964460ea84",
+    "mtime": 1796082365.1761355,
+    "seen": 1796083453.6554546,
+    "ast_hash": "79242a10b154e970c81c34be94f5e5d3",
     "semantic_hash": ""
   },
   "src/components/PdfModeModal.tsx": {
@@ -2172,9 +2172,9 @@
     "semantic_hash": ""
   },
   "src/utils/generatePdfClientReport.ts": {
-    "mtime": 1791243120.8467972,
-    "seen": 1795113894.1950111,
-    "ast_hash": "fde639f7ed69603915fe201a02e63bac",
+    "mtime": 1796083440.5589218,
+    "seen": 1796083453.7087653,
+    "ast_hash": "3d832677085974ddfca8d3b6eec0ce23",
     "semantic_hash": ""
   },
   "src/utils/generateStockReportPdf.ts": {
@@ -2496,9 +2496,9 @@
     "semantic_hash": ""
   },
   "XANA_MEMORIA_SISTEMA.md": {
-    "mtime": 1796082286.7429686,
-    "seen": 1796082359.00598,
-    "ast_hash": "1bbc080919bf5ddb7a6e8a50e7be713f",
+    "mtime": 1796083320.0530896,
+    "seen": 1796083453.720432,
+    "ast_hash": "f3b6886f602736be516369a21fc633b3",
     "semantic_hash": ""
   },
   "docs/IMPGESV2_analysis.md": {

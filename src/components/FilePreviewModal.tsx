@@ -147,8 +147,8 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                 </div>
 
                 {/* Main Viewport */}
-                <div 
-                    className="preview-viewport" 
+                <div
+                    className="preview-viewport"
                     ref={containerRef}
                     onMouseDown={handleMouseDown}
                     onMouseMove={handleMouseMove}
@@ -158,7 +158,7 @@ export const FilePreviewModal: React.FC<FilePreviewModalProps> = ({
                     style={{ cursor: zoom > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default' }}
                 >
                     {imgSrc ? (
-                        <div 
+                        <div
                             className="preview-image-wrapper"
                             style={{
                                 transform: `translate(${position.x}px, ${position.y}px) scale(${zoom})`,

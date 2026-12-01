@@ -1,6 +1,7 @@
 import type { Order } from '@/types'
 import { XIGNUX_LOGO_LIGHT, XIGNUX_LOGO_BASE64 } from './logoBase64Light'
 import { resolveMediaUrl, getMateriales } from '@/data/db'
+import { getConsumption } from '@/pages/Entrada/utils/entradaCalculations'
 import { batchOptimizePdfThumbnails } from './pdfImageOptimizer'
 
 const KNOWN_MATERIALS: Record<string, string> = {
@@ -184,7 +185,9 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
         const w = Number(order.ancho) || 0
         const h = Number(order.alto) || 0
         const copias = Math.max(1, Number(order.copias) || 1)
-        const linearMeters = calculateOrderMl(order)
+        const cons = getConsumption(order, allMaterials)
+        const linearMeters = cons.unit === 'ml' && cons.value > 0 ? cons.value : calculateOrderMl(order)
+        const bobinaWidth = cons.bobina || (order.bobinaAsignada ? Number(order.bobinaAsignada).toFixed(2) : null)
         const m2 = Math.round(w * h * copias * 100) / 100
 
         return {
@@ -194,6 +197,7 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
             material: order.material || '-',
             materialCode: matInfo.code,
             materialName: matInfo.name,
+            bobina: bobinaWidth,
             copias,
             linearMeters,
             m2,
@@ -208,10 +212,11 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
         }
     })
 
-    // Sumatoria de metros lineales y metros cuadrados por material
+    // Sumatoria de metros lineales y metros cuadrados por material + ancho de bobina
     interface MaterialSummary {
         code: string;
         name: string;
+        bobina: string | null;
         ordenesCount: number;
         copiasCount: number;
         totalLinearMeters: number;
@@ -223,11 +228,12 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
     let totalCopiasSum = 0
 
     mappedRows.forEach(row => {
-        const key = row.materialCode || 'VAR'
+        const key = `${row.materialCode || 'VAR'}|${row.bobina || ''}`
         if (!materialSummaryMap[key]) {
             materialSummaryMap[key] = {
-                code: key,
+                code: row.materialCode || 'VAR',
                 name: row.materialName,
+                bobina: row.bobina,
                 ordenesCount: 0,
                 copiasCount: 0,
                 totalLinearMeters: 0,
@@ -244,7 +250,11 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
         totalCopiasSum += row.copias
     })
 
-    const materialSummaries = Object.values(materialSummaryMap).sort((a, b) => b.totalLinearMeters - a.totalLinearMeters)
+    const materialSummaries = Object.values(materialSummaryMap).sort((a, b) => {
+        const nameCmp = a.name.localeCompare(b.name)
+        if (nameCmp !== 0) return nameCmp
+        return (parseFloat(a.bobina || '0') || 0) - (parseFloat(b.bobina || '0') || 0)
+    })
 
     // Flatten all artwork pieces across all orders for the visual gallery
     interface GalleryPiece {
@@ -308,14 +318,14 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
             <meta charset="utf-8">
             <title>${pdfFilename}</title>
             <style>
-                @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
                 @page {
                     size: A4 portrait;
                     margin: 0;
                 }
 
-                * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+                * { box-sizing: border-box; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
 
                 html, body {
                     margin: 0;
@@ -518,8 +528,9 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                 /* Thumbnail gallery */
                 .thumb-gallery {
                     display: grid;
-                    grid-template-columns: repeat(4, 1fr);
-                    gap: 12px;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 10px;
+                    width: 100%;
                 }
                 .thumb-card {
                     background: #f8fafc;
@@ -527,6 +538,8 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                     border-radius: 6px;
                     padding: 8px;
                     text-align: center;
+                    min-width: 0;
+                    overflow: hidden;
                 }
                 .thumb-card img {
                     width: 100%;
@@ -609,24 +622,24 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                     <table class="items-table">
                         <thead>
                             <tr>
-                                <th style="width: 10%;">N° OT</th>
-                                <th style="width: 11%;">Vista Previa</th>
-                                <th style="width: 11%;">Fecha</th>
-                                <th style="width: ${isSimplified ? '36%' : '36%'};">Descripción del Trabajo</th>
-                                <th style="width: 12%;">Estado</th>
+                                <th style="width: 14%; white-space: nowrap;">N° OT</th>
+                                <th style="width: 10%; text-align: center;">Vista Previa</th>
+                                <th style="width: 10%;">Fecha</th>
+                                <th style="width: 33%;">Descripción del Trabajo</th>
+                                <th style="width: 11%;">Estado</th>
                                 ${isSimplified ? `
                                 <th style="width: 8%; text-align: center;">Copias</th>
                                 <th class="text-right" style="width: 14%; background: #0f172a; color: #38bdf8;">Consumo (ml)</th>
                                 ` : `
-                                <th class="text-right" style="width: 14%;">Importe</th>
-                                <th class="text-right" style="width: 14%;">Saldo</th>
+                                <th class="text-right" style="width: 11%;">Importe</th>
+                                <th class="text-right" style="width: 11%;">Saldo</th>
                                 `}
                             </tr>
                         </thead>
                         <tbody>
                             ${mappedRows.map(row => `
                                 <tr>
-                                    <td style="font-weight: 700; color: #2563eb;">${row.ot}</td>
+                                    <td style="font-weight: 700; color: #2563eb; white-space: nowrap;">${row.ot}</td>
                                     <td style="text-align: center;">
                                         ${row.thumbUrl ? `
                                             <img src="${row.thumbUrl}" alt="Arte" style="width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; display: inline-block; vertical-align: middle;" />
@@ -636,11 +649,12 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                                             </div>
                                         `}
                                     </td>
-                                    <td>${row.fecha}</td>
+                                    <td style="white-space: nowrap;">${row.fecha}</td>
                                     <td>
                                         <strong>${row.desc}</strong>
-                                        <div style="font-size: 10px; color: #475569; margin-top: 1px;">
+                                        <div style="font-size: 10px; color: #475569; margin-top: 2px;">
                                             <span style="background: #e2e8f0; padding: 1px 4px; border-radius: 3px; font-weight: 600; color: #334155;">${row.materialName}</span>
+                                            ${row.bobina ? `<span style="background: #e0f2fe; padding: 1px 5px; border-radius: 3px; font-weight: 700; color: #0369a1; margin-left: 3px;">Ancho ${row.bobina}m</span>` : ''}
                                             ${row.fileName ? ` · <span>${row.fileName}</span>` : ''}
                                         </div>
                                     </td>
@@ -664,24 +678,25 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                     </table>
 
                     ${isSimplified ? `
-                    <!-- Resumen de Taller: Sumatoria de Metros Lineales por Material -->
+                    <!-- Resumen de Taller: Sumatoria de Metros Lineales por Material y Ancho de Bobina -->
                     <div style="margin-bottom: 20px; page-break-inside: avoid; break-inside: avoid;">
                         <div style="background: #1e2433; color: #ffffff; padding: 10px 14px; border-radius: 6px 6px 0 0; display: flex; justify-content: space-between; align-items: center;">
                             <span style="font-weight: 800; font-size: 11.5px; letter-spacing: 0.5px; text-transform: uppercase;">
-                                📦 Resumen de Taller — Metros Lineales por Material
+                                📦 Resumen de Taller — Metros Lineales por Material y Ancho
                             </span>
                             <span style="font-size: 11px; color: #38bdf8; font-weight: 700;">
-                                ${materialSummaries.length} material(es) en este lote
+                                ${materialSummaries.length} bobina(s) / material(es) en este lote
                             </span>
                         </div>
                         <table style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; border-top: none; font-size: 11.5px;">
                             <thead>
                                 <tr style="background: #f1f5f9; color: #475569; font-size: 10px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">
                                     <th style="padding: 7px 12px; text-align: left; border-bottom: 1px solid #cbd5e1;">Material / Sustrato</th>
-                                    <th style="padding: 7px 10px; text-align: center; border-bottom: 1px solid #cbd5e1; width: 14%;">Órdenes</th>
-                                    <th style="padding: 7px 10px; text-align: center; border-bottom: 1px solid #cbd5e1; width: 14%;">Copias</th>
-                                    <th style="padding: 7px 12px; text-align: right; border-bottom: 1px solid #cbd5e1; width: 18%;">Superficie (m²)</th>
-                                    <th style="padding: 7px 14px; text-align: right; border-bottom: 1px solid #cbd5e1; width: 22%; background: #e0f2fe; color: #0369a1;">Metros Lineales (ml)</th>
+                                    <th style="padding: 7px 10px; text-align: center; border-bottom: 1px solid #cbd5e1; width: 12%;">Ancho</th>
+                                    <th style="padding: 7px 10px; text-align: center; border-bottom: 1px solid #cbd5e1; width: 11%;">Órdenes</th>
+                                    <th style="padding: 7px 10px; text-align: center; border-bottom: 1px solid #cbd5e1; width: 11%;">Copias</th>
+                                    <th style="padding: 7px 12px; text-align: right; border-bottom: 1px solid #cbd5e1; width: 16%;">Superficie (m²)</th>
+                                    <th style="padding: 7px 14px; text-align: right; border-bottom: 1px solid #cbd5e1; width: 20%; background: #e0f2fe; color: #0369a1;">Metros Lineales (ml)</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -689,6 +704,9 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                                     <tr style="border-bottom: 1px solid #e2e8f0;">
                                         <td style="padding: 7px 12px; font-weight: 700; color: #1e2433;">
                                             ${mat.name}
+                                        </td>
+                                        <td style="padding: 7px 10px; text-align: center;">
+                                            ${mat.bobina ? `<span style="background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 10.5px; font-family: monospace;">${mat.bobina}m</span>` : '<span style="color: #94a3b8;">-</span>'}
                                         </td>
                                         <td style="padding: 7px 10px; text-align: center; color: #64748b;">
                                             ${mat.ordenesCount} OT(s)
@@ -708,6 +726,7 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                             <tfoot>
                                 <tr style="background: #1e2433; color: #ffffff; font-weight: 800;">
                                     <td style="padding: 9px 12px; text-transform: uppercase;">TOTAL GENERAL DEL LOTE</td>
+                                    <td style="padding: 9px 10px; text-align: center; color: #94a3b8;">—</td>
                                     <td style="padding: 9px 10px; text-align: center;">${orders.length} OTs</td>
                                     <td style="padding: 9px 10px; text-align: center;">${totalCopiasSum} un.</td>
                                     <td style="padding: 9px 12px; text-align: right; font-family: monospace;">${totalM2Sum.toFixed(2)} m²</td>
@@ -720,7 +739,7 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                     </div>
                     ` : `
                     <!-- Summary & Commercial Notes -->
-                    <div class="summary-grid" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 20px;">
+                    <div class="summary-grid" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 16px;">
                         <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 12px; font-size: 11.5px; color: #1e40af; line-height: 1.45;">
                             <strong style="display: block; margin-bottom: 4px; font-size: 12px;">💡 Condición de Pago y Seña</strong>
                             Para confirmar órdenes en proceso de diseño o impresión, se sugiere abonar el <strong>50% en concepto de seña</strong>. Las órdenes en estado <em>Impreso</em> o <em>Entregado</em> corresponden a trabajos formalizados.
@@ -746,6 +765,16 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                             </table>
                         </div>
                     </div>
+                    ${totalMlSum > 0 ? `
+                    <div style="margin-bottom: 18px; padding: 8px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 10.5px; page-break-inside: avoid; break-inside: avoid;">
+                        <strong style="color: #1e2433; text-transform: uppercase; letter-spacing: 0.4px;">📏 Consumo por Bobina:</strong>
+                        ${materialSummaries.map(mat => `
+                            <span style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 8px; color: #334155;">
+                                <strong>${mat.code}</strong>${mat.bobina ? ` · <span style="color: #0369a1; font-weight: 700;">${mat.bobina}m</span>` : ''}: <span style="font-family: monospace; font-weight: 700; color: #0f172a;">${mat.totalLinearMeters.toFixed(2)} ml</span>
+                            </span>
+                        `).join('')}
+                    </div>
+                    ` : ''}
                     `}
 
                     <!-- Visual Artwork Gallery Section -->
@@ -771,7 +800,7 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                 <!-- Footer -->
                 <div class="footer-box">
                     <div>XignuX Gráfica — Documento de detalle de trabajos emitido electrónicamente.</div>
-                    <div>Página 1 de 1</div>
+                    <div>${fechaEmision}</div>
                 </div>
             </div>
 
