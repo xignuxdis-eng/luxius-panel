@@ -4,6 +4,7 @@ import { resolveMediaUrl } from '@/data/db'
 import { batchOptimizePdfThumbnails } from './pdfImageOptimizer'
 import { generatePdfClientReport } from './generatePdfClientReport'
 import { formatArgDate } from './dateTime'
+import { escapeHtml } from './htmlEscape'
 
 export type BudgetPdfMode = 'detallado' | 'simplificado'
 
@@ -470,14 +471,14 @@ function buildOrderPageHtml(order: Order, mode: BudgetPdfMode, artworkItems: Art
                     ${items.map((it: any) => `
                         <tr>
                             <td style="vertical-align: top;">
-                                <strong>${it.descripcion || `Cartel ${order.material || 'Lona Front'} ${order.ancho || 0}x${order.alto || 0}m`}</strong>
+                                <strong>${escapeHtml(it.descripcion || `Cartel ${order.material || 'Lona Front'} ${order.ancho || 0}x${order.alto || 0}m`)}</strong>
                                 <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
-                                    Material: ${order.material || 'Lona'} · Medida: ${order.ancho || 0}x${order.alto || 0}m
-                                    ${order.bobinaAsignada ? ` · Bobina: <strong>${order.bobinaAsignada}m</strong>` : ''}
+                                    Material: ${escapeHtml(order.material || 'Lona')} · Medida: ${escapeHtml(order.ancho || 0)}x${escapeHtml(order.alto || 0)}m
+                                    ${order.bobinaAsignada ? ` · Bobina: <strong>${escapeHtml(order.bobinaAsignada)}m</strong>` : ''}
                                     ${order.consumoEstimado ? ` · Consumo: <strong>${Number(order.consumoEstimado).toFixed(2)} ml</strong>` : ''}
                                 </div>
                             </td>
-                            <td style="text-align: center; font-weight: 700;">${it.cant || order.copias || 1}</td>
+                            <td style="text-align: center; font-weight: 700;">${escapeHtml(it.cant || order.copias || 1)}</td>
                         </tr>
                     `).join('')}
                 </tbody>
@@ -497,14 +498,14 @@ function buildOrderPageHtml(order: Order, mode: BudgetPdfMode, artworkItems: Art
                     ${items.map((it: any) => `
                         <tr>
                             <td style="vertical-align: top;">
-                                <strong>${it.descripcion || `Cartel ${order.material || 'Lona Front'} ${order.ancho || 0}x${order.alto || 0}m`}</strong>
+                                <strong>${escapeHtml(it.descripcion || `Cartel ${order.material || 'Lona Front'} ${order.ancho || 0}x${order.alto || 0}m`)}</strong>
                                 <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
-                                    Material: ${order.material || 'Lona'} · Medida: ${order.ancho || 0}x${order.alto || 0}m
-                                    ${order.bobinaAsignada ? ` · Bobina: <strong>${order.bobinaAsignada}m</strong>` : ''}
+                                    Material: ${escapeHtml(order.material || 'Lona')} · Medida: ${escapeHtml(order.ancho || 0)}x${escapeHtml(order.alto || 0)}m
+                                    ${order.bobinaAsignada ? ` · Bobina: <strong>${escapeHtml(order.bobinaAsignada)}m</strong>` : ''}
                                     ${order.consumoEstimado ? ` · Consumo: <strong>${Number(order.consumoEstimado).toFixed(2)} ml</strong>` : ''}
                                 </div>
                             </td>
-                            <td style="text-align: center; font-weight: 700;">${it.cant || order.copias || 1}</td>
+                            <td style="text-align: center; font-weight: 700;">${escapeHtml(it.cant || order.copias || 1)}</td>
                             <td style="text-align: right;">${formatCurrency(it.unit || (totalNum / (order.copias || 1)))}</td>
                             <td style="text-align: right; font-weight: 700;">${formatCurrency(it.subtotal || totalNum)}</td>
                         </tr>
@@ -572,23 +573,23 @@ function buildOrderPageHtml(order: Order, mode: BudgetPdfMode, artworkItems: Art
                         </div>
                     </div>
                     <div class="brand-right">
-                        <div class="badge-doc-type" style="background: ${badgeBg};">${docBadge}</div>
-                        <div class="ot-label">${otDisplay}</div>
-                        <div style="font-size: 11px; color: #64748b;">Fecha: ${fecha}</div>
+                        <div class="badge-doc-type" style="background: ${badgeBg};">${escapeHtml(docBadge)}</div>
+                        <div class="ot-label">${escapeHtml(otDisplay)}</div>
+                        <div style="font-size: 11px; color: #64748b;">Fecha: ${escapeHtml(fecha)}</div>
                     </div>
                 </div>
 
                 <div class="meta-section">
                     <div>
                         <div class="section-label">DATOS DEL CLIENTE</div>
-                        <div class="meta-text"><strong>Razón Social:</strong> ${clienteNombre}</div>
-                        <div class="meta-text"><strong>Dirección / Obra:</strong> ${direccionObra}</div>
-                        ${order.envio ? `<div class="meta-text"><strong>Logística / Envío:</strong> ${order.envio}</div>` : ''}
+                        <div class="meta-text"><strong>Razón Social:</strong> ${escapeHtml(clienteNombre)}</div>
+                        <div class="meta-text"><strong>Dirección / Obra:</strong> ${escapeHtml(direccionObra)}</div>
+                        ${order.envio ? `<div class="meta-text"><strong>Logística / Envío:</strong> ${escapeHtml(order.envio)}</div>` : ''}
                     </div>
                     <div style="text-align: right;">
                         <div class="section-label">RESPONSABLE DE ATENCIÓN</div>
-                        <div class="meta-text"><strong>${operario}</strong></div>
-                        <div style="font-size: 11px; color: #64748b;">${operarioRol}</div>
+                        <div class="meta-text"><strong>${escapeHtml(operario)}</strong></div>
+                        <div style="font-size: 11px; color: #64748b;">${escapeHtml(operarioRol)}</div>
                     </div>
                 </div>
 
@@ -596,8 +597,8 @@ function buildOrderPageHtml(order: Order, mode: BudgetPdfMode, artworkItems: Art
                     ${previewImgUrl ? `
                         <div class="artwork-card">
                             <div class="section-label" style="font-size: 8.5px; margin-bottom: 4px;">ARTE A IMPRIMIR</div>
-                            <img src="${previewImgUrl}" class="artwork-img" alt="Arte Gráfico" />
-                            <div class="artwork-caption">${order.archivosOriginales?.[0] || 'Archivo cargado'}</div>
+                            <img src="${escapeHtml(previewImgUrl)}" class="artwork-img" alt="Arte Gráfico" />
+                            <div class="artwork-caption">${escapeHtml(order.archivosOriginales?.[0] || 'Archivo cargado')}</div>
                         </div>
                     ` : ''}
                     ${itemsTable}
@@ -609,8 +610,8 @@ function buildOrderPageHtml(order: Order, mode: BudgetPdfMode, artworkItems: Art
                     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                         ${artworkItems.map((item, idx) => `
                             <div style="flex: 1 1 110px; max-width: 140px; padding: 6px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center;">
-                                <img src="${item.url}" alt="${item.name}" style="max-width: 100%; max-height: 80px; object-fit: contain; border-radius: 4px; margin-bottom: 4px;" />
-                                <div style="font-size: 9.5px; font-weight: 700; color: #1e2433; word-break: break-all; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</div>
+                                <img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.name)}" style="max-width: 100%; max-height: 80px; object-fit: contain; border-radius: 4px; margin-bottom: 4px;" />
+                                <div style="font-size: 9.5px; font-weight: 700; color: #1e2433; word-break: break-all; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(item.name)}</div>
                                 <div style="font-size: 8.5px; color: #64748b;">Pieza #${idx + 1}</div>
                             </div>
                         `).join('')}
@@ -625,32 +626,32 @@ function buildOrderPageHtml(order: Order, mode: BudgetPdfMode, artworkItems: Art
                         ${dpi > 0 ? `
                         <div class="tech-spec-item">
                             <span class="tech-spec-label">Resolución</span>
-                            <span class="tech-spec-value">${dpi} DPI (${dpiQuality.label})</span>
+                            <span class="tech-spec-value">${escapeHtml(dpi)} DPI (${escapeHtml(dpiQuality.label)})</span>
                         </div>` : ''}
                         ${colorMode ? `
                         <div class="tech-spec-item">
                             <span class="tech-spec-label">Modo Color</span>
-                            <span class="tech-spec-value">${colorMode}</span>
+                            <span class="tech-spec-value">${escapeHtml(colorMode)}</span>
                         </div>` : ''}
                         ${fileFormat ? `
                         <div class="tech-spec-item">
                             <span class="tech-spec-label">Formato</span>
-                            <span class="tech-spec-value">${fileFormat.toUpperCase()}</span>
+                            <span class="tech-spec-value">${escapeHtml(fileFormat.toUpperCase())}</span>
                         </div>` : ''}
                         ${printDimM ? `
                         <div class="tech-spec-item">
                             <span class="tech-spec-label">Medida Final</span>
-                            <span class="tech-spec-value">${printDimM}</span>
+                            <span class="tech-spec-value">${escapeHtml(printDimM)}</span>
                         </div>` : ''}
                         ${fileDimCm ? `
                         <div class="tech-spec-item">
                             <span class="tech-spec-label">Dimensión Archivo</span>
-                            <span class="tech-spec-value">${fileDimCm}</span>
+                            <span class="tech-spec-value">${escapeHtml(fileDimCm)}</span>
                         </div>` : ''}
                         ${order.bobinaAsignada ? `
                         <div class="tech-spec-item">
                             <span class="tech-spec-label">Bobina Asignada</span>
-                            <span class="tech-spec-value" style="color: #2563eb;">Rollo ${order.bobinaAsignada}m</span>
+                            <span class="tech-spec-value" style="color: #2563eb;">Rollo ${escapeHtml(order.bobinaAsignada)}m</span>
                         </div>` : ''}
                         ${order.consumoEstimado ? `
                         <div class="tech-spec-item">
@@ -705,12 +706,12 @@ async function openBudgetPdf(orders: Order[], mode: BudgetPdfMode, windowTitle: 
         <html lang="es">
         <head>
             <meta charset="utf-8">
-            <title>${pdfFilename}</title>
+            <title>${escapeHtml(pdfFilename)}</title>
             <style>${SHARED_CSS}</style>
         </head>
         <body>
             <div class="no-print-bar">
-                <span><strong>${windowTitle}</strong> — XignuX Gráfica</span>
+                <span><strong>${escapeHtml(windowTitle)}</strong> — XignuX Gráfica</span>
                 <button onclick="window.print()" class="btn-print">🖨️ Imprimir / Guardar como PDF</button>
             </div>
             ${pages.join('')}

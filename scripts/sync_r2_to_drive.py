@@ -77,7 +77,9 @@ GOOGLE_DRIVE_FOLDER_ID = os.getenv("GOOGLE_DRIVE_FOLDER_ID")
 GOOGLE_OAUTH_TOKEN_JSON = os.getenv("GOOGLE_OAUTH_TOKEN_JSON")
 GOOGLE_OAUTH_TOKEN_FILE = os.getenv("GOOGLE_OAUTH_TOKEN_FILE") or "token.json"
 
-DATABASE_URL = os.getenv("DATABASE_URL") or "postgresql://user:password@localhost:5432/luxius_db"
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL es obligatorio en variables de entorno.")
 DIAS_ANTIGUEDAD = int(os.getenv("DIAS_ANTIGUEDAD") or "5")
 
 EXCLUIR_PREFIJOS = [p.strip() for p in (os.getenv("EXCLUIR_PREFIJOS") or "thumbnails/").split(",") if p.strip()]

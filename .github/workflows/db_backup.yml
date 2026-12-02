@@ -1,5 +1,8 @@
 name: Automated PostgreSQL Backup & Verification
 
+permissions:
+  contents: read
+
 on:
   schedule:
     # Ejecución cada 6 horas: 00:00, 06:00, 12:00, 18:00 UTC
@@ -115,9 +118,10 @@ jobs:
             openssl enc -aes-256-cbc -salt -pbkdf2 -pass env:BACKUP_ENCRYPTION_KEY -in "$BACKUP_FILE" -out "${BACKUP_FILE}.enc"
             echo "UPLOAD_BACKUP_FILE=${BACKUP_FILE}.enc" >> $GITHUB_ENV
           else
-            echo "ADVERTENCIA: Sin clave de cifrado configurada; subiendo archivo dump estándar."
-            echo "UPLOAD_BACKUP_FILE=$BACKUP_FILE" >> $GITHUB_ENV
+            echo "ERROR: No hay clave de cifrado configurada (BACKUP_AGE_PUBLIC_KEY o BACKUP_ENCRYPTION_KEY)."
+            exit 1
           fi
+          rm -f "$BACKUP_FILE" "$SQL_FILE"
 
       - name: Subir copia cifrada a Cloudflare R2 (si R2 secrets están configurados)
         env:
@@ -150,9 +154,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: postgres-backup-${{ env.TIMESTAMP }}
-          path: |
-            ${{ env.BACKUP_FILE }}
-            ${{ env.SQL_FILE }}
+          path: ${{ env.UPLOAD_BACKUP_FILE }}
           retention-days: 30
 
       - name: Notificar falla de backup (Alerta Crítica)

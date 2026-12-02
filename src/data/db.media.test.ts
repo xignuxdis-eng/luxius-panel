@@ -107,20 +107,26 @@ describe('resolveMediaUrl — token de autenticación', () => {
         expect(r).not.toContain('token=')
     })
 
-    it('con token lo appendea a las URLs propias', () => {
-        window.localStorage.setItem('luxius_auth_token', 'ABC123')
+    it('NO appendea el JWT principal (luxius_auth_token) en la query string', () => {
+        window.localStorage.setItem('luxius_auth_token', 'JWT_LARGO')
+        const r = resolveMediaUrl('foto.jpg')
+        expect(r).not.toContain('token=')
+    })
+
+    it('con media token lo appendea a las URLs propias', () => {
+        window.localStorage.setItem('luxius_media_token', 'ABC123')
         const r = resolveMediaUrl('foto.jpg')
         expect(r).toContain('token=ABC123')
     })
 
-    it('codifica el token con URL-encoding', () => {
-        window.localStorage.setItem('luxius_auth_token', 'a b&c=d')
+    it('codifica el media token con URL-encoding', () => {
+        window.localStorage.setItem('luxius_media_token', 'a b&c=d')
         const r = resolveMediaUrl('foto.jpg')
         expect(r).toContain('token=a%20b%26c%3Dd')
     })
 
     it('usa "&" si la URL ya tiene query string', () => {
-        window.localStorage.setItem('luxius_auth_token', 'T')
+        window.localStorage.setItem('luxius_media_token', 'T')
         const r = resolveMediaUrl('foto.jpg?v=2')
         expect(r).toContain('&token=T')
     })
@@ -129,7 +135,7 @@ describe('resolveMediaUrl — token de autenticación', () => {
 describe('resolveMediaUrl — URLs externas (no debe filtrar el token)', () => {
     beforeEach(() => {
         window.localStorage.clear()
-        window.localStorage.setItem('luxius_auth_token', 'SECRETO')
+        window.localStorage.setItem('luxius_media_token', 'SECRETO')
     })
 
     it('NO appendea el token a un host externo', () => {

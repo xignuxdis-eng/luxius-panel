@@ -41,12 +41,42 @@ export const useAuthStore = create<AuthState>()(
                     if (res.status === 401 || res.status === 403) {
                         console.warn('[authStore] Token expirado o inválido en el servidor. Cerrando sesión...');
                         localStorage.removeItem('luxius_auth_token');
+                        localStorage.removeItem('luxius_media_token');
                         set({ user: null, isAuthenticated: false });
                         return false;
                     }
+                    // Refrescar token efímero de media (5 min) sin bloquear la validación
+                    fetch(`${API_URL}/auth/media-token`, {
+                        method: 'POST',
+                        headers: { 'Authorization': `Bearer ${token}` },
+                    })
+                        .then(r => (r.ok ? r.json() : null))
+                        .then(d => {
+                            if (d?.token) localStorage.setItem('luxius_media_token', d.token);
+                        })
+                        .catch(() => {});
                     return true;
                 } catch {
-                    // Si el servidor está temporalmente offline, preservar sesión para permitir modo offline
+                    // Si el servidor está temporalmente offline, validar exp localmente antes de preservar sesión
+                    let isLocallyValid = false;
+                    try {
+                        const parts = token.split('.');
+                        if (parts.length === 3) {
+                            const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+                            const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+                            const payload = JSON.parse(atob(padded)) as { exp?: unknown };
+                            isLocallyValid = typeof payload.exp === 'number' && Number.isFinite(payload.exp) && payload.exp * 1000 > Date.now();
+                        }
+                    } catch {
+                        isLocallyValid = false;
+                    }
+                    if (!isLocallyValid) {
+                        console.warn('[authStore] Token expirado o inválido localmente (offline). Cerrando sesión...');
+                        localStorage.removeItem('luxius_auth_token');
+                        localStorage.removeItem('luxius_media_token');
+                        set({ user: null, isAuthenticated: false });
+                        return false;
+                    }
                     return get().isAuthenticated;
                 }
             },
@@ -100,8 +130,11 @@ export const useAuthStore = create<AuthState>()(
                         return { success: false, message: 'Respuesta de login incompleta' };
                     }
 
-                    // Store token securely
+                    // Store tokens securely
                     localStorage.setItem('luxius_auth_token', token);
+                    if (data.media_token) {
+                        localStorage.setItem('luxius_media_token', data.media_token);
+                    }
 
                     // Fetch full user list for local cache
                     try {
@@ -152,6 +185,7 @@ export const useAuthStore = create<AuthState>()(
 
             logout: () => {
                 localStorage.removeItem('luxius_auth_token');
+                localStorage.removeItem('luxius_media_token');
                 set({ user: null, isAuthenticated: false });
             },
 

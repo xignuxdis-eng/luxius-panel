@@ -3,6 +3,7 @@ import { XIGNUX_LOGO_LIGHT } from './logoBase64Light'
 import { ARTEGRA_BOLD_BASE64, ARTEGRA_SEMIBOLD_BASE64 } from './artegraFontsBase64'
 import { resolveMediaUrl, getClientes } from '@/data/db'
 import { batchOptimizePdfThumbnails } from './pdfImageOptimizer'
+import { escapeHtml } from './htmlEscape'
 
 /**
  * Generador de Etiquetas de Producción para Rollos — Luxius System
@@ -670,7 +671,7 @@ export async function generateProductionLabel(orders: Order[]): Promise<void> {
         printWindow.document.write(`
             <div style="font-family:sans-serif;padding:30px;color:#ef4444;text-align:center;">
                 <h3>Error al generar la etiqueta</h3>
-                <p>${String(err)}</p>
+                <p>${escapeHtml(err instanceof Error ? err.message : String(err))}</p>
                 <button onclick="window.close()" style="padding:8px 16px;cursor:pointer;">Cerrar</button>
             </div>
         `)

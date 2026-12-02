@@ -1,5 +1,8 @@
 name: Sync R2 to Drive (Purga y Migración)
 
+permissions:
+  contents: read
+
 on:
   schedule:
     # Cada 3 días a las 06:00 UTC = 03:00 ART (Argentina, UTC-3)

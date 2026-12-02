@@ -28,14 +28,43 @@ export function isCapacitorNative(): boolean {
  * 3. Local desktop browser development -> 'http://localhost:5000/api'
  * 4. Production Web (GitHub Pages / custom domain) -> 'https://luxius-backend.onrender.com/api'
  */
+function isAllowedApiUrl(rawUrl: string): boolean {
+    try {
+        const parsed = new URL(rawUrl.trim());
+        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+
+        const host = parsed.hostname.toLowerCase();
+        const isLocalHost = host === 'localhost' || host === '127.0.0.1';
+        if (parsed.protocol === 'http:' && !isLocalHost) return false;
+
+        const allowedHosts = new Set<string>(['localhost', '127.0.0.1', 'luxius-backend.onrender.com']);
+        if (typeof window !== 'undefined' && window.location?.hostname) {
+            allowedHosts.add(window.location.hostname.toLowerCase());
+        }
+        const envUrl = (import.meta as any).env?.VITE_API_URL;
+        if (envUrl && typeof envUrl === 'string' && envUrl.trim()) {
+            try {
+                allowedHosts.add(new URL(envUrl.trim()).hostname.toLowerCase());
+            } catch {}
+        }
+        return allowedHosts.has(host);
+    } catch {
+        return false;
+    }
+}
+
 export function getApiBaseUrl(): string {
     if (typeof window === 'undefined') return 'https://luxius-backend.onrender.com/api';
     
-    // Check manual override
+    // Check manual override against security allowlist
     try {
         const custom = localStorage.getItem('luxius_api_url');
-        if (custom && custom.trim().startsWith('http')) {
-            return custom.trim().replace(/\/+$/, '');
+        if (custom && custom.trim()) {
+            const normalized = custom.trim().replace(/\/+$/, '');
+            if (isAllowedApiUrl(normalized)) {
+                return normalized;
+            }
+            localStorage.removeItem('luxius_api_url');
         }
     } catch {}
 
@@ -69,7 +98,11 @@ export function setCustomApiUrl(url: string | null): void {
     if (!url || !url.trim()) {
         localStorage.removeItem('luxius_api_url');
     } else {
-        localStorage.setItem('luxius_api_url', url.trim().replace(/\/+$/, ''));
+        const normalized = url.trim().replace(/\/+$/, '');
+        if (!isAllowedApiUrl(normalized)) {
+            throw new Error('URL de API no permitida por la allowlist de seguridad.');
+        }
+        localStorage.setItem('luxius_api_url', normalized);
     }
     window.location.reload();
 }
@@ -85,13 +118,14 @@ export function resolveMediaUrl(fileStr: string): string {
 
     const baseUrl = API_URL.replace(/\/api\/?$/, '');
 
-    // Helper: appendea ?token= al final de una URL de /uploads/ para que
-    // <img src>, window.open() y links directos pasen autenticación.
+    // Helper: appendea ?token= efímero (scope='media', 5 min) al final de una URL
+    // de /uploads/ para que <img src>, window.open() y links directos pasen autenticación
+    // sin exponer el JWT principal de 72h en la query string.
     const withToken = (url: string): string => {
-        const jwt = localStorage.getItem('luxius_auth_token');
-        if (!jwt) return url;
+        const mediaJwt = localStorage.getItem('luxius_media_token');
+        if (!mediaJwt) return url;
         const sep = url.includes('?') ? '&' : '?';
-        return `${url}${sep}token=${encodeURIComponent(jwt)}`;
+        return `${url}${sep}token=${encodeURIComponent(mediaJwt)}`;
     };
 
     // Normalize localhost / 127.0.0.1 or cloud URLs to the active baseUrl

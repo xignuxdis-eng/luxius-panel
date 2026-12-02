@@ -4,6 +4,7 @@ import { resolveMediaUrl, getMateriales } from '@/data/db'
 import { getConsumption } from '@/pages/Entrada/utils/entradaCalculations'
 import { formatArgDate, formatArgDateTime, getArgTodayIsoDate } from './dateTime'
 import { batchOptimizePdfThumbnails } from './pdfImageOptimizer'
+import { escapeHtml } from './htmlEscape'
 
 const KNOWN_MATERIALS: Record<string, string> = {
     'VV': 'Vinilo Vehicular (VV)',
@@ -311,7 +312,7 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
         <html lang="es">
         <head>
             <meta charset="utf-8">
-            <title>${pdfFilename}</title>
+            <title>${escapeHtml(pdfFilename)}</title>
             <style>
                 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -588,8 +589,8 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                             </div>
                         </div>
                         <div class="header-doc-info">
-                            <div class="doc-type">${tituloReporte}</div>
-                            <div class="doc-date">Fecha de emisión: ${fechaEmision}</div>
+                            <div class="doc-type">${escapeHtml(tituloReporte)}</div>
+                            <div class="doc-date">Fecha de emisión: ${escapeHtml(fechaEmision)}</div>
                         </div>
                     </div>
 
@@ -597,12 +598,12 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                     <div class="client-box">
                         <div>
                             <div class="box-field-label">Cliente</div>
-                            <div class="box-field-val">${clienteNombre}</div>
+                            <div class="box-field-val">${escapeHtml(clienteNombre)}</div>
                         </div>
                         <div>
                             <div class="box-field-label">Período / Filtro</div>
                             <div class="box-field-val" style="font-size: 11px;">
-                                ${options.fechaDesde || 'Inicio'} a ${options.fechaHasta || 'Hoy'}
+                                ${escapeHtml(options.fechaDesde || 'Inicio')} a ${escapeHtml(options.fechaHasta || 'Hoy')}
                             </div>
                         </div>
                         <div style="text-align: right;">
@@ -634,26 +635,26 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                         <tbody>
                             ${mappedRows.map(row => `
                                 <tr>
-                                    <td style="font-weight: 700; color: #2563eb; white-space: nowrap;">${row.ot}</td>
+                                    <td style="font-weight: 700; color: #2563eb; white-space: nowrap;">${escapeHtml(row.ot)}</td>
                                     <td style="text-align: center;">
                                         ${row.thumbUrl ? `
-                                            <img src="${row.thumbUrl}" alt="Arte" style="width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; display: inline-block; vertical-align: middle;" />
+                                            <img src="${escapeHtml(row.thumbUrl)}" alt="Arte" style="width: 38px; height: 38px; object-fit: cover; border-radius: 4px; border: 1px solid #cbd5e1; display: inline-block; vertical-align: middle;" />
                                         ` : `
                                             <div style="width: 38px; height: 38px; background: #f1f5f9; border: 1px dashed #cbd5e1; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; color: #94a3b8;">
                                                 🖼️
                                             </div>
                                         `}
                                     </td>
-                                    <td style="white-space: nowrap;">${row.fecha}</td>
+                                    <td style="white-space: nowrap;">${escapeHtml(row.fecha)}</td>
                                     <td>
-                                        <strong>${row.desc}</strong>
+                                        <strong>${escapeHtml(row.desc)}</strong>
                                         <div style="font-size: 10px; color: #475569; margin-top: 2px;">
-                                            <span style="background: #e2e8f0; padding: 1px 4px; border-radius: 3px; font-weight: 600; color: #334155;">${row.materialName}</span>
-                                            ${row.bobina ? `<span style="background: #e0f2fe; padding: 1px 5px; border-radius: 3px; font-weight: 700; color: #0369a1; margin-left: 3px;">Ancho ${row.bobina}m</span>` : ''}
-                                            ${row.fileName ? ` · <span>${row.fileName}</span>` : ''}
+                                            <span style="background: #e2e8f0; padding: 1px 4px; border-radius: 3px; font-weight: 600; color: #334155;">${escapeHtml(row.materialName)}</span>
+                                            ${row.bobina ? `<span style="background: #e0f2fe; padding: 1px 5px; border-radius: 3px; font-weight: 700; color: #0369a1; margin-left: 3px;">Ancho ${escapeHtml(row.bobina)}m</span>` : ''}
+                                            ${row.fileName ? ` · <span>${escapeHtml(row.fileName)}</span>` : ''}
                                         </div>
                                     </td>
-                                    <td><span class="badge-status">${row.status}</span></td>
+                                    <td><span class="badge-status">${escapeHtml(row.status)}</span></td>
                                     ${isSimplified ? `
                                     <td style="text-align: center; font-weight: 700; color: #334155;">
                                         ${row.copias} un.
@@ -698,10 +699,10 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                                 ${materialSummaries.map(mat => `
                                     <tr style="border-bottom: 1px solid #e2e8f0;">
                                         <td style="padding: 7px 12px; font-weight: 700; color: #1e2433;">
-                                            ${mat.name}
+                                            ${escapeHtml(mat.name)}
                                         </td>
                                         <td style="padding: 7px 10px; text-align: center;">
-                                            ${mat.bobina ? `<span style="background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 10.5px; font-family: monospace;">${mat.bobina}m</span>` : '<span style="color: #94a3b8;">-</span>'}
+                                            ${mat.bobina ? `<span style="background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 10.5px; font-family: monospace;">${escapeHtml(mat.bobina)}m</span>` : '<span style="color: #94a3b8;">-</span>'}
                                         </td>
                                         <td style="padding: 7px 10px; text-align: center; color: #64748b;">
                                             ${mat.ordenesCount} OT(s)
@@ -765,7 +766,7 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                         <strong style="color: #1e2433; text-transform: uppercase; letter-spacing: 0.4px;">📏 Consumo por Bobina:</strong>
                         ${materialSummaries.map(mat => `
                             <span style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 8px; color: #334155;">
-                                <strong>${mat.code}</strong>${mat.bobina ? ` · <span style="color: #0369a1; font-weight: 700;">${mat.bobina}m</span>` : ''}: <span style="font-family: monospace; font-weight: 700; color: #0f172a;">${mat.totalLinearMeters.toFixed(2)} ml</span>
+                                <strong>${escapeHtml(mat.code)}</strong>${mat.bobina ? ` · <span style="color: #0369a1; font-weight: 700;">${escapeHtml(mat.bobina)}m</span>` : ''}: <span style="font-family: monospace; font-weight: 700; color: #0f172a;">${mat.totalLinearMeters.toFixed(2)} ml</span>
                             </span>
                         `).join('')}
                     </div>
@@ -781,10 +782,10 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                             <div class="thumb-gallery">
                                 ${galleryPieces.map(g => `
                                     <div class="thumb-card">
-                                        <img src="${g.url}" alt="${g.ot}" />
-                                        <div style="font-size: 10.5px; font-weight: 700; color: #2563eb;">${g.ot}</div>
-                                        <div style="font-size: 9.5px; font-weight: 600; color: #1e2433; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${g.fileName}">${g.fileName}</div>
-                                        <div style="font-size: 9px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${g.desc}</div>
+                                        <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.ot)}" />
+                                        <div style="font-size: 10.5px; font-weight: 700; color: #2563eb;">${escapeHtml(g.ot)}</div>
+                                        <div style="font-size: 9.5px; font-weight: 600; color: #1e2433; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(g.fileName)}">${escapeHtml(g.fileName)}</div>
+                                        <div style="font-size: 9px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(g.desc)}</div>
                                     </div>
                                 `).join('')}
                             </div>
@@ -795,7 +796,7 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
                 <!-- Footer -->
                 <div class="footer-box">
                     <div>XignuX Gráfica — Documento de detalle de trabajos emitido electrónicamente.</div>
-                    <div>${fechaEmision}</div>
+                    <div>${escapeHtml(fechaEmision)}</div>
                 </div>
             </div>
 
