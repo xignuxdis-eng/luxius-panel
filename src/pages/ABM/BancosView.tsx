@@ -3,7 +3,6 @@ import { getBancos, saveBanco, deleteBanco } from '@data/db'
 import type { Banco } from '@/types'
 import Button from '@components/ui/Button'
 import { Landmark, Plus, Copy, Check, Edit2, Trash2 } from 'lucide-react'
-import './ABM.css'
 
 export default function BancosView() {
     const [bancos, setBancos] = useState<Banco[]>(() => getBancos())

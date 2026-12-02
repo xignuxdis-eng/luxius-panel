@@ -4,7 +4,6 @@ import Button from '@components/ui/Button'
 import NuevoClienteModal from './NuevoClienteModal'
 import ClienteReporteModal from './ClienteReporteModal'
 import type { Cliente } from '@/types'
-import './ABM.css'
 
 export default function ClientesView() {
     const [searchTerm, setSearchTerm] = useState('')

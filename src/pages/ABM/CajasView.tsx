@@ -3,7 +3,6 @@ import { getCajas, saveCaja, getMovimientosCaja, saveMovimientoCaja } from '@dat
 import type { Caja, MovimientoCaja } from '@/types'
 import Button from '@components/ui/Button'
 import { PlusCircle, MinusCircle, History } from 'lucide-react'
-import './ABM.css'
 
 export default function CajasView() {
     const [cajas, setCajas] = useState<Caja[]>(() => getCajas())

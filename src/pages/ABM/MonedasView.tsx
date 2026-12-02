@@ -3,7 +3,6 @@ import { getMonedas, saveMoneda, fetchLiveDolarRates } from '@data/db'
 import type { MonedaConfig } from '@/types'
 import Button from '@components/ui/Button'
 import { RefreshCw, ShieldAlert, ArrowRightLeft, Check, Edit2 } from 'lucide-react'
-import './ABM.css'
 
 export default function MonedasView() {
     const [monedas, setMonedas] = useState<MonedaConfig[]>(() => getMonedas())

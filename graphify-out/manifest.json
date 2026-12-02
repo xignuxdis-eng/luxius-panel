@@ -59,12 +59,6 @@
     "ast_hash": "9b172244f1ca323b1b92da5e8b2b2e31",
     "semantic_hash": ""
   },
-  "MD consensos/R2 to Drive/files/sync_r2_to_drive.py": {
-    "mtime": 1790647754.0,
-    "seen": 1795113894.1950111,
-    "ast_hash": "c268aebc7543ba67bce700d4c7479f7d",
-    "semantic_hash": ""
-  },
   "MD consensos/R2 to Drive/files/test_single_file.py": {
     "mtime": 1790647754.0,
     "seen": 1795113894.1950111,
@@ -81,12 +75,6 @@
     "mtime": 1790564218.0,
     "seen": 1795113894.1950111,
     "ast_hash": "9b172244f1ca323b1b92da5e8b2b2e31",
-    "semantic_hash": ""
-  },
-  "MD consensos/R2 to Drive/sync_r2_to_drive.py": {
-    "mtime": 1790564218.0,
-    "seen": 1795113894.1950111,
-    "ast_hash": "8d5f56a93610fcd796d19d0cdf84e2d9",
     "semantic_hash": ""
   },
   "android/app/build.gradle": {
@@ -275,70 +263,10 @@
     "ast_hash": "72e48ec8404e4ee6edaab87d25c3d726",
     "semantic_hash": ""
   },
-  "public/suitecraft/photocraft/photocraft-web-0.22.0/app/photocraft-web.js": {
-    "mtime": 1794495670.173304,
-    "seen": 1795113894.1950111,
-    "ast_hash": "609f4971f458c286674c4f1544c8cba1",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.22.0/photocraft-web-boot-7daf60b1f212ff51.js": {
-    "mtime": 1794495670.1743069,
-    "seen": 1795113894.1950111,
-    "ast_hash": "130eac4ff3dff3a2156b182f9d121b27",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.22.0/snippets/eframe-d31a8450ea12dfc1/inline0.js": {
-    "mtime": 1794495670.1753044,
-    "seen": 1795113894.1950111,
-    "ast_hash": "cb72a7195f5f3d1b1b31bb469e655caf",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.23.1/app/photocraft-web.js": {
-    "mtime": 1794865744.6941924,
-    "seen": 1795113894.1950111,
-    "ast_hash": "1fb4b31a82255a00f86eb11317714b07",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.23.1/photocraft-web-boot-f1b57f4718fcff8.js": {
-    "mtime": 1794865744.6941924,
-    "seen": 1795113894.1950111,
-    "ast_hash": "7d7957c893739da7ed852c9f8ce4de5e",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.23.1/snippets/eframe-d31a8450ea12dfc1/inline0.js": {
-    "mtime": 1794865744.69519,
-    "seen": 1795113894.1950111,
-    "ast_hash": "cb72a7195f5f3d1b1b31bb469e655caf",
-    "semantic_hash": ""
-  },
   "public/suitecraft/photocraft/photocraft-web-boot-a223668ac1e11b19.js": {
     "mtime": 1792304186.0,
     "seen": 1795113894.1950111,
     "ast_hash": "15221af3d80c858fb0b45a33ee31063c",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/snippets/eframe-d31a8450ea12dfc1/inline0.js": {
-    "mtime": 1794495670.19435,
-    "seen": 1795113894.1950111,
-    "ast_hash": "cb72a7195f5f3d1b1b31bb469e655caf",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/vectorcraft-web-aaa19135505d0f43.js": {
-    "mtime": 1794495670.194883,
-    "seen": 1795113894.1950111,
-    "ast_hash": "c4a8999dea79903ee1da03fef9d14f7b",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/snippets/eframe-d31a8450ea12dfc1/inline0.js": {
-    "mtime": 1794865744.7208564,
-    "seen": 1795113894.1950111,
-    "ast_hash": "cb72a7195f5f3d1b1b31bb469e655caf",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/vectorcraft-web-80ef79e0b9e423a1.js": {
-    "mtime": 1794865744.7208564,
-    "seen": 1795113894.1950111,
-    "ast_hash": "c7e9b9ec1c8ede4c50db59401a5ce7d8",
     "semantic_hash": ""
   },
   "public/suitecraft/vectorcraft/vectorcraft-web-fd27ad12f2de614d.js": {
@@ -360,9 +288,9 @@
     "semantic_hash": ""
   },
   "public/version.json": {
-    "mtime": 1796092568.0387383,
-    "seen": 1796092628.802234,
-    "ast_hash": "a67c4f0470392907c4604451bc172ee3",
+    "mtime": 1796169810.257785,
+    "seen": 1796169868.5059803,
+    "ast_hash": "40857cc16161b3bb6489f728274a8a56",
     "semantic_hash": ""
   },
   "public/workshop-content.json": {
@@ -1320,9 +1248,9 @@
     "semantic_hash": ""
   },
   "src/data/db/cache.ts": {
-    "mtime": 1792536501.999428,
-    "seen": 1795113894.1950111,
-    "ast_hash": "57f720120346e26b8ec5ef6691ed3903",
+    "mtime": 1796169649.458514,
+    "seen": 1796169715.6263523,
+    "ast_hash": "7b09f2f7250c968cebabaa2e8dcbe178",
     "semantic_hash": ""
   },
   "src/data/db/calidades.json": {
@@ -1362,9 +1290,9 @@
     "semantic_hash": ""
   },
   "src/data/db/inventory.db.ts": {
-    "mtime": 1794665130.2149098,
-    "seen": 1795113894.1950111,
-    "ast_hash": "a1649fea2aae48adaee5c4714c664c5e",
+    "mtime": 1796169779.7859507,
+    "seen": 1796169868.5500422,
+    "ast_hash": "67cd8596acc40f22103bf7aa381297df",
     "semantic_hash": ""
   },
   "src/data/db/logisticas.json": {
@@ -1470,45 +1398,45 @@
     "semantic_hash": ""
   },
   "src/pages/ABM/BancosView.tsx": {
-    "mtime": 1788045065.5030012,
-    "seen": 1795113894.1950111,
-    "ast_hash": "154e70d59a71bee65110df82a6d15778",
+    "mtime": 1796169680.8007314,
+    "seen": 1796169715.6319046,
+    "ast_hash": "6b0cbd813c3d2628ee428cf5406093b7",
     "semantic_hash": ""
   },
   "src/pages/ABM/CajasView.tsx": {
-    "mtime": 1792206275.7274816,
-    "seen": 1795113894.1950111,
-    "ast_hash": "6b502c95cd956ad6ac2c1c9a4aa18463",
+    "mtime": 1796169680.8174782,
+    "seen": 1796169715.6319046,
+    "ast_hash": "6d7d1e00c5bfbd2190f25886be9883e1",
     "semantic_hash": ""
   },
   "src/pages/ABM/CalidadesView.tsx": {
-    "mtime": 1786674086.1358466,
-    "seen": 1795113894.1950111,
-    "ast_hash": "55bfe3f663620b4a86dc5a00315a36a0",
+    "mtime": 1796169680.8254523,
+    "seen": 1796169715.6319046,
+    "ast_hash": "3f7cccb7ccbd508ce1caf81813cc06fc",
     "semantic_hash": ""
   },
   "src/pages/ABM/ClienteReporteModal.tsx": {
-    "mtime": 1796087163.7646,
-    "seen": 1796088320.7398975,
-    "ast_hash": "ea87ca7e044912f8728c934fa92bbe7e",
+    "mtime": 1796169680.834964,
+    "seen": 1796169715.6319046,
+    "ast_hash": "b494cd09b384197ad85a6795bb580694",
     "semantic_hash": ""
   },
   "src/pages/ABM/ClientesView.tsx": {
-    "mtime": 1788044632.446133,
-    "seen": 1795113894.1950111,
-    "ast_hash": "0cb02088711f75c641bc9b8342910b69",
+    "mtime": 1796169680.8435593,
+    "seen": 1796169715.6319046,
+    "ast_hash": "54482277eee87507502fe9768514910c",
     "semantic_hash": ""
   },
   "src/pages/ABM/ComboModal.tsx": {
-    "mtime": 1786674086.1369455,
-    "seen": 1795113894.1950111,
-    "ast_hash": "dddc33a5f2cb5b26acf5d044c4f58ac8",
+    "mtime": 1796169680.8536797,
+    "seen": 1796169715.6319046,
+    "ast_hash": "17decd1eddb3841318c79abba0072904",
     "semantic_hash": ""
   },
   "src/pages/ABM/CombosView.tsx": {
-    "mtime": 1792206275.7480624,
-    "seen": 1795113894.1950111,
-    "ast_hash": "9ef9266b10fb4a1ce1941bddab5080c7",
+    "mtime": 1796169680.863653,
+    "seen": 1796169715.6319046,
+    "ast_hash": "d20a7aeb206848c46ac09f4f2f9ed1f0",
     "semantic_hash": ""
   },
   "src/pages/ABM/LogisticsModal.tsx": {
@@ -1530,15 +1458,15 @@
     "semantic_hash": ""
   },
   "src/pages/ABM/MaterialesView.tsx": {
-    "mtime": 1787704832.9828837,
-    "seen": 1795113894.1950111,
-    "ast_hash": "0178f068b1ec49aa4af296566a6930e3",
+    "mtime": 1796169680.8707702,
+    "seen": 1796169715.6319046,
+    "ast_hash": "7881965145896973f63503fb99557f57",
     "semantic_hash": ""
   },
   "src/pages/ABM/MonedasView.tsx": {
-    "mtime": 1792206275.7728047,
-    "seen": 1795113894.1950111,
-    "ast_hash": "443e2a97dc57bd76902f2ba1e3427559",
+    "mtime": 1796169680.881201,
+    "seen": 1796169715.6319046,
+    "ast_hash": "412ad5477f167bd6a5af0921923c82c3",
     "semantic_hash": ""
   },
   "src/pages/ABM/NuevaCalidadModal.tsx": {
@@ -1590,9 +1518,9 @@
     "semantic_hash": ""
   },
   "src/pages/ABM/TarifasXignuxView.tsx": {
-    "mtime": 1792728081.337587,
-    "seen": 1795113894.1950111,
-    "ast_hash": "581e89389db1efa8af975356382d84c8",
+    "mtime": 1796169680.8956954,
+    "seen": 1796169715.633874,
+    "ast_hash": "e0296dea61c64d377cd40aa120b11c1f",
     "semantic_hash": ""
   },
   "src/pages/ABM/subcomponents/SpecialPricesEditor.tsx": {
@@ -1632,9 +1560,9 @@
     "semantic_hash": ""
   },
   "src/pages/Dashboard/DayDetailsModal.tsx": {
-    "mtime": 1786674086.2101176,
-    "seen": 1795113894.1950111,
-    "ast_hash": "9bc42456b6edf96693a93ca7e43babfc",
+    "mtime": 1796169654.8756669,
+    "seen": 1796169715.6358175,
+    "ast_hash": "95f8107627af1cbace176168ed2c371a",
     "semantic_hash": ""
   },
   "src/pages/Dashboard/QuickNotes.tsx": {
@@ -1656,8 +1584,8 @@
     "semantic_hash": ""
   },
   "src/pages/Entrada/Entrada.tsx": {
-    "mtime": 1796092464.4538033,
-    "seen": 1796092628.8482919,
+    "mtime": 1796092915.2364562,
+    "seen": 1796168672.7481403,
     "ast_hash": "1e7ced2d94f844db733b3f56890497cd",
     "semantic_hash": ""
   },
@@ -2496,9 +2424,9 @@
     "semantic_hash": ""
   },
   "XANA_MEMORIA_SISTEMA.md": {
-    "mtime": 1796092521.3817773,
-    "seen": 1796092628.8787904,
-    "ast_hash": "e7bb1d9d019b127513cdbf37d7a965e1",
+    "mtime": 1796169718.5259907,
+    "seen": 1796169868.6002636,
+    "ast_hash": "bae99dde5685be9485976553653c071d",
     "semantic_hash": ""
   },
   "docs/IMPGESV2_analysis.md": {
@@ -2771,66 +2699,6 @@
     "ast_hash": "6e55a7a9b7cdce3a7cd7f94ddc8f23ef",
     "semantic_hash": ""
   },
-  "public/suitecraft/photocraft/photocraft-web-0.22.0/ATTRIBUTION.md": {
-    "mtime": 1794495670.1462772,
-    "seen": 1795113894.1950111,
-    "ast_hash": "b2eaf642988687d55f0f2a61f09ad92a",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.22.0/HOSTING.md": {
-    "mtime": 1794495670.1462772,
-    "seen": 1795113894.1950111,
-    "ast_hash": "04f107dd3b12c0022b66ce922a8124ee",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.22.0/README.md": {
-    "mtime": 1794495670.1482737,
-    "seen": 1795113894.1950111,
-    "ast_hash": "17bdddabb0aa5f3509ac6eedd10463f5",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.22.0/app/parts.txt": {
-    "mtime": 1794495670.1492693,
-    "seen": 1795113894.1950111,
-    "ast_hash": "7712305f1f76e0728bdb6f2d60f59715",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.22.0/index.html": {
-    "mtime": 1794495670.173304,
-    "seen": 1795113894.1950111,
-    "ast_hash": "3b1993c24e28aa56d76b2600c797b640",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.23.1/ATTRIBUTION.md": {
-    "mtime": 1794865744.6662846,
-    "seen": 1795113894.1950111,
-    "ast_hash": "7af464b11ec279c362a0b04c6067c8d3",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.23.1/HOSTING.md": {
-    "mtime": 1794865744.6662846,
-    "seen": 1795113894.1950111,
-    "ast_hash": "52ec575fee1d404106ef1a59dcc48c25",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.23.1/README.md": {
-    "mtime": 1794865744.6682794,
-    "seen": 1795113894.1950111,
-    "ast_hash": "17bdddabb0aa5f3509ac6eedd10463f5",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.23.1/app/parts.txt": {
-    "mtime": 1794865744.669666,
-    "seen": 1795113894.1950111,
-    "ast_hash": "f85fddfbc0c47eb37dec0ffc57d846da",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/photocraft/photocraft-web-0.23.1/index.html": {
-    "mtime": 1794865744.6941924,
-    "seen": 1795113894.1950111,
-    "ast_hash": "c0e320b228c588663506dfd38e34eb9d",
-    "semantic_hash": ""
-  },
   "public/suitecraft/vectorcraft/ASSETS.md": {
     "mtime": 1792308216.0,
     "seen": 1795113894.1950111,
@@ -2864,270 +2732,6 @@
   "public/suitecraft/vectorcraft/licenses/pdf-backend/hayro-interpret/assets/CGATS_LICENSE.txt": {
     "mtime": 1792308216.0,
     "seen": 1795113894.1950111,
-    "ast_hash": "ef366bb7d2dd93a7b2e67ca67a55d1d4",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/ASSETS.md": {
-    "mtime": 1794495670.176303,
-    "seen": 1795113894.1950111,
-    "ast_hash": "59760c065eb761768b6351c8cfc35edb",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/HOSTING.md": {
-    "mtime": 1794495670.1772995,
-    "seen": 1795113894.1950111,
-    "ast_hash": "495567a4edc76ddb3cd81cb8050a6db1",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-biz-ud-mincho.txt": {
-    "mtime": 1794495670.1772995,
-    "seen": 1795113894.1950111,
-    "ast_hash": "6509e75d01bdb410bde3f8d60c6d5be7",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-biz-ud-pgothic.txt": {
-    "mtime": 1794495670.1782966,
-    "seen": 1795113894.1950111,
-    "ast_hash": "4062ef2044b666a960b561617649fe49",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-lxgw-wenkai-lite.txt": {
-    "mtime": 1794495670.1782966,
-    "seen": 1795113894.1950111,
-    "ast_hash": "b40864835ee77894a40c77bc771cf769",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-nanum-gothic.txt": {
-    "mtime": 1794495670.1782966,
-    "seen": 1795113894.1950111,
-    "ast_hash": "8e538d70b04969fb88bdd90f450142ab",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-noto-sans-arabic.txt": {
-    "mtime": 1794495670.1782966,
-    "seen": 1795113894.1950111,
-    "ast_hash": "f319a2b8bcf8e25835957d7835f177b0",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-noto-sans-cjk-sc.txt": {
-    "mtime": 1794495670.1788,
-    "seen": 1795113894.1950111,
-    "ast_hash": "55719faa0112708e946b820b24b14097",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-noto-sans-devanagari.txt": {
-    "mtime": 1794495670.1788,
-    "seen": 1795113894.1950111,
-    "ast_hash": "e13edde515de034b8074223fadcff8a9",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-noto-sans-georgian.txt": {
-    "mtime": 1794495670.1788,
-    "seen": 1795113894.1950111,
-    "ast_hash": "e6cff3502cf23c902629a3bc3a5191e4",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-noto-sans-hebrew.txt": {
-    "mtime": 1794495670.1788,
-    "seen": 1795113894.1950111,
-    "ast_hash": "7882143d530dbe277055ce240ee92558",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-noto-sans-symbols-2.txt": {
-    "mtime": 1794495670.1788,
-    "seen": 1795113894.1950111,
-    "ast_hash": "dc4831ae01aceada1ebe8f4917cdbc1b",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-noto-sans-symbols.txt": {
-    "mtime": 1794495670.1788,
-    "seen": 1795113894.1950111,
-    "ast_hash": "dc4831ae01aceada1ebe8f4917cdbc1b",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-noto-sans-thai.txt": {
-    "mtime": 1794495670.179799,
-    "seen": 1795113894.1950111,
-    "ast_hash": "d7c94b25f07127276c3e513f9f9d2b33",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/OFL-shippori-mincho.txt": {
-    "mtime": 1794495670.179799,
-    "seen": 1795113894.1960082,
-    "ast_hash": "71303c0acb661804e658cb83ff11fd4e",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/README.md": {
-    "mtime": 1794495670.179799,
-    "seen": 1795113894.1960082,
-    "ast_hash": "3c3c82aa96ee1e3bb3c5edc2498dd374",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/fonts/5a1c559bb539583c/OFL.txt": {
-    "mtime": 1794495670.1817937,
-    "seen": 1795113894.1960082,
-    "ast_hash": "d7c94b25f07127276c3e513f9f9d2b33",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/fonts/63111b5b2e074dd4/OFL.txt": {
-    "mtime": 1794495670.185803,
-    "seen": 1795113894.1960082,
-    "ast_hash": "f319a2b8bcf8e25835957d7835f177b0",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/fonts/dc591156f36842d3/OFL.txt": {
-    "mtime": 1794495670.186802,
-    "seen": 1795113894.1960082,
-    "ast_hash": "e6cff3502cf23c902629a3bc3a5191e4",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/index.html": {
-    "mtime": 1794495670.1903076,
-    "seen": 1795113894.1960082,
-    "ast_hash": "77a21b66d2f49a432f5d3065ba2f8217",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/licenses/pdf-backend/hayro-cmap/LICENSE.txt": {
-    "mtime": 1794495670.1918151,
-    "seen": 1795113894.1960082,
-    "ast_hash": "66b02513e53d8f63add2248abaebd24f",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/licenses/pdf-backend/hayro-interpret/assets/CGATS_LICENSE.txt": {
-    "mtime": 1794495670.1933496,
-    "seen": 1795113894.1960082,
-    "ast_hash": "ef366bb7d2dd93a7b2e67ca67a55d1d4",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/ASSETS.md": {
-    "mtime": 1794865744.697185,
-    "seen": 1795113894.1960082,
-    "ast_hash": "a7b0435747cb3825b643b347e2491ea5",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/HOSTING.md": {
-    "mtime": 1794865744.697185,
-    "seen": 1795113894.1960082,
-    "ast_hash": "495567a4edc76ddb3cd81cb8050a6db1",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-biz-ud-mincho.txt": {
-    "mtime": 1794865744.6981819,
-    "seen": 1795113894.1960082,
-    "ast_hash": "6509e75d01bdb410bde3f8d60c6d5be7",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-biz-ud-pgothic.txt": {
-    "mtime": 1794865744.6981819,
-    "seen": 1795113894.1960082,
-    "ast_hash": "4062ef2044b666a960b561617649fe49",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-lxgw-wenkai-lite.txt": {
-    "mtime": 1794865744.6981819,
-    "seen": 1795113894.1960082,
-    "ast_hash": "b40864835ee77894a40c77bc771cf769",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-nanum-gothic.txt": {
-    "mtime": 1794865744.6981819,
-    "seen": 1795113894.1960082,
-    "ast_hash": "8e538d70b04969fb88bdd90f450142ab",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-noto-sans-arabic.txt": {
-    "mtime": 1794865744.6981819,
-    "seen": 1795113894.1960082,
-    "ast_hash": "f319a2b8bcf8e25835957d7835f177b0",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-noto-sans-cjk-sc.txt": {
-    "mtime": 1794865744.6995008,
-    "seen": 1795113894.1960082,
-    "ast_hash": "55719faa0112708e946b820b24b14097",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-noto-sans-devanagari.txt": {
-    "mtime": 1794865744.6995008,
-    "seen": 1795113894.1960082,
-    "ast_hash": "e13edde515de034b8074223fadcff8a9",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-noto-sans-georgian.txt": {
-    "mtime": 1794865744.6995008,
-    "seen": 1795113894.1960082,
-    "ast_hash": "e6cff3502cf23c902629a3bc3a5191e4",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-noto-sans-hebrew.txt": {
-    "mtime": 1794865744.6995008,
-    "seen": 1795113894.1960082,
-    "ast_hash": "7882143d530dbe277055ce240ee92558",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-noto-sans-symbols-2.txt": {
-    "mtime": 1794865744.6995008,
-    "seen": 1795113894.1960082,
-    "ast_hash": "dc4831ae01aceada1ebe8f4917cdbc1b",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-noto-sans-symbols.txt": {
-    "mtime": 1794865744.6995008,
-    "seen": 1795113894.1960082,
-    "ast_hash": "dc4831ae01aceada1ebe8f4917cdbc1b",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-noto-sans-thai.txt": {
-    "mtime": 1794865744.6995008,
-    "seen": 1795113894.1960082,
-    "ast_hash": "d7c94b25f07127276c3e513f9f9d2b33",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/OFL-shippori-mincho.txt": {
-    "mtime": 1794865744.6995008,
-    "seen": 1795113894.1960082,
-    "ast_hash": "71303c0acb661804e658cb83ff11fd4e",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/README.md": {
-    "mtime": 1794865744.700498,
-    "seen": 1795113894.1960082,
-    "ast_hash": "bb0d7ac6c58870ccda4c7e1535102fe2",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/fonts/5a1c559bb539583c/OFL.txt": {
-    "mtime": 1794865744.7029953,
-    "seen": 1795113894.1960082,
-    "ast_hash": "d7c94b25f07127276c3e513f9f9d2b33",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/fonts/63111b5b2e074dd4/OFL.txt": {
-    "mtime": 1794865744.7113118,
-    "seen": 1795113894.1960082,
-    "ast_hash": "f319a2b8bcf8e25835957d7835f177b0",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/fonts/dc591156f36842d3/OFL.txt": {
-    "mtime": 1794865744.7143037,
-    "seen": 1795113894.1960082,
-    "ast_hash": "e6cff3502cf23c902629a3bc3a5191e4",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/index.html": {
-    "mtime": 1794865744.717804,
-    "seen": 1795113894.1960082,
-    "ast_hash": "ee56cab6a46030d3fee2edbdfe63a014",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/licenses/pdf-backend/hayro-cmap/LICENSE.txt": {
-    "mtime": 1794865744.7183452,
-    "seen": 1795113894.1960082,
-    "ast_hash": "66b02513e53d8f63add2248abaebd24f",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/licenses/pdf-backend/hayro-interpret/assets/CGATS_LICENSE.txt": {
-    "mtime": 1794865744.7198546,
-    "seen": 1795113894.1960082,
     "ast_hash": "ef366bb7d2dd93a7b2e67ca67a55d1d4",
     "semantic_hash": ""
   },
@@ -4091,42 +3695,6 @@
     "ast_hash": "6a979ed224a3cb3f08d273791e7d180e",
     "semantic_hash": ""
   },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/icons/256/ai.storyteller.vectorcraft.png": {
-    "mtime": 1794495670.1883078,
-    "seen": 1795113894.1960082,
-    "ast_hash": "0e137f9e9764b0fba19849fd83f96a6b",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/icons/32/ai.storyteller.vectorcraft.png": {
-    "mtime": 1794495670.1883078,
-    "seen": 1795113894.1960082,
-    "ast_hash": "669f0cd3ffe7857c15d158776dc71bf5",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.23.0/icons/ai.storyteller.vectorcraft.svg": {
-    "mtime": 1794495670.1893108,
-    "seen": 1795113894.1960082,
-    "ast_hash": "8f30d35ebae4708feb3a9de99042e454",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/icons/256/ai.storyteller.vectorcraft.png": {
-    "mtime": 1794865744.7143037,
-    "seen": 1795113894.1960082,
-    "ast_hash": "0e137f9e9764b0fba19849fd83f96a6b",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/icons/32/ai.storyteller.vectorcraft.png": {
-    "mtime": 1794865744.7153008,
-    "seen": 1795113894.1960082,
-    "ast_hash": "669f0cd3ffe7857c15d158776dc71bf5",
-    "semantic_hash": ""
-  },
-  "public/suitecraft/vectorcraft/vectorcraft-web-0.24.1/icons/ai.storyteller.vectorcraft.svg": {
-    "mtime": 1794865744.717804,
-    "seen": 1795113894.1960082,
-    "ast_hash": "8f30d35ebae4708feb3a9de99042e454",
-    "semantic_hash": ""
-  },
   "public/xignux_logo.png": {
     "mtime": 1790206610.7565396,
     "seen": 1795113894.1960082,
@@ -4161,6 +3729,306 @@
     "mtime": 1786674081.4412198,
     "seen": 1795113894.1960082,
     "ast_hash": "5ed6c4ba52293782eae440d89d108b34",
+    "semantic_hash": ""
+  },
+  "css/index.css": {
+    "mtime": 1786674081.1891735,
+    "seen": 1796168672.6950321,
+    "ast_hash": "73563c3612e57aabcea2902cc609f4c2",
+    "semantic_hash": ""
+  },
+  "src/components/FilePreviewModal.css": {
+    "mtime": 1796082365.0902145,
+    "seen": 1796168672.7140946,
+    "ast_hash": "26c88c8abe9a1e112076ae50cfd2c097",
+    "semantic_hash": ""
+  },
+  "src/components/StockNewsFeed.css": {
+    "mtime": 1790379995.348853,
+    "seen": 1796168672.715092,
+    "ast_hash": "a1f11829e8cd94d3b7ccf9b91dbcc051",
+    "semantic_hash": ""
+  },
+  "src/components/XanaAssistant.css": {
+    "mtime": 1795026491.643112,
+    "seen": 1796168672.715092,
+    "ast_hash": "15fbfbc635599332c4243685a5cc61e8",
+    "semantic_hash": ""
+  },
+  "src/components/XanaSmartOrderCard.css": {
+    "mtime": 1795026491.643112,
+    "seen": 1796168672.715092,
+    "ast_hash": "2cd813029ff78bfd847ac9f60cf6957d",
+    "semantic_hash": ""
+  },
+  "src/components/layout/Header.css": {
+    "mtime": 1796022068.8333178,
+    "seen": 1796168672.7196143,
+    "ast_hash": "b6d4a8e652bf36206e540b2005361177",
+    "semantic_hash": ""
+  },
+  "src/components/layout/MainLayout.css": {
+    "mtime": 1796022068.9328897,
+    "seen": 1796168672.7196143,
+    "ast_hash": "006dd6e84d188b73e24f2f9dfa53e0ca",
+    "semantic_hash": ""
+  },
+  "src/components/layout/Sidebar.css": {
+    "mtime": 1796022069.086982,
+    "seen": 1796168672.7196143,
+    "ast_hash": "f8655f537c4a1cdf52c110a9bf25d527",
+    "semantic_hash": ""
+  },
+  "src/components/shared/FileViewerModal.css": {
+    "mtime": 1786674086.0528252,
+    "seen": 1796168672.7196143,
+    "ast_hash": "27faac4ccf5f48f7a32957a670d516e4",
+    "semantic_hash": ""
+  },
+  "src/components/ui/Button.css": {
+    "mtime": 1786674086.053758,
+    "seen": 1796168672.7206128,
+    "ast_hash": "21302bb0a1d53a532e13b5c05439fc98",
+    "semantic_hash": ""
+  },
+  "src/components/ui/FABMenu.css": {
+    "mtime": 1795031102.8850944,
+    "seen": 1796168672.7206128,
+    "ast_hash": "a54ab198116f965a2cc8a55d6b6b28fd",
+    "semantic_hash": ""
+  },
+  "src/components/ui/FloatingAlarm.css": {
+    "mtime": 1787724451.7778094,
+    "seen": 1796168672.7216103,
+    "ast_hash": "fac36c2608d61c1a6338f91aa02a7c86",
+    "semantic_hash": ""
+  },
+  "src/components/ui/FloatingCalculator.css": {
+    "mtime": 1790953929.5001142,
+    "seen": 1796168672.7216103,
+    "ast_hash": "7473f3c61d0aa87d7193eab5ccfbad7d",
+    "semantic_hash": ""
+  },
+  "src/components/ui/FloatingWhatsApp.css": {
+    "mtime": 1787724458.411201,
+    "seen": 1796168672.7216103,
+    "ast_hash": "59835e677bbc14c713bc25f98651fdc7",
+    "semantic_hash": ""
+  },
+  "src/components/ui/Input.css": {
+    "mtime": 1786674086.0766704,
+    "seen": 1796168672.7216103,
+    "ast_hash": "1d77952aae71dcba5ed2757b44b6f039",
+    "semantic_hash": ""
+  },
+  "src/components/ui/MediaPlayer.css": {
+    "mtime": 1790953954.1068182,
+    "seen": 1796168672.7216103,
+    "ast_hash": "8b6825319ff81ef27c6111ca8c475d2f",
+    "semantic_hash": ""
+  },
+  "src/components/ui/Modal.css": {
+    "mtime": 1792206275.5674207,
+    "seen": 1796168672.7226076,
+    "ast_hash": "5b43b28a2fe53e37fbc0edc7e990382a",
+    "semantic_hash": ""
+  },
+  "src/components/workshop/MorningBriefingModal.css": {
+    "mtime": 1791038986.9941733,
+    "seen": 1796168672.7236047,
+    "ast_hash": "f3e5a30193f4a238ecc4c0abdba36f78",
+    "semantic_hash": ""
+  },
+  "src/components/workshop/NestingStudioModal.css": {
+    "mtime": 1791246186.7800112,
+    "seen": 1796168672.7236047,
+    "ast_hash": "52716c0d33eac42566d73a2772b563b2",
+    "semantic_hash": ""
+  },
+  "src/components/workshop/XanaBoard.css": {
+    "mtime": 1796022768.4867342,
+    "seen": 1796168672.7261038,
+    "ast_hash": "a547aabe55a6c3cf178a006cc09859d3",
+    "semantic_hash": ""
+  },
+  "src/index.css": {
+    "mtime": 1787516477.831315,
+    "seen": 1796168672.741568,
+    "ast_hash": "ff09f2905ac645ffd6b3ca74060a9717",
+    "semantic_hash": ""
+  },
+  "src/pages/ABM/ABM.css": {
+    "mtime": 1796078502.8481765,
+    "seen": 1796168672.7425654,
+    "ast_hash": "61f902e0a9ecaab1b6706f36976a76f0",
+    "semantic_hash": ""
+  },
+  "src/pages/ABM/NuevoClienteModal.css": {
+    "mtime": 1796078502.964525,
+    "seen": 1796168672.7451115,
+    "ast_hash": "a3a9eb915a7deebdedb90b3a29823f0a",
+    "semantic_hash": ""
+  },
+  "src/pages/Analytics/Analytics.css": {
+    "mtime": 1796078071.9598625,
+    "seen": 1796168672.7471318,
+    "ast_hash": "d49bcb602af899b0dfa2dd901b3c4eff",
+    "semantic_hash": ""
+  },
+  "src/pages/Analytics/ConciliationTable.css": {
+    "mtime": 1796078072.0084524,
+    "seen": 1796168672.7471318,
+    "ast_hash": "b67b8a0e948a5e1a981c1fd35920298b",
+    "semantic_hash": ""
+  },
+  "src/pages/Dashboard/CalendarView.css": {
+    "mtime": 1795026491.6461713,
+    "seen": 1796168672.7481403,
+    "ast_hash": "89759ed3842b480ca6fdb56a748c030c",
+    "semantic_hash": ""
+  },
+  "src/pages/Dashboard/Dashboard.css": {
+    "mtime": 1796022601.5129533,
+    "seen": 1796168672.7481403,
+    "ast_hash": "c8c045f98f7bf080b267325b33f1506e",
+    "semantic_hash": ""
+  },
+  "src/pages/Dashboard/QuickNotes.css": {
+    "mtime": 1786674086.211118,
+    "seen": 1796168672.7481403,
+    "ast_hash": "7fe5aa7addcf54ad81fff20f5e08c477",
+    "semantic_hash": ""
+  },
+  "src/pages/Diseno/Diseno.css": {
+    "mtime": 1796023788.3417542,
+    "seen": 1796168672.7481403,
+    "ast_hash": "4feee573adcb9f07b84d6286fc7ac3ab",
+    "semantic_hash": ""
+  },
+  "src/pages/Entrada/EditBatchModal.css": {
+    "mtime": 1794698975.3366084,
+    "seen": 1796168672.7481403,
+    "ast_hash": "9d91ea7ee6d89fe18ce9f721abd9ab2d",
+    "semantic_hash": ""
+  },
+  "src/pages/Entrada/Entrada.css": {
+    "mtime": 1796092915.143821,
+    "seen": 1796168672.7481403,
+    "ast_hash": "52f918ae7fb0d8b8ef17a2a0e898a757",
+    "semantic_hash": ""
+  },
+  "src/pages/Entrada/NuevoPedidoModal.css": {
+    "mtime": 1796079551.358489,
+    "seen": 1796168672.7481403,
+    "ast_hash": "6eaa794d8bce9197e2bd2aac556b4244",
+    "semantic_hash": ""
+  },
+  "src/pages/Impresion/Impresion.css": {
+    "mtime": 1796073488.676814,
+    "seen": 1796168672.7526708,
+    "ast_hash": "7882bd3e73750fa395babde8fd40b153",
+    "semantic_hash": ""
+  },
+  "src/pages/Login/Login.css": {
+    "mtime": 1796021728.7837324,
+    "seen": 1796168672.7526708,
+    "ast_hash": "aacac9127b51b159a5f1b2d77a9c4b3d",
+    "semantic_hash": ""
+  },
+  "src/pages/MobileWorkshop/MobileWorkshop.css": {
+    "mtime": 1796079299.424079,
+    "seen": 1796168672.7526708,
+    "ast_hash": "e634da4dd6c6d2756e153057f5c3371b",
+    "semantic_hash": ""
+  },
+  "src/pages/Presupuestador/Presupuestador.css": {
+    "mtime": 1796023378.699865,
+    "seen": 1796168672.7551684,
+    "ast_hash": "81d0d00a84e438306b7e1297a6e2f1c8",
+    "semantic_hash": ""
+  },
+  "src/pages/Reportes/Reportes.css": {
+    "mtime": 1796078072.0771933,
+    "seen": 1796168672.7571645,
+    "ast_hash": "d47460dd51625c0ef8cb77d991ee3146",
+    "semantic_hash": ""
+  },
+  "src/pages/Sistema/Sistema.css": {
+    "mtime": 1795026491.6499038,
+    "seen": 1796168672.758162,
+    "ast_hash": "06cbe7120693249b2487673fb5e03096",
+    "semantic_hash": ""
+  },
+  "src/pages/Sistema/TelegramView.css": {
+    "mtime": 1796079046.211117,
+    "seen": 1796168672.758162,
+    "ast_hash": "6aaf4eb471f5035b4ca539b28807e8b2",
+    "semantic_hash": ""
+  },
+  "src/pages/Stock/Stock.css": {
+    "mtime": 1796077788.9073281,
+    "seen": 1796168672.7591596,
+    "ast_hash": "a7082868a3b9d8bf8ca0b5f2ae8a4177",
+    "semantic_hash": ""
+  },
+  "src/pages/Utilidades/Utilidades.css": {
+    "mtime": 1796079046.3203895,
+    "seen": 1796168672.7591596,
+    "ast_hash": "ee54e8ce25f81d63c638b2631c0799e0",
+    "semantic_hash": ""
+  },
+  "src/pages/Xana/XanaDashboard.css": {
+    "mtime": 1796079299.497757,
+    "seen": 1796168672.7601564,
+    "ast_hash": "3699a791ed425bb9788467d30554f901",
+    "semantic_hash": ""
+  },
+  "src/pages/XpressViewer/RedrawerStudio.css": {
+    "mtime": 1796089634.582421,
+    "seen": 1796168672.7601564,
+    "ast_hash": "a8c4a02dbdcee78cadab1905ef5a6298",
+    "semantic_hash": ""
+  },
+  "src/pages/XpressViewer/XpressViewer.css": {
+    "mtime": 1796089634.7289796,
+    "seen": 1796168672.7601564,
+    "ast_hash": "ce63d35f24759cacdadb81bacd18121f",
+    "semantic_hash": ""
+  },
+  "src/pages/XpressViewer/printsheeter/PrintSheeterStudio.css": {
+    "mtime": 1796089634.7761052,
+    "seen": 1796168672.7611537,
+    "ast_hash": "64ef934aaf08ab63cd69d81fc601ac55",
+    "semantic_hash": ""
+  },
+  "src/pages/XpressViewer/suitecraft/SuiteCraft.css": {
+    "mtime": 1796089635.0704482,
+    "seen": 1796168672.7621512,
+    "ast_hash": "e82273a66526bfa42798aec0d2feb6f2",
+    "semantic_hash": ""
+  },
+  "src/styles/index.css": {
+    "mtime": 1795711571.7533412,
+    "seen": 1796168672.7641459,
+    "ast_hash": "b3f75c726dcde76cd1e3cdd49052d094",
+    "semantic_hash": ""
+  },
+  "src/styles/pages.css": {
+    "mtime": 1786674086.239248,
+    "seen": 1796168672.7641459,
+    "ast_hash": "7f9be3b43bb86f6e96adac5e310b7cc6",
+    "semantic_hash": ""
+  },
+  "src/styles/pixelart.css": {
+    "mtime": 1796086149.9032385,
+    "seen": 1796168672.7641459,
+    "ast_hash": "dff73675ff0ff9776473111d88ba4271",
+    "semantic_hash": ""
+  },
+  "src/data/db/materialsUtils.ts": {
+    "mtime": 1796169777.4149437,
+    "seen": 1796169868.5510392,
+    "ast_hash": "8c6488c0cd27bad9ace61f0ab7e536aa",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -1,7 +1,6 @@
 import Modal from '@components/ui/Modal'
 import Button from '@components/ui/Button'
 import { CalendarEvent } from '@/types'
-import './CalendarView.css'
 
 interface DayDetailsModalProps {
     isOpen: boolean

@@ -4,7 +4,6 @@ import Button from '@components/ui/Button'
 import NuevoMaterialModal from './NuevoMaterialModal'
 import type { Material } from '@/types'
 import { RefreshCw } from 'lucide-react'
-import './ABM.css'
 
 export default function MaterialesView() {
     const [searchTerm, setSearchTerm] = useState('')

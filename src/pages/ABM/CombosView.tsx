@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react'
 import Button from '@components/ui/Button'
 import { getCombos, deleteCombo, saveCombo, type ComboData } from '@data/db'
 import ComboModal from './ComboModal'
-import './ABM.css'
 
 export default function CombosView() {
     const [combos, setCombos] = useState<ComboData[]>(() => getCombos())

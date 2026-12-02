@@ -3,7 +3,6 @@ import { getCalidades, deleteCalidad } from '@data/db'
 import Button from '@components/ui/Button'
 import NuevaCalidadModal from './NuevaCalidadModal'
 import type { Calidad } from '@/types'
-import './ABM.css'
 
 export default function CalidadesView() {
     const [searchTerm, setSearchTerm] = useState('')

@@ -2,7 +2,6 @@ import { useState, useEffect, useMemo } from 'react'
 import Modal from '@components/ui/Modal'
 import Button from '@components/ui/Button'
 import { getMateriales, getServiciosActivos, saveCombo, type ComboData, type ComboItemComponent } from '@data/db'
-import './ABM.css'
 
 interface ComboModalProps {
     combo: ComboData | null

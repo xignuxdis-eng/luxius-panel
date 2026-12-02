@@ -4,7 +4,7 @@
 
 import { DEMO_CLIENTES, DEMO_MATERIALES, DEMO_MAQUINAS, DEMO_ORDENES } from '../demoSandboxData';
 import { API_URL, fetchWithTimeout } from './client';
-import { deduplicateMaterials } from './inventory.db';
+import { deduplicateMaterials } from './materialsUtils';
 
 export const DEMO_ORDENES_KEY = 'luxius_demo_orders';
 export const DEMO_CLIENTES_KEY = 'luxius_demo_clientes';

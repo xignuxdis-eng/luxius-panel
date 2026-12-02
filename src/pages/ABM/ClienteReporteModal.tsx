@@ -4,7 +4,6 @@ import { getOrdenes } from '@data/db'
 import { generatePdfClientReport } from '@/utils/generatePdfClientReport'
 import { getArgTodayIsoDate, toArgIsoDate } from '@/utils/dateTime'
 import type { Cliente, Order } from '@/types'
-import './ABM.css'
 
 interface ClienteReporteModalProps {
     cliente: Cliente | null

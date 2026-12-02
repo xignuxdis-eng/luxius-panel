@@ -3,7 +3,6 @@ import { getTarifasXignux, saveTarifasXignux, getServicios, getMateriales } from
 import type { TarifasXignux, TarifaEntry } from '@data/db'
 import type { Servicio, Material } from '@/types'
 import Button from '@components/ui/Button'
-import './ABM.css'
 
 export default function TarifasXignuxView() {
     const [tarifas, setTarifas] = useState<TarifasXignux>({})
