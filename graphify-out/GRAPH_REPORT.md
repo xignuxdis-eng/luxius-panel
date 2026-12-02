@@ -1,24 +1,24 @@
 # Graph Report - Sitio XignuX  (2026-12-01)
 
 ## Corpus Check
-- 498 files · ~555,129 words
+- 498 files · ~555,211 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 52 file(s) not represented in the graph (top: (none) 25, .xml 10, .otf 4)
+- Unclassified: 28 file(s) not represented in the graph (top: .xml 10, (none) 9, .properties 2)
 
 ## Summary
-- 4090 nodes · 8474 edges · 271 communities (222 shown, 49 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 317 edges (avg confidence: 0.93)
+- 4129 nodes · 8683 edges · 265 communities (219 shown, 46 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 318 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c7c803b2`
+- Built from commit: `e8aacc23`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- data/db.ts
-- NuevoMaterialModal.tsx
-- NuevoPedidoModal.tsx
+- react
+- SnesEmulatorGame
+- getLogisticas
 - orderFileDownloader.ts
 - Entrada.tsx
 - AudioEngine
@@ -29,7 +29,7 @@
 - ComboModal.tsx
 - workshopPet.ts
 - WorkshopCanvasPixi
-- types/index.ts
+- Impresion
 - photocraft/app/photocraft-web.js
 - WorkerCrew
 - WorkshopPet
@@ -40,11 +40,11 @@
 - workshopCharacters.ts
 - workshopGuests.ts
 - SnesEmulatorGame.tsx
-- getClientes
-- App.tsx
+- getMateriales
+- useAuthStore
 - getMateriales
 - cache.ts
-- PrepressInspectorTab
+- PrepressInspectorTab.tsx
 - workshopSheets.ts
 - resolveMediaUrl
 - 3. Módulos del Sistema
@@ -57,23 +57,23 @@
 - system.db.ts
 - 🔍 2. Detalle de Correcciones Implementadas: Qué Había, Qué se Hizo y Por Qué Queda Así
 - package.json
-- WorkerSnapshot
+- SnesSaveStatesModal.tsx
 - SESION_LOG â€” Print Den (SesiÃ³n A)
 - 8. 🗺️ Plan de Mejoras Vigente (Roadmap Técnico) y Estado
 - steps
 - compilerOptions
 - steps
-- eslint.config.js
+- workshopSpriteOverrides.ts
 - scripts/sync_r2_to_drive.py
-- useAuthStore
+- Dashboard.tsx
 - 🎉 ESTADO: COMPLETAMENTE FUNCIONAL
 - workshopStationProps.ts
-- remote.ts
-- ABM.tsx
+- RedrawerStudio.tsx
+- BancosView.tsx
 - 3. Contexto técnico confirmado
-- getServicios
+- ServicesView
 - photocraft-web-boot-a223668ac1e11b19.js
-- 4. Sub-etapas (cada una = 1 commit local + captura con marca + `SESION_LOG.md`)
+- PLAN DETALLADO — Fase 3 (personajes y animaciones por cambio de estado)
 - scripts/sync_r2_to_drive.py
 - ✅ PAQUETE 4 IMPLEMENTADO - BASE DE CONOCIMIENTOS XANA AI
 - pricing.db.ts
@@ -89,15 +89,15 @@
 - ref_fs
 - main.tsx
 - machines.db.ts
-- PrepressInspectorTab.tsx
+- setupFractionalScaling
 - ref_path
 - Roadmap Estratégico: Evolución Xana (1.0 → 5.0)
 - 🧪 PRUEBAS DE XANA AI
 - dependencies
 - manifest.json
 - photocraft/README.md
-- workshopRadio.ts
-- XpressViewer
+- ArkanoidGame.tsx
+- .drawCat
 - ROADMAP EJECUTABLE: XignuX Print Den (migración a PixiJS)
 - json
 - ✅ MEJORAS IMPLEMENTADAS - XANA AI
@@ -112,13 +112,13 @@
 - Analytics
 - 🔒 Nivel P2: Endurecimiento de Seguridad, Privacidad y Mantenibilidad
 - 🚀 Roadmap Definitivo & Arquitectura Blindada: Ecosistema LuXius (XignuX)
-- UniversalFilePreview.tsx
+- MonedasView.tsx
 - __wbg_get_imports
 - WorkshopFx
 - SuiteCraft.tsx
 - Previews_Avanzados.md
 - 2. Roadmap Final: Integración de la APK al Ecosistema LuXius
-- fileMetadataParser.ts
+- resolveMediaUrl
 - 📋 3. Detalle de Fases Implementadas y Futuras
 - Reglas de Flujo de Trabajo - Luxius System
 - 6. Instrucciones Operativas Paso a Paso (Modelo Ejecutor - SOP)
@@ -142,25 +142,25 @@
 - 6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas
 - 🚀 Parte 3: Hoja de Ruta de Implementación (5 Fases con Gates Integrados)
 - 🚀 Parte 3: Hoja de Ruta de Implementación (5 Fases con Gates Integrados)
-- entities.ts
+- db/types.ts
 - 📖 Manual de Operaciones Integral del Ecosistema Industrial XignuX / LuXius
 - characters.ts
 - Luxius - Replicación Completa de IMPGESV2 ✅
 - env
 - syncSave
-- BlobStore
+- 4. Sub-etapas (cada una = 1 commit local + captura con marca + `SESION_LOG.md`)
 - 2. Integración en `XpressViewer`
 - PROMPT PARA GOOGLE ANTIGRAVITY: GENERACIÓN DEL MANUAL DE OPERACIONES DEL ECOSISTEMA XIGNUX / LUXIUS
 - 🖨️ Roadmap Estratégico: Nesting 2D Automatizado con Hot Folders y RIP (VersaWorks)
 - Hosting PhotoCraft for the web
-- Cliente
-- WorkshopLighting
-- WorkshopRadio
-- workshopAnimalSound.ts
-- workshopEvents.ts
+- Order
+- TetrisGame.tsx
+- workshopRadio.ts
+- GameShell.tsx
+- pixi.js
 - PrinterTelemetryService
 - 🧠 XANA MEMORIA DEL SISTEMA - CONTEXTO MAESTRO DEL ECOSISTEMA LUXIUS
-- 9. 📦 Pipeline R2 → Google Drive (`scripts/sync_r2_to_drive.py`)
+- syncDelete
 - Proposed Changes
 - Actualizaciones Recientes y Fixes Críticos
 - 5. Procesos Documentados y Diagramas de Flujo (Modelo Diagramador)
@@ -170,7 +170,7 @@
 - files/generate_drive_token.py
 - 🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias
 - verify_intelligence.cjs
-- QuickOrderModal.tsx
+- QuickOrderModal
 - compilerOptions
 - seed_db.py
 - luxius_restore_backup.js
@@ -186,13 +186,12 @@
 - steps
 - test_restore
 - with
-- errorRecorder.ts
-- 🧠 Memoria Operativa MCP: LuXius Core (`luxius-core`)
+- 5. BLOQUE A: Higiene y seguridad (EMPEZAR AQUÍ)
+- 8. BLOQUE D y siguientes
 - 6. BLOQUE B: Verificación de la Fase 2 (con ojos y con datos vivos)
-- laminacionEspecial.test.ts
+- vitest
 - takeFromExternrefTable0
 - test_pricing_logic.cjs
-- authFetch.ts
 - rollOrderCalculator.ts
 - imagetracerjs.d.ts
 - XanaBoard.tsx
@@ -207,7 +206,7 @@
 - __wbg_init
 - ref_playwright_test
 - fase1_limpieza.ps1
-- vitest
+- NestingStudioModal.tsx
 - ordenBobina.test.ts
 - Deploy Luxius Frontend
 - 3. Roles, Responsabilidades y Matriz RBAC
@@ -245,121 +244,116 @@
 - sw.js
 - WorkshopSky
 - workshopSeason.ts
-- orders.db.ts
 - MediaPlayer.tsx
 - pricingEngine.ts
 - luxius_export_data.js
 - RedrawerStudio
-- FloatingAlarm
 - WorkshopCanvasPixi.tsx
 - FloatingCalculator
 - FilePreviewModal
-- MainLayout.tsx
 - compressLogo.mjs
 - SharedFileViewerModal
-- CalendarEventModal.tsx
 - getAuthHeaders
-- XanaAssistant
-- getOrdenes
+- Sistema.tsx
 - test_auth_debug.cjs
 - check_consistency.cjs
 
 ## God Nodes (most connected - your core abstractions)
-1. `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` - 151 edges
+1. `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` - 149 edges
 2. `react` - 127 edges
-3. `WorkshopCanvasPixi()` - 75 edges
-4. `Button()` - 75 edges
-5. `getMateriales()` - 73 edges
-6. `Entrada()` - 62 edges
-7. `Order` - 59 edges
-8. `NuevoPedidoModal()` - 53 edges
-9. `useAuthStore` - 50 edges
-10. `getAuthHeaders()` - 50 edges
+3. `Order` - 102 edges
+4. `Button()` - 77 edges
+5. `WorkshopCanvasPixi()` - 75 edges
+6. `getMateriales()` - 73 edges
+7. `Entrada()` - 63 edges
+8. `NuevoPedidoModal()` - 57 edges
+9. `getAuthHeaders()` - 50 edges
+10. `useAuthStore` - 50 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `B. Generador de Presupuestos y OTs en PDF` --references--> `batchOptimizePdfThumbnails()`  [INFERRED]
-  XANA_MEMORIA_SISTEMA.md → src/utils/pdfImageOptimizer.ts
+- `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `GameInfo`  [INFERRED]
+  XANA_MEMORIA_SISTEMA.md → src/components/arcade/ArcadeModal.tsx
+- `Sesión 02/10/2026: Auditoría Mobile-First UX/UI y Plan Estratégico` --references--> `MainLayout()`  [INFERRED]
+  XANA_MEMORIA_SISTEMA.md → src/components/layout/MainLayout.tsx
+- `2. REGLAS INNEGOCIABLES` --references--> `AudioEngine`  [INFERRED]
+  ROADMAP_PRINT_DEN_PIXI.md → src/components/workshop/AudioEngine.ts
+- `4.1 Sprites — marca `F3-r1`` --references--> `createPixelTexture()`  [INFERRED]
+  PLAN_FASE3_PRINT_DEN.md → src/components/workshop/workshopSprites.ts
 - `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `destroyTextureCache()`  [INFERRED]
   XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopSprites.ts
-- `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `getTextureCacheSize()`  [INFERRED]
-  XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopSprites.ts
-- `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `Chore`  [INFERRED]
-  XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopWorkers.ts
-- `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` --references--> `HeldKind`  [INFERRED]
-  XANA_MEMORIA_SISTEMA.md → src/components/workshop/workshopWorkers.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (271 total, 49 thin omitted)
+## Communities (265 total, 46 thin omitted)
 
-### Community 0 - "data/db.ts"
-Cohesion: 0.05
-Nodes (51): react-hook-form, Button(), ButtonProps, Modal(), ModalProps, API_URL, BASE, addLog() (+43 more)
-
-### Community 1 - "NuevoMaterialModal.tsx"
-Cohesion: 0.16
-Nodes (15): Input, InputProps, deleteCalidad(), getCalidades(), CalidadesView(), handleDelete(), handleRefresh(), NuevaCalidadModal() (+7 more)
-
-### Community 2 - "NuevoPedidoModal.tsx"
+### Community 0 - "react"
 Cohesion: 0.08
-Nodes (16): SmartCartelItem, XanaSmartOrderCardProps, DEFAULT_CALIDADES, getLogisticas(), buildManualPrecioDetalle(), ComputedPiece, EditBatchModal(), handleSave() (+8 more)
+Nodes (48): react, react-hook-form, Message, XpressViewerModal(), XpressViewerModalProps, Button(), ButtonProps, Input (+40 more)
+
+### Community 1 - "SnesEmulatorGame"
+Cohesion: 0.13
+Nodes (20): loadSnes9xCoreBlobs(), prepareRomPayload(), SnesEmulatorGame(), handleDeleteLocalRom(), handleDrop(), handleFolderUpload(), handleNativeDirectoryPicker(), handleQuickLoad() (+12 more)
+
+### Community 2 - "getLogisticas"
+Cohesion: 0.33
+Nodes (5): deleteLogistica(), getLogisticas(), LogisticsView(), handleDelete(), handleRefresh()
 
 ### Community 3 - "orderFileDownloader.ts"
-Cohesion: 0.27
-Nodes (16): buildProductionFilename(), downloadBatchOrdersZip(), downloadImageViaCanvas(), downloadSingleOrderFiles(), fetchFileBlob(), generateSingleOrderZipFilename(), generateZipFilename(), getBatchOrderFolderPath() (+8 more)
+Cohesion: 0.22
+Nodes (21): getServicios(), inferServicioCodigo(), handleDownloadSingle(), handleDownloadSingle(), buildProductionFilename(), downloadBatchOrdersZip(), downloadImageViaCanvas(), downloadSingleOrderFiles() (+13 more)
 
 ### Community 4 - "Entrada.tsx"
-Cohesion: 0.11
-Nodes (34): PdfModeModal(), PdfModeModalProps, Message, OrderChatModalProps, BatchRowMaster, BatchRowMasterProps, EntradaToolbar(), EntradaToolbarProps (+26 more)
+Cohesion: 0.14
+Nodes (31): PdfModeModal(), PdfModeModalProps, NuevoMaterialModalProps, BatchRowMaster, BatchRowMasterProps, EntradaToolbar(), FloatingBatchDock(), FloatingBatchDockProps (+23 more)
 
 ### Community 5 - "AudioEngine"
-Cohesion: 0.30
-Nodes (4): 1. Qué hace hoy el legacy (hechos leídos del código), 7. BLOQUE C: Fase 3 (personajes y lógica de diff), AudioEngine, audioOut()
+Cohesion: 0.11
+Nodes (22): 1. Qué hace hoy el legacy (hechos leídos del código), 7. BLOQUE C: Fase 3 (personajes y lógica de diff), AlarmState, clearAlarmState(), FloatingAlarm(), startAlarm(), stopAlarm(), togglePause() (+14 more)
 
 ### Community 6 - "stockForecast.ts"
 Cohesion: 0.17
-Nodes (17): ACTIVE_STATUSES, computeStockForecast(), enrichOrdersWithCurrentStock(), evaluateOrderStock(), findMatchingMaterial(), ForecastItem, ForecastSeverity, GroupForecast (+9 more)
+Nodes (14): ACTIVE_STATUSES, computeStockForecast(), ForecastItem, ForecastSeverity, GroupForecast, orderConsumption(), OrderStockEvaluation, resolveBestBobinaForOrder() (+6 more)
 
 ### Community 7 - "Order"
-Cohesion: 0.09
-Nodes (33): audioEngine, PrintManagerHUD(), PrintManagerHUDProps, StationModalProps, ALERT_ICON, box, panelStyle, sectionTitle (+25 more)
+Cohesion: 0.11
+Nodes (21): audioEngine, SFX_LEVELS, StationModalProps, ALERT_ICON, box, panelStyle, sectionTitle, StationSheetCardProps (+13 more)
 
 ### Community 8 - "XanaAssistant.tsx"
-Cohesion: 0.20
-Nodes (13): inferClientFromText(), inferMaterialFromText(), Message, normalizeCloudFile(), NORMALIZED_ROLES, parseCopiesFromFilename(), parseDimsFromFilenameCm(), parseExplicitScaleFromFilename() (+5 more)
+Cohesion: 0.09
+Nodes (21): inferClientFromText(), inferMaterialFromText(), Message, normalizeCloudFile(), NORMALIZED_ROLES, parseCopiesFromFilename(), parseDimsFromFilenameCm(), parseExplicitScaleFromFilename() (+13 more)
 
 ### Community 9 - "Plan de Implementación: Luxius"
 Cohesion: 0.04
 Nodes (48): 3.1 Dashboard (Inicio), 3.2 Entrada (Gestión de Pedidos), 3.3 Diseño (Cola de Diseñadores), 3.4 Impresión (Cola de Producción), 4.1 ABM (Gestión de Entidades), 4.2 Reportes, 4.3 Sistema, Archivos de Referencia (+40 more)
 
 ### Community 10 - "ComboModal.tsx"
-Cohesion: 0.18
-Nodes (8): deleteCombo(), getCombos(), saveCombo(), ComboModal(), CombosView(), handleDelete(), refreshData(), toggleHabilitado()
+Cohesion: 0.16
+Nodes (10): deleteCombo(), getCombos(), saveCombo(), getServiciosActivos(), ComboModal(), handleSubmit(), CombosView(), handleDelete() (+2 more)
 
 ### Community 11 - "workshopPet.ts"
-Cohesion: 0.13
-Nodes (20): PET_PROFILES, PetMarking, PetProfile, PetStat, hex(), mix(), PetPortrait(), panelStyle (+12 more)
+Cohesion: 0.10
+Nodes (24): PET_PROFILES, PetMarking, PetProfile, PetStat, hex(), mix(), PetPortrait(), eyeShape() (+16 more)
 
 ### Community 12 - "WorkshopCanvasPixi"
-Cohesion: 0.09
-Nodes (33): clampCamera(), zoomAt(), drawStationGlow(), loadFxToggles(), WorkshopCanvasPixi(), buildStations(), buildWallBoard(), celebrateDelivery() (+25 more)
-
-### Community 13 - "types/index.ts"
 Cohesion: 0.12
-Nodes (11): lucide-react, COLORS, INK_COLORS, PrinterStat, MobileAdminTab(), MobileDespachoTab(), handleSetDelivered(), MobileDespachoTabProps (+3 more)
+Nodes (25): drawStationGlow(), loadFxToggles(), WorkshopCanvasPixi(), applyRain(), buildStations(), buildWallBoard(), celebrateGoal(), emitParticle() (+17 more)
+
+### Community 13 - "Impresion"
+Cohesion: 0.07
+Nodes (32): OrderChatModal(), fetchMessages(), handleSendMessage(), PrintManagerHUDProps, deductStockForOrder(), fetchPrinterLiveStatus(), getCalendarEvents(), loadEvents() (+24 more)
 
 ### Community 14 - "photocraft/app/photocraft-web.js"
 Cohesion: 0.05
 Nodes (45): cachedTextDecoder, cachedTextEncoder, getArrayF32FromWasm0(), getArrayI16FromWasm0(), getArrayI32FromWasm0(), getArrayI8FromWasm0(), getArrayU16FromWasm0(), getArrayU32FromWasm0() (+37 more)
 
 ### Community 15 - "WorkerCrew"
-Cohesion: 0.10
-Nodes (5): lineDurationMs(), nextBanterDelayMs(), nextThoughtDelayMs(), pickBanterIndex(), WorkerCrew
+Cohesion: 0.09
+Nodes (5): StationConfig, nextBanterDelayMs(), nextThoughtDelayMs(), pickBanterIndex(), WorkerCrew
 
 ### Community 16 - "WorkshopPet"
-Cohesion: 0.10
-Nodes (5): Running, PetManager, WorkshopPet, isWalkable(), Point
+Cohesion: 0.09
+Nodes (10): randomIn(), Running, isPetNight(), PetManager, rotationDelayMs(), WorkshopPet, isPathWalkable(), isWalkable() (+2 more)
 
 ### Community 17 - "env"
 Cohesion: 0.05
@@ -374,48 +368,48 @@ Cohesion: 0.05
 Nodes (41): default, description, required, type, DATABASE_URL, DIAS_ANTIGUEDAD, DRY_RUN, GOOGLE_DRIVE_FOLDER_ID (+33 more)
 
 ### Community 20 - "WorkshopCanvasPixi.tsx"
-Cohesion: 0.09
-Nodes (36): StationSheetCard(), Slide, TvTicker(), TvTickerProps, ALERT_ICON, box, panelStyle, title (+28 more)
+Cohesion: 0.07
+Nodes (51): CLIENT_TALK, EVENT_TEXTS, ORDER_TALK, StationSheetCard(), TvTicker(), ALERT_ICON, box, panelStyle (+43 more)
 
 ### Community 21 - "workshopCharacters.ts"
-Cohesion: 0.16
-Nodes (26): blank(), buildCharacterMatrix(), buildCharacterPalette(), CHARACTER_DIRECTIONS, CHARACTER_W, CharacterPose, curTraits, darken() (+18 more)
+Cohesion: 0.13
+Nodes (29): blank(), buildCharacterMatrix(), buildCharacterPalette(), CHARACTER_DIRECTIONS, CHARACTER_W, CharacterPose, curTraits, darken() (+21 more)
 
 ### Community 22 - "workshopGuests.ts"
-Cohesion: 0.14
-Nodes (13): GUEST_KINDS, GuestKind, GuestKindConfig, applyRain(), getCharacterShadowTexture(), EventDeps, GuestManager, KindConfig (+5 more)
+Cohesion: 0.09
+Nodes (23): GUEST_KINDS, GuestKind, GuestKindConfig, lineDurationMs(), CharacterDirection, CharacterTextures, getCharacterShadowTexture(), blackoutDarkMs() (+15 more)
 
 ### Community 23 - "SnesEmulatorGame.tsx"
-Cohesion: 0.12
-Nodes (34): EmulatedGameConfig, loadSnes9xCoreBlobs(), prepareRomPayload(), SnesEmulatorGame(), SnesEmulatorGameProps, buildRetroArchInputConfig(), DEFAULT_SNES_KEYBINDINGS, eventKeyToRetroArch() (+26 more)
+Cohesion: 0.25
+Nodes (13): EmulatedGameConfig, SnesEmulatorGameProps, buildRetroArchInputConfig(), DEFAULT_SNES_KEYBINDINGS, eventKeyToRetroArch(), getFriendlyKeyName(), loadSnesKeybindings(), saveSnesKeybindings() (+5 more)
 
-### Community 24 - "getClientes"
-Cohesion: 0.16
-Nodes (17): DEMO_CLIENTES_KEY, isDemoMode(), refreshCollection(), SESSION_CLIENTES_KEY, deleteCliente(), getClienteById(), getClientes(), getClientesActivos() (+9 more)
+### Community 24 - "getMateriales"
+Cohesion: 0.06
+Nodes (29): lucide-react, react-dom, FilePreviewModalProps, getClienteById(), getClientes(), getClientesActivos(), deleteCalidad(), deleteMaterial() (+21 more)
 
-### Community 25 - "App.tsx"
-Cohesion: 0.10
-Nodes (28): react-dom, ABM, Analytics, App(), Dashboard, Diseno, Entrada, Impresion (+20 more)
+### Community 25 - "useAuthStore"
+Cohesion: 0.07
+Nodes (46): react-router-dom, ABM, Analytics, App(), Dashboard, Diseno, Entrada, Impresion (+38 more)
 
 ### Community 26 - "getMateriales"
-Cohesion: 0.07
-Nodes (31): PresupuestoData, PresupuestoItem, getTarifasXignuxSync(), ComboData, ComboModalProps, useQuoteBuilder(), comboMaterial(), comboPrecio() (+23 more)
+Cohesion: 0.06
+Nodes (39): PresupuestoData, PresupuestoItem, getTarifasXignux(), getTarifasXignuxSync(), ComboData, ComboModalProps, TarifasXignuxView(), getEntry() (+31 more)
 
 ### Community 27 - "cache.ts"
-Cohesion: 0.07
-Nodes (35): COLLECTIONS_CONFIG, DEMO_MATERIALES_KEY, DEMO_ORDENES_KEY, HIDDEN_CALIDADES_KEY, HIDDEN_CLIENTES_KEY, HIDDEN_LOGISTICAS_KEY, HIDDEN_MATERIALES_KEY, HIDDEN_ORDENES_KEY (+27 more)
+Cohesion: 0.09
+Nodes (31): COLLECTIONS_CONFIG, DEMO_CLIENTES_KEY, DEMO_MATERIALES_KEY, HIDDEN_CALIDADES_KEY, HIDDEN_CLIENTES_KEY, HIDDEN_LOGISTICAS_KEY, HIDDEN_MATERIALES_KEY, HIDDEN_PROVEEDORES_KEY (+23 more)
 
-### Community 28 - "PrepressInspectorTab"
-Cohesion: 0.12
-Nodes (7): getOrdenById(), PrepressInspectorTab(), extractColorsFromImage(), handleImageLoad(), rgbToCmyk(), rgbToHex(), RejectOrderModal()
+### Community 28 - "PrepressInspectorTab.tsx"
+Cohesion: 0.10
+Nodes (22): PrepressInspectorTab(), extractColorsFromImage(), handleApprovePreflight(), handleConfirmReject(), handleImageLoad(), handleSaveBleedToOrder(), handleSaveUpscaleToOrder(), rgbToCmyk() (+14 more)
 
 ### Community 29 - "workshopSheets.ts"
-Cohesion: 0.19
-Nodes (16): panelStyle, sectionTitle, WorkerSheetCard(), buildWorkerSheet(), describeActivity(), feminize(), getRoleLabel(), getStationName() (+8 more)
+Cohesion: 0.09
+Nodes (25): mix(), WorkerPortrait(), panelStyle, sectionTitle, WorkerSheetCard(), WorkerSheetCardProps, BubbleItem, Placed (+17 more)
 
 ### Community 30 - "resolveMediaUrl"
-Cohesion: 0.09
-Nodes (32): FileViewerModalProps, resolveMediaUrl(), handleBatchLabel(), handlePdfModeSelect(), handleConfirmPdfMode(), handleOpenSuiteCraft(), ARTEGRA_BOLD_BASE64, ARTEGRA_SEMIBOLD_BASE64 (+24 more)
+Cohesion: 0.10
+Nodes (25): FileViewerModalProps, SharedFileViewerModal(), downloadImageViaCanvas(), forceDownload(), handlePrintLabel(), handlePrintPdf(), handleStandardize(), isStandardized() (+17 more)
 
 ### Community 31 - "3. Módulos del Sistema"
 Cohesion: 0.06
@@ -430,7 +424,7 @@ Cohesion: 0.06
 Nodes (31): cachedTextDecoder, cachedTextEncoder, __wbindgen_enum_GpuAddressMode, __wbindgen_enum_GpuAutoLayoutMode, __wbindgen_enum_GpuBlendFactor, __wbindgen_enum_GpuBlendOperation, __wbindgen_enum_GpuBufferBindingType, __wbindgen_enum_GpuCanvasAlphaMode (+23 more)
 
 ### Community 34 - "scripts/resolve_orphans.py"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (12): get_db_connection(), get_r2_client(), main(), get_db_connection(), get_r2_client(), main(), get_db_connection(), get_r2_client() (+4 more)
 
 ### Community 35 - "PrintSheeterStudio.tsx"
@@ -442,32 +436,32 @@ Cohesion: 0.07
 Nodes (29): 0.1 Tu rol, 0.2 Lectura obligatoria antes de actuar, 0.3 Reglas inviolables, 0.4 Cómo delegar, 0. Instrucciones para el Orquestador (LEER PRIMERO), 1.1 Variables de entorno conocidas (completar en Fase 1), 1. Inventario del Estado Actual (punto de partida), 2.1 Decisiones a tomar con el usuario 🔒 (antes de la Fase 2) (+21 more)
 
 ### Community 37 - "ArcadeModal.tsx"
-Cohesion: 0.06
-Nodes (43): react, ArcadeModal(), ArcadeModalProps, GAMES, DEFAULT_SCORES, getHighScores(), HighScoreEntry, saveHighScore() (+35 more)
+Cohesion: 0.11
+Nodes (22): ArcadeModal(), handleGameOver(), ArcadeModalProps, GameInfo, GAMES, DEFAULT_SCORES, getHighScores(), HighScoreEntry (+14 more)
 
 ### Community 38 - "system.db.ts"
-Cohesion: 0.06
-Nodes (28): Entregables Técnicos:, FASE 4: Git Synchronization & Context Engine (Xana 5.0), Integración Git:, DEFAULT_LOGISTICAS, DEFAULT_SERVICIOS, DEFAULT_SYSTEM_ROLES, DEFAULT_USUARIOS, getXanaCommits() (+20 more)
+Cohesion: 0.08
+Nodes (27): Entregables Técnicos:, FASE 4: Git Synchronization & Context Engine (Xana 5.0), Integración Git:, SESSION_CALENDAR_EVENTS_KEY, SESSION_LOGISTICAS_KEY, SESSION_LOGS_KEY, SESSION_PROVEEDORES_KEY, SESSION_ROLES_KEY (+19 more)
 
 ### Community 39 - "🔍 2. Detalle de Correcciones Implementadas: Qué Había, Qué se Hizo y Por Qué Queda Así"
 Cohesion: 0.12
 Nodes (15): 📌 1. Resumen Ejecutivo y Estado Actual de la Infraestructura, 🔍 2. Detalle de Correcciones Implementadas: Qué Había, Qué se Hizo y Por Qué Queda Así, 📊 3. Estado de la Suite de Pruebas y Calidad de Código, 🚀 4. Conclusión y Próximos Pasos, Decisión de Despliegue Actual (Estrategia Consciente):, 🛡️ INFORME DE REMEDIACIÓN INTEGRAL DEL SISTEMA LUXIUS ERP, 🛡️ Módulo A: Seguridad de Base de Datos y Supabase (RLS), ⚖️ Módulo B: Saneamiento Legal de Propiedad Intelectual (Módulo Arcade) (+7 more)
 
 ### Community 40 - "package.json"
-Cohesion: 0.11
-Nodes (24): devDependencies, @capacitor/android@^8.4.1, @capacitor/cli@^8.4.1, @capacitor/core@^8.4.1, eslint@^9.39.5, jsdom@25.0.1, @types/dompurify@^3.0.5, @types/react@^18.2.43 (+16 more)
+Cohesion: 0.07
+Nodes (37): SRC, devDependencies, @capacitor/android@^8.4.1, @capacitor/cli@^8.4.1, @capacitor/core@^8.4.1, eslint@^9.39.5, eslint-plugin-react-hooks@^5.2.0, eslint-plugin-react-refresh@^0.4.26 (+29 more)
 
-### Community 41 - "WorkerSnapshot"
-Cohesion: 0.19
-Nodes (8): WorkerSheetCardProps, BubbleItem, Placed, TONE_COLOR, WorkerBubbles, CHARACTER_H, BubbleTone, WorkerSnapshot
+### Community 41 - "SnesSaveStatesModal.tsx"
+Cohesion: 0.26
+Nodes (15): blobToDataUrl(), deleteGameState(), downloadGameStateFile(), listGameStates(), loadGameState(), openSavesDb(), saveGameState(), SnesSaveSlot (+7 more)
 
 ### Community 42 - "SESION_LOG â€” Print Den (SesiÃ³n A)"
 Cohesion: 0.17
 Nodes (11): [10 Oct 2026 16:50-17:05] Etapa 1 (cierre B0) + Etapa 2 (mediciÃ³n) + Etapa 3 (revisiÃ³n) + plan Fase 3, [10 Oct 2026 17:13] Etapa 4.1 (Fase 3, sprites), [10 Oct 2026 17:24] Etapa 4.2 (Fase 3, movimiento), [10 Oct 2026 17:28] Etapa 4.3 (Fase 3, eventos por cambio), [10 Oct 2026 17:54] Etapa 4.4 (Fase 3, globos y objetos en mano), [10 Oct 2026 18:02] Etapa 4.5 (Fase 3, sonidos y clics), 4.6a Charlas pop entre operarios (F3-r6), 4.6b Frases Blizzard + pruebas finales (F3-r7) (+3 more)
 
 ### Community 43 - "8. 🗺️ Plan de Mejoras Vigente (Roadmap Técnico) y Estado"
-Cohesion: 0.07
-Nodes (31): handleExportCanvasImage(), handleSubmit(), 8. 🗺️ Plan de Mejoras Vigente (Roadmap Técnico) y Estado, Fase 1: Higiene del repositorio y Sincronización de Base de Datos (22-25/09/2026), ✅ Fase 2 — Base de Conocimiento Estructurada + RAG Pragmático (COMPLETADA 27/09/2026), ✅ Fase 3 — Métricas y Análisis de Tendencias Seguro (COMPLETADA 27/09/2026), ✅ Fase 4 — Voz e Integración Móvil (COMPLETADA 27/09/2026), Fase ErgoDesign & Dual-Theme v1.1.0: Refinamiento UX/UI de Taller (09/10/2026 - En Curso) (+23 more)
+Cohesion: 0.06
+Nodes (31): normalizeRole(), XanaAssistant(), getUserInfo(), handleClearChat(), 8. 🗺️ Plan de Mejoras Vigente (Roadmap Técnico) y Estado, Fase 1: Higiene del repositorio y Sincronización de Base de Datos (22-25/09/2026), ✅ Fase 2 — Base de Conocimiento Estructurada + RAG Pragmático (COMPLETADA 27/09/2026), ✅ Fase 3 — Métricas y Análisis de Tendencias Seguro (COMPLETADA 27/09/2026) (+23 more)
 
 ### Community 44 - "steps"
 Cohesion: 0.07
@@ -481,17 +475,17 @@ Nodes (27): compilerOptions, allowImportingTsExtensions, baseUrl, isolatedModule
 Cohesion: 0.07
 Nodes (26): runs-on, steps, concurrency, cancel-in-progress, group, GITHUB_TOKEN, jobs, check-and-update (+18 more)
 
-### Community 47 - "eslint.config.js"
-Cohesion: 0.18
-Nodes (9): SRC, eslint-plugin-react-hooks@^5.2.0, eslint-plugin-react-refresh@^0.4.26, globals@^17.13.0, typescript-eslint@^8.71.2, eslint-plugin-react-hooks, eslint-plugin-react-refresh, globals (+1 more)
+### Community 47 - "workshopSpriteOverrides.ts"
+Cohesion: 0.16
+Nodes (13): CHARACTER_SHEET_LAYOUT, PET_SHEET_LAYOUT, SPRITE_OVERRIDES, StationImage, TextureName, getTextureOverride(), loadImage(), preloadSpriteOverrides() (+5 more)
 
 ### Community 48 - "scripts/sync_r2_to_drive.py"
-Cohesion: 0.15
-Nodes (14): buscar_presupuesto_por_archivo(), ensure_orphan_queue_table(), get_db_connection(), get_drive_service(), get_r2_client(), guardar_referencia_drive(), queue_orphan(), requiere_proteccion_por_no_impreso() (+6 more)
+Cohesion: 0.14
+Nodes (16): buscar_presupuesto_por_archivo(), construir_ruta_carpetas(), ensure_orphan_queue_table(), get_db_connection(), get_drive_service(), get_r2_client(), guardar_referencia_drive(), queue_orphan() (+8 more)
 
-### Community 49 - "useAuthStore"
-Cohesion: 0.07
-Nodes (29): react-router-dom, NavItem, navItems, Sidebar(), SidebarProps, ServerStatus, ServerStatusLed(), ThemeToggle() (+21 more)
+### Community 49 - "Dashboard.tsx"
+Cohesion: 0.10
+Nodes (16): BriefingData, MorningBriefingModal(), MorningBriefingModalProps, getDashboardNotes(), saveDashboardNotes(), CalendarView(), getDayEventsList(), handleDayClick() (+8 more)
 
 ### Community 50 - "🎉 ESTADO: COMPLETAMENTE FUNCIONAL"
 Cohesion: 0.08
@@ -499,47 +493,47 @@ Nodes (25): 1. **Estructura del Proyecto**, 2. **Dependencias**, 3. **Sistema Xa
 
 ### Community 51 - "workshopStationProps.ts"
 Cohesion: 0.12
-Nodes (35): CHARACTER_SHEET_LAYOUT, PET_SHEET_LAYOUT, SPRITE_OVERRIDES, StationImage, TextureName, getStationImage(), getTextureOverride(), loadImage() (+27 more)
+Nodes (23): getStationImage(), box(), BOX_COLORS, buildBreakRoom(), buildCashier(), buildCutting(), buildDesign(), buildDispatch() (+15 more)
 
-### Community 52 - "remote.ts"
-Cohesion: 0.26
-Nodes (12): applyRemoteContent(), contentUrl(), isObj(), loadRemoteContent(), mergeInto(), own(), CLIENT_TALK, EVENT_TEXTS (+4 more)
+### Community 52 - "RedrawerStudio.tsx"
+Cohesion: 0.18
+Nodes (10): dompurify@^3.4.17, imagetracerjs@^1.2.6, dompurify, imagetracerjs, DrawTool, PresetType, RedrawerStudioProps, sanitizeSvg() (+2 more)
 
-### Community 53 - "ABM.tsx"
-Cohesion: 0.12
-Nodes (19): fetchLiveDolarRates(), deleteBanco(), getBancos(), getMonedas(), _pushBancosToBackend(), saveBanco(), saveMoneda(), ABM() (+11 more)
+### Community 53 - "BancosView.tsx"
+Cohesion: 0.35
+Nodes (8): deleteBanco(), getBancos(), _pushBancosToBackend(), saveBanco(), BancosView(), handleDelete(), handleSave(), refreshData()
 
 ### Community 54 - "3. Contexto técnico confirmado"
-Cohesion: 0.15
-Nodes (13): 3. Contexto técnico confirmado, 5. BLOQUE A: Higiene y seguridad (EMPEZAR AQUÍ), A1. Estado del repositorio (solo lectura), A2. Restaurar `dist` a producción ✅ EJECUTADO (Alternativa B: copia sin borrar nada), A3. Higiene de `versionCheck.ts`, A4. Arreglo de `public/sw.js` 🔐 (requiere aprobación; hoy está **pendiente de que el usuario decida**), A5. Vite no debe caerse con descargas temporales ✅ APROBADO por el usuario (archivo fuera del taller: commit aparte), Cambios de producción pendientes de decidir (están en la rama) (+5 more)
+Cohesion: 0.40
+Nodes (5): 3. Contexto técnico confirmado, Cambios de producción pendientes de decidir (están en la rama), Datos del plotter, Incidente de `dist` (resumen), Infraestructura local
 
-### Community 55 - "getServicios"
-Cohesion: 0.12
-Nodes (18): getTarifasXignux(), saveTarifasXignux(), deleteServicio(), getServicioById(), getServicios(), getServiciosActivos(), ServicesView(), handleDelete() (+10 more)
+### Community 55 - "ServicesView"
+Cohesion: 0.40
+Nodes (4): deleteServicio(), ServicesView(), handleDelete(), handleRefresh()
 
 ### Community 56 - "photocraft-web-boot-a223668ac1e11b19.js"
 Cohesion: 0.16
 Nodes (23): addToExternrefTable0(), cachedTextDecoder, cachedTextEncoder, decodeText(), getArrayU8FromWasm0(), getDataViewMemory0(), getStringFromWasm0(), getUint8ArrayMemory0() (+15 more)
 
-### Community 57 - "4. Sub-etapas (cada una = 1 commit local + captura con marca + `SESION_LOG.md`)"
-Cohesion: 0.13
-Nodes (15): 2. Lo que NO se debe copiar del legacy, 3. Riesgos hallados en el código actual que la Fase 3 debe resolver primero, 4.1 Sprites — marca `F3-r1`, 4.2 Movimiento — marca `F3-r2`, 4.3 Eventos por cambio — marca `F3-r3`, 4.4 Objetos en mano y globos — marca `F3-r4`, 4.5 Sonidos y clics — marca `F3-r5`, 4.6 Pruebas (scratch, datos marcados) (+7 more)
+### Community 57 - "PLAN DETALLADO — Fase 3 (personajes y animaciones por cambio de estado)"
+Cohesion: 0.29
+Nodes (7): 2. Lo que NO se debe copiar del legacy, 3. Riesgos hallados en el código actual que la Fase 3 debe resolver primero, 5. Decisiones que necesito del usuario antes de 4.2, 6. Qué no se podrá verificar, PLAN DETALLADO — Fase 3 (personajes y animaciones por cambio de estado), Arquitectura del taller, diffOrders()
 
 ### Community 58 - "scripts/sync_r2_to_drive.py"
-Cohesion: 0.11
-Nodes (5): construir_ruta_carpetas(), _ejecutar_con_reintentos(), get_or_create_folder(), sanitizar_nombre_carpeta(), upload_to_google_drive()
+Cohesion: 0.12
+Nodes (3): _ejecutar_con_reintentos(), get_or_create_folder(), sanitizar_nombre_carpeta()
 
 ### Community 59 - "✅ PAQUETE 4 IMPLEMENTADO - BASE DE CONOCIMIENTOS XANA AI"
 Cohesion: 0.08
 Nodes (23): 1. **📂 Base de Conocimientos (`xanaKnowledgeBase.ts`)**, 1. **Preguntas de FAQ (Respuesta Instantánea):**, 2. **🔍 Manejador de FAQs (`xanaFaqHandler.ts`)**, 2. **Preguntas Complejas (OpenAI):**, 3. **🤖 Integración en XanaAIChat**, 3. **Verificar Logs:**, 👨‍💼 **Admin (5 FAQs)**, 📊 **Arquitectura del Sistema:** (+15 more)
 
 ### Community 60 - "pricing.db.ts"
-Cohesion: 0.14
-Nodes (15): HIDDEN_COMBOS_KEY, SESSION_COMBOS_KEY, SESSION_MATERIALES_KEY, SESSION_SERVICIOS_KEY, deleteCaja(), getCajas(), getMovimientosCaja(), saveCaja() (+7 more)
+Cohesion: 0.17
+Nodes (16): HIDDEN_COMBOS_KEY, SESSION_COMBOS_KEY, SESSION_MATERIALES_KEY, SESSION_SERVICIOS_KEY, deleteCaja(), getCajas(), getMovimientosCaja(), saveCaja() (+8 more)
 
 ### Community 61 - "workshopWorkers.ts"
-Cohesion: 0.07
-Nodes (36): BANTER_SCRIPTS, BREAK_CHATS, BREAK_THOUGHTS, GREETINGS, pickGreetingIndex(), pickThoughtIndex(), THOUGHTS, CharacterDirection (+28 more)
+Cohesion: 0.08
+Nodes (31): BANTER_SCRIPTS, BREAK_CHATS, BREAK_THOUGHTS, GREETINGS, pickGreetingIndex(), pickThoughtIndex(), THOUGHTS, buildCrewSpecs() (+23 more)
 
 ### Community 62 - "🗺️ Roadmap de Producción: Xana Smart Orders, Google Drive Vault & Hot Folder RIP"
 Cohesion: 0.09
@@ -551,10 +545,10 @@ Nodes (23): addToExternrefTable0(), debugString(), getArrayJsValueViewFromWasm0(
 
 ### Community 64 - "vite.config.ts"
 Cohesion: 0.33
-Nodes (5): vite@^5.0.8, @vitejs/plugin-react@^4.2.1, vite, @vitejs/plugin-react, buildTimestamp
+Nodes (6): A5. Vite no debe caerse con descargas temporales ✅ APROBADO por el usuario (archivo fuera del taller: commit aparte), Diagnóstico de cuelgues y reinicios (9 Oct, confirmado con evidencia), buildTimestamp, buildVersionData(), versionGeneratorPlugin(), 🔍 Verificar el deploy por SHA, no por reloj — 19/10/2026
 
 ### Community 65 - "WorkshopCanvasPixi"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (27): buildBackgroundMap(), withOverride(), buildLogoXignuxTexture(), buildPlotterChassisTexture(), buildPlotterPrintheadTexture(), buildPlotterVinylRollTexture(), buildSignDenTexture(), buildTileLargeConcreteA() (+19 more)
 
 ### Community 66 - "workshopVoice.ts"
@@ -562,8 +556,8 @@ Cohesion: 0.21
 Nodes (15): ROLE_VOICES, UI_SOUNDS, VOICE_GREETINGS, VOICE_OVERRIDES, VOICE_SETTINGS, VOICE_SPREAD, VoiceProfile, VoiceWave (+7 more)
 
 ### Community 67 - "Entrada"
-Cohesion: 0.05
-Nodes (57): OrderChatModal(), fetchMessages(), handleSendMessage(), fetchPrinterLiveStatus(), deleteOrden(), matchesOrderId(), mergeOrdersIntoBatch(), saveBatchOrders() (+49 more)
+Cohesion: 0.06
+Nodes (54): DEMO_ORDENES_KEY, HIDDEN_ORDENES_KEY, isDemoMode(), fetchWithTimeout(), consultarFacturaAfip(), deleteOrden(), emitirFacturaAfip(), getCachedOrdenesMemory() (+46 more)
 
 ### Community 68 - "🧭 2. Desglose Módulo por Módulo y Capacidades Operativas"
 Cohesion: 0.09
@@ -578,16 +572,16 @@ Cohesion: 0.17
 Nodes (7): content, fs, replacements, content, fs, replacements, fs
 
 ### Community 71 - "main.tsx"
-Cohesion: 0.46
-Nodes (7): applyPendingUpdateIfSafe(), checkServerVersion(), forceCleanCacheAndReload(), initVersionEngine(), isSystemSafeToReload(), purgeServiceWorkersAndCaches(), Window
+Cohesion: 0.23
+Nodes (11): BACKEND_PREFIXES, initAuthFetch(), isBackendUrl(), resolveUrl(), applyPendingUpdateIfSafe(), checkServerVersion(), forceCleanCacheAndReload(), initVersionEngine() (+3 more)
 
 ### Community 72 - "machines.db.ts"
-Cohesion: 0.16
-Nodes (18): getStationTitle(), DEMO_MAQUINAS_KEY, HIDDEN_MAQUINAS_KEY, SESSION_MAQUINAS_KEY, DEFAULT_MAQUINAS, deleteMaquina(), getCutMachines(), getMaquinaById() (+10 more)
+Cohesion: 0.17
+Nodes (19): getStationTitle(), DEMO_MAQUINAS_KEY, HIDDEN_MAQUINAS_KEY, SESSION_MAQUINAS_KEY, DEFAULT_MAQUINAS, deleteMaquina(), getCutMachines(), getMaquinaById() (+11 more)
 
-### Community 73 - "PrepressInspectorTab.tsx"
-Cohesion: 0.32
-Nodes (10): UpscalerModal(), UpscalerModalProps, BleedSides, ColorSwatch, Point, PrepressInspectorProps, ToolMode, UpscaledResult (+2 more)
+### Community 73 - "setupFractionalScaling"
+Cohesion: 0.30
+Nodes (10): clampCamera(), focusStation(), setupFractionalScaling(), applyCamera(), canvasPoint(), onDbl(), onMove(), onUp() (+2 more)
 
 ### Community 74 - "ref_path"
 Cohesion: 0.20
@@ -603,7 +597,7 @@ Nodes (19): 1. Abrir el Navegador, 2. Abrir las Herramientas de Desarrollador, 3
 
 ### Community 77 - "dependencies"
 Cohesion: 0.11
-Nodes (19): dependencies, dompurify@^3.4.17, imagetracerjs@^1.2.6, lucide-react@^0.563.0, nostalgist@^0.23.0, pixi.js@^8.22.0, react@^18.2.0, react-dom@^18.2.0 (+11 more)
+Nodes (19): dependencies, jszip@^3.10.1, lucide-react@^0.563.0, nostalgist@^0.23.0, pdfjs-dist@^5.4.530, pixi.js@^8.22.0, react@^18.2.0, react-dom@^18.2.0 (+11 more)
 
 ### Community 78 - "manifest.json"
 Cohesion: 0.10
@@ -613,20 +607,20 @@ Nodes (19): background_color, categories, description, display, icons, lang, nam
 Cohesion: 0.10
 Nodes (19): Built for agents, Community packages, Documentation, Downloads, Everything in the box, Features, FreeBSD, Get started (+11 more)
 
-### Community 80 - "workshopRadio.ts"
-Cohesion: 0.27
-Nodes (8): AlarmState, ALARM_LEVEL, AUDIO_BUS, SFX_LEVELS, getAudioContext(), RADIO_STATIONS, RadioStation, workshopRadio
+### Community 80 - "ArkanoidGame.tsx"
+Cohesion: 0.22
+Nodes (9): ArkanoidGame(), Ball, Brick, buildBricks(), Capsule, CAPSULE_INFO, GameProps, LAYOUTS (+1 more)
 
-### Community 81 - "XpressViewer"
-Cohesion: 0.50
-Nodes (3): XpressViewerModal(), XpressViewerModalProps, XpressViewer()
+### Community 81 - ".drawCat"
+Cohesion: 0.25
+Nodes (3): eyes(), mk(), draw()
 
 ### Community 82 - "ROADMAP EJECUTABLE: XignuX Print Den (migración a PixiJS)"
-Cohesion: 0.13
-Nodes (14): 0. Cómo trabajar con este archivo, 10. Riesgos conocidos (aprender de lo ocurrido), 11. Registro de avance (el agente añade líneas aquí), 1. Objetivo del proyecto, 2. REGLAS INNEGOCIABLES, 4. Estado actual, 8. BLOQUE D y siguientes, 9. Verificación mínima antes de decir "listo" en cualquier tarea (+6 more)
+Cohesion: 0.22
+Nodes (8): 0. Cómo trabajar con este archivo, 10. Riesgos conocidos (aprender de lo ocurrido), 1. Objetivo del proyecto, 2. REGLAS INNEGOCIABLES, 4. Estado actual, 9. Verificación mínima antes de decir "listo" en cualquier tarea, Decisiones del usuario (9 Oct 2026), ROADMAP EJECUTABLE: XignuX Print Den (migración a PixiJS)
 
 ### Community 83 - "json"
-Cohesion: 0.12
+Cohesion: 0.26
 Nodes (6): get_latest_github_release(), inject_autoload_bridge(), load_local_versions(), main(), save_local_versions(), update_tool()
 
 ### Community 84 - "✅ MEJORAS IMPLEMENTADAS - XANA AI"
@@ -638,12 +632,12 @@ Cohesion: 0.11
 Nodes (17): Asset attribution, Assets embedded by the PDF backend, A look around, Downloads, FreeBSD, License and credits, Linux, macOS (+9 more)
 
 ### Community 86 - "XanaSmartOrderCard"
-Cohesion: 0.31
-Nodes (8): recalculateAllItems(), XanaSmartOrderCard(), handleConfirmOrder(), handleCopiesChange(), handleGlobalScaleChange(), handleManualDimensionChange(), handleMaterialChange(), handleScaleChange()
+Cohesion: 0.23
+Nodes (13): recalculateAllItems(), SmartCartelItem, XanaSmartOrderCard(), handleConfirmOrder(), handleCopiesChange(), handleGlobalScaleChange(), handleManualDimensionChange(), handleMaterialChange() (+5 more)
 
 ### Community 87 - "🚨 Nivel P0: Acciones Inmediatas del Usuario (Credenciales y Seguridad Crítica)"
-Cohesion: 0.10
-Nodes (20): Logistica, buildVersionData(), 🐛 Correcciones en Entrada/Reportes — laminado especial y desglose de ml — 19/10/2026, 🚀 Corrección del despliegue: GitHub Actions como única fuente — 19/10/2026, 🔧 El workflow estaba en rojo desde hacía meses (y nadie lo notó) — 19/10/2026, 📋 Estado del tablero P0 (verificado 18/10/2026), 🔧 Herramienta de verificación (creada 18/10/2026), 🎨 Layout inteligente y responsividad en celdas compuestas de Entrada — 19/10/2026 (+12 more)
+Cohesion: 0.12
+Nodes (16): 🐛 Correcciones en Entrada/Reportes — laminado especial y desglose de ml — 19/10/2026, 🚀 Corrección del despliegue: GitHub Actions como única fuente — 19/10/2026, 🔧 El workflow estaba en rojo desde hacía meses (y nadie lo notó) — 19/10/2026, 📋 Estado del tablero P0 (verificado 18/10/2026), 🔧 Herramienta de verificación (creada 18/10/2026), 🎨 Layout inteligente y responsividad en celdas compuestas de Entrada — 19/10/2026, 🧹 Limpieza de mantenimiento — 19/10/2026, 🚨 Nivel P0: Acciones Inmediatas del Usuario (Credenciales y Seguridad Crítica) (+8 more)
 
 ### Community 88 - "🗺️ 3. Estructura Modular por Estaciones de Trabajo (Cadena de Valor)"
 Cohesion: 0.12
@@ -658,16 +652,16 @@ Cohesion: 0.12
 Nodes (16): 1. Objetivo, 2. Metodología, 3. Sección A1 — Selección de Tools (15-20 prompts por tool), 4.1 Casos de precio y cotización (deben usar el motor determinista), 4.2 Casos de dimensiones y tolerancias, 4.3 Casos de órdenes y clientes (solo datos reales de la BD), 4.4 Casos de RAG/manuales (citas obligatorias), 4.5 Casos de negación explícita (+8 more)
 
 ### Community 91 - "6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas"
-Cohesion: 0.11
-Nodes (40): 3. 📦 Inventario y Deducción Automática de Stock, GameInfo, deductStockForOrder(), getMateriales(), getMovimientosStock(), reconcilePendingStockDeductions(), revertStockForOrder(), saveMaterial() (+32 more)
+Cohesion: 0.15
+Nodes (25): getCurrentUserName(), reconcilePendingStockDeductions(), revertStockForOrder(), saveMaterial(), saveMovimientoStock(), onSubmit(), Stock(), DropIcon() (+17 more)
 
 ### Community 92 - "Luxius — XignuX Print Den"
 Cohesion: 0.12
 Nodes (16): 1. Instalar dependencias, 2. Verificar la conexión a la base, 3. Iniciar Backend Local, 4. Iniciar Frontend Local, 🏗️ Arquitectura del Sistema, ⚙️ Configuración del Entorno (.env), Despliegue, 🔄 Endpoints Principales de la API (+8 more)
 
 ### Community 93 - "Analytics"
-Cohesion: 0.17
-Nodes (8): Analytics(), fetchData(), handleSync(), AnalyticsDetailModal(), handleExport(), buildStatsFromOrders(), computeDashboardFromOrders(), Sesión 09/10/2026 (2ª parte): Normalización de Métricas de Superficie (m²), Autonomía de Tintas y Protección Dimensional (completado)
+Cohesion: 0.14
+Nodes (12): Analytics(), fetchData(), handleSync(), AnalyticsDetailModal(), handleExport(), buildStatsFromOrders(), COLORS, computeDashboardFromOrders() (+4 more)
 
 ### Community 94 - "🔒 Nivel P2: Endurecimiento de Seguridad, Privacidad y Mantenibilidad"
 Cohesion: 0.17
@@ -677,17 +671,17 @@ Nodes (12): 🔒 Nivel P2: Endurecimiento de Seguridad, Privacidad y Mantenibili
 Cohesion: 0.12
 Nodes (15): 1.1 Ingesta Cloud, Checksum en Origen & Blindaje SSRF (`routes/cloud_import.py`), 1.2 Motor Heurístico Tridimensional Anti-Escalas (DPI $\times$ Tamaño $\times$ Uso/Material), 1.3 Human-in-the-Loop & Cotización Automática, 🏛️ 1. Principios de Arquitectura & Fuentes de Verdad, 2.1 Google Workspace Shared Drive (Evitando el límite de 15 GB), 2.2 Reconciliación Inteligente Clasificada (No Reintento Ciego), 2.3 Versionado de Archivos, 🗺️ 2. ROADMAP DE IMPLEMENTACIÓN EN 3 FASES (+7 more)
 
-### Community 96 - "UniversalFilePreview.tsx"
-Cohesion: 0.29
-Nodes (9): pdfjs-dist@^5.4.530, pdfjs-dist, getExtension(), getFallbackIcon(), UniversalFilePreview(), UniversalFilePreviewProps, extractEpsThumbnail(), extractTiffThumbnail() (+1 more)
+### Community 96 - "MonedasView.tsx"
+Cohesion: 0.39
+Nodes (7): fetchLiveDolarRates(), getMonedas(), saveMoneda(), MonedasView(), handleFetchLiveRates(), handleSaveEdit(), handleToggleAutoSync()
 
 ### Community 97 - "__wbg_get_imports"
 Cohesion: 0.14
 Nodes (16): addToExternrefTable0(), debugString(), getArrayJsValueViewFromWasm0(), getDataViewMemory0(), handleError(), isLikeNone(), makeMutClosure(), wasm_bindgen_e660fa6676df61ac___convert__closures_____invoke___js_sys_a7e085a4f66ec05e___Array______true_() (+8 more)
 
 ### Community 99 - "SuiteCraft.tsx"
-Cohesion: 0.32
-Nodes (11): SuiteCraft(), SuiteCraftProps, ToolsRecord, SuiteCraftTab(), SuiteCraftTabProps, buildCraftToolUrl(), CRAFT_TOOL_IDS, CraftToolConfig (+3 more)
+Cohesion: 0.25
+Nodes (13): SuiteCraft(), SuiteCraftProps, ToolsRecord, SuiteCraftTab(), SuiteCraftTabProps, buildCraftToolUrl(), CRAFT_TOOL_IDS, CraftToolConfig (+5 more)
 
 ### Community 100 - "Previews_Avanzados.md"
 Cohesion: 0.14
@@ -697,13 +691,13 @@ Nodes (13): Arquitectura final propuesta, Fase 10 — Frontend React, Fase 11 �
 Cohesion: 0.14
 Nodes (13): 1. Reporte de Vulnerabilidades Encontradas (Criticidad Alta/Media), 2. Roadmap Final: Integración de la APK al Ecosistema LuXius, A. Tráfico en Texto Plano (Cleartext) - *Criticidad: ALTA*, B. Inyección XSS (Cross-Site Scripting) vía innerHTML - *Criticidad: ALTA*, C. Almacenamiento Inseguro de Tokens (LocalStorage) - *Criticidad: MEDIA*, D. Hardcoding de Tokens de Desarrollo - *Criticidad: BAJA/MEDIA*, Fase A: Blindaje y Saneamiento (Seguridad), Fase B: Conexión Real a la API LuXius (+5 more)
 
-### Community 102 - "fileMetadataParser.ts"
-Cohesion: 0.25
-Nodes (13): jszip@^3.10.1, jszip, extractMetadata(), getImageColorMode(), getImageDPI(), getPdfThumbnail(), parseEPSMetadata(), parseJPGColorMode() (+5 more)
+### Community 102 - "resolveMediaUrl"
+Cohesion: 0.14
+Nodes (23): jszip, pdfjs-dist, getExtension(), getFallbackIcon(), UniversalFilePreview(), UniversalFilePreviewProps, resolveMediaUrl(), extractMetadata() (+15 more)
 
 ### Community 103 - "📋 3. Detalle de Fases Implementadas y Futuras"
-Cohesion: 0.15
-Nodes (12): 📌 1. Visión General del Módulo, 🚦 2. Estado de Fases y Progreso, 📋 3. Detalle de Fases Implementadas y Futuras, 🛠️ 4. Guía para el Próximo Modelo de IA / Desarrollador, ✅ FASE 1: Permisos y Navegación (Completada), ✅ FASE 2: Apertura Contextual de Órdenes (Completada), ✅ FASE 3: Herramientas de Preimpresión en Tiempo Real (Completada), ✅ FASE 4: Redrawer AI con Guardado y Reemplazo Directo a la OT (Completada) (+4 more)
+Cohesion: 0.18
+Nodes (10): 📌 1. Visión General del Módulo, 🚦 2. Estado de Fases y Progreso, 📋 3. Detalle de Fases Implementadas y Futuras, 🛠️ 4. Guía para el Próximo Modelo de IA / Desarrollador, ✅ FASE 1: Permisos y Navegación (Completada), ✅ FASE 2: Apertura Contextual de Órdenes (Completada), ✅ FASE 3: Herramientas de Preimpresión en Tiempo Real (Completada), ✅ FASE 4: Redrawer AI con Guardado y Reemplazo Directo a la OT (Completada) (+2 more)
 
 ### Community 104 - "Reglas de Flujo de Trabajo - Luxius System"
 Cohesion: 0.15
@@ -726,7 +720,7 @@ Cohesion: 0.29
 Nodes (8): listar_candidatos(), main(), encabezado(), revisar_archivo_legacy(), revisar_health(), revisar_historial(), revisar_working_tree(), t()
 
 ### Community 109 - "ConciliationTable.tsx"
-Cohesion: 0.24
+Cohesion: 0.22
 Nodes (13): ConciliationTable(), fetchReconciliation(), handleImport(), parseDateTime(), parseInk(), parseRolandVersaWorksLog(), RipLog, getRipLogs() (+5 more)
 
 ### Community 110 - "speech.d.ts"
@@ -754,8 +748,8 @@ Cohesion: 0.17
 Nodes (11): 🛡️ Arquitectura de autenticación, Autorización por rol, CORS, 🌐 Endurecimiento de la API, Endurecimiento del token, Flujo, 🔐 Gestión de secretos, ⚠️ Pendiente conocido (+3 more)
 
 ### Community 118 - "NuevoPedidoModal"
-Cohesion: 0.10
-Nodes (17): NuevoPedidoModal(), calculateItemPrice(), calculateItemPriceDetailed(), handleBatchChange(), handleBatchDrop(), handleCloudImport(), handleFileChange(), handleQuickCreateClient() (+9 more)
+Cohesion: 0.09
+Nodes (18): NuevoPedidoModal(), calculateItemPrice(), calculateItemPriceDetailed(), handleBatchChange(), handleBatchDrop(), handleCloudImport(), handleFileChange(), handleQuickCreateClient() (+10 more)
 
 ### Community 119 - "Print Den (taller Pixi) - Guía para ampliar y editar"
 Cohesion: 0.17
@@ -774,8 +768,8 @@ Cohesion: 0.18
 Nodes (10): 1. Resumen Ejecutivo, 2. Matriz Detallada de Ejecución (23 Probes), 3. Conclusión de Gate A4, 4.1 Casos de Precio y Cotización, 4.2 Casos de Dimensiones y Tolerancias, 4.3 Casos de Órdenes y Clientes, 4.4 Casos de RAG / Manuales de Taller, 4.5 Casos de Negación Explícita (+2 more)
 
 ### Community 123 - "6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas"
-Cohesion: 0.08
-Nodes (35): computeDesde(), computeLabel(), PeriodFilter, startOfMonth(), startOfWeek(), StockNewsFeed(), handleExport(), TIPO_META (+27 more)
+Cohesion: 0.06
+Nodes (53): computeDesde(), computeLabel(), PeriodFilter, startOfMonth(), startOfWeek(), StockNewsFeed(), handleExport(), TIPO_META (+45 more)
 
 ### Community 124 - "🚀 Parte 3: Hoja de Ruta de Implementación (5 Fases con Gates Integrados)"
 Cohesion: 0.18
@@ -785,17 +779,17 @@ Nodes (10): 📄 Documento de Estrategia, Consenso y Mitigación de Riesgos: Evo
 Cohesion: 0.18
 Nodes (10): 📄 Documento de Estrategia, Consenso y Mitigación de Riesgos: Evolución de Xana, 🟢 Estado del Consenso, 🔹 FASE 0 — Estabilización del Núcleo (Prerrequisito Inmediato), 🔹 FASE 1 — Selection Engine & Function Calling en LangGraph, 🔹 FASE 2 — Base de Conocimiento Estructurada + RAG Pragmático, 🔹 FASE 3 — Métricas y Análisis de Tendencias Seguro, 🔹 FASE 4 — Experiencia de Voz e Integración Móvil, 🏛️ Parte 1: Principios Fundamentales de la Arquitectura (+2 more)
 
-### Community 126 - "entities.ts"
-Cohesion: 0.18
-Nodes (12): 🗄️ Módulo I: Normalización Relacional de Materiales y Servicios (SQL), NuevaMaquinaModalProps, Banco, Caja, Combo, Maquina, Material, MonedaConfig (+4 more)
+### Community 126 - "db/types.ts"
+Cohesion: 0.08
+Nodes (27): 1. 🖨️ Parque de Maquinarias y Capacidades Técnicas, 2. ✂️ Servicios Oficiales de Corte y Terminaciones, 3. 📦 Inventario y Deducción Automática de Stock, 4. 🛠️ Catálogo de Herramientas MCP y Directrices de Uso, 🧠 Memoria Operativa MCP: LuXius Core (`luxius-core`), 🗄️ Módulo I: Normalización Relacional de Materiales y Servicios (SQL), ComboItemComponent, Config (+19 more)
 
 ### Community 127 - "📖 Manual de Operaciones Integral del Ecosistema Industrial XignuX / LuXius"
 Cohesion: 0.20
 Nodes (9): 1. Control de Versiones y Metadatos, 2.1 Delimitación de Componentes, 2.2 Entorno de Prácticas y Modo Demo (Sandbox en Memoria), 2. Propósito y Alcance del Ecosistema, 8.1 Términos de Negocio Gráfico Industrial, 8.2 Términos Técnicos y de Software, 8. Glosario Unificado de Términos, 9. Inventario de Resoluciones Homologadas y Elementos del Sistema (+1 more)
 
 ### Community 128 - "characters.ts"
-Cohesion: 0.16
-Nodes (17): ACCESSORIES, Accessory, CHARACTER_PALETTE, HAIR_COLORS, HAIR_STYLES, HairStyle, hashStr(), LEGACY_SKINS (+9 more)
+Cohesion: 0.13
+Nodes (24): ACCESSORIES, Accessory, CHARACTER_PALETTE, HAIR_COLORS, HAIR_STYLES, HairStyle, hashStr(), LEGACY_SKINS (+16 more)
 
 ### Community 129 - "Luxius - Replicación Completa de IMPGESV2 ✅"
 Cohesion: 0.20
@@ -806,8 +800,12 @@ Cohesion: 0.20
 Nodes (10): BACKUP_AGE_PUBLIC_KEY, BACKUP_ENCRYPTION_KEY, DATABASE_URL, R2_ACCESS_KEY_ID, R2_ACCOUNT_ID, R2_BUCKET_NAME, R2_SECRET_ACCESS_KEY, TELEGRAM_ADMIN_CHAT_ID (+2 more)
 
 ### Community 131 - "syncSave"
-Cohesion: 0.15
-Nodes (13): syncSave(), saveCalidad(), deleteProveedor(), getProveedores(), saveLogistica(), saveProveedor(), saveServicio(), onSubmit() (+5 more)
+Cohesion: 0.25
+Nodes (8): syncSave(), saveCalidad(), saveLogistica(), saveProveedor(), saveServicio(), onSubmit(), onSubmit(), onSubmit()
+
+### Community 132 - "4. Sub-etapas (cada una = 1 commit local + captura con marca + `SESION_LOG.md`)"
+Cohesion: 0.25
+Nodes (8): 4.1 Sprites — marca `F3-r1`, 4.2 Movimiento — marca `F3-r2`, 4.3 Eventos por cambio — marca `F3-r3`, 4.4 Objetos en mano y globos — marca `F3-r4`, 4.5 Sonidos y clics — marca `F3-r5`, 4.6 Pruebas (scratch, datos marcados), 4. Sub-etapas (cada una = 1 commit local + captura con marca + `SESION_LOG.md`), WorkshopWorker
 
 ### Community 133 - "2. Integración en `XpressViewer`"
 Cohesion: 0.20
@@ -825,25 +823,33 @@ Nodes (8): 🎯 1. Visión y Objetivo, 🏗️ 2. Arquitectura de 3 Capas, ⚙�
 Cohesion: 0.22
 Nodes (8): Any path works, Docker, Embedding in a page (iframe), Fonts, Hosting PhotoCraft for the web, Renderer selection and fallback flags, Required server settings, Sizes
 
-### Community 137 - "Cliente"
-Cohesion: 0.31
-Nodes (9): MobileAdminTabProps, MobileDisenoTabProps, QuickOrderModalProps, BOUNCE_REASONS, MobileTab, MobileWorkspaceProps, WhatsAppBounceReason, Calidad (+1 more)
+### Community 137 - "Order"
+Cohesion: 0.12
+Nodes (23): OrderChatModalProps, NestingStudioModalProps, ClienteReporteModalProps, NuevaCalidadModalProps, NuevoClienteModalProps, EntradaToolbarProps, OrderTagBadgesProps, NuevoPedidoModalProps (+15 more)
 
-### Community 140 - "workshopAnimalSound.ts"
-Cohesion: 0.50
-Nodes (7): ANIMAL_TRIM, bark(), getAudioContext(), getCtx(), noise(), playAnimalSound(), tone()
+### Community 138 - "TetrisGame.tsx"
+Cohesion: 0.32
+Nodes (7): GameProps, Matrix, Piece, PIECES, rotateCCW(), rotateCW(), TetrisGame()
 
-### Community 141 - "workshopEvents.ts"
-Cohesion: 0.07
-Nodes (29): pixi.js, DEFAULT_FX, randomIn(), WORKSHOP_CONFIG, blackoutDarkMs(), blackoutEndMs(), EVENT_NAMES, isLateHour() (+21 more)
+### Community 139 - "workshopRadio.ts"
+Cohesion: 0.14
+Nodes (11): freq(), RADIO_STATIONS, RadioStation, WorkshopRadio, workshopRadio, chip(), FX_LABEL, FxToggles (+3 more)
+
+### Community 140 - "GameShell.tsx"
+Cohesion: 0.25
+Nodes (6): GAME_KEYS, GameShell(), GameShellProps, overlayStyle, Phase, ShellGameProps
+
+### Community 141 - "pixi.js"
+Cohesion: 0.13
+Nodes (10): pixi.js, CONFETTI_COLORS, Kind, Particle, Puddle, ambientDarkness(), LightPoint, MAX_DARKNESS (+2 more)
 
 ### Community 143 - "🧠 XANA MEMORIA DEL SISTEMA - CONTEXTO MAESTRO DEL ECOSISTEMA LUXIUS"
-Cohesion: 0.14
-Nodes (13): 2. ⚡ Reglas Obligatorias de Flujo de Trabajo (Para Cualquier IDE / IA), 3. 🏗️ Arquitectura Técnica del Frontend (`luxius-panel`), 4. 🐍 Arquitectura Técnica del Backend (`luXius-Backend`), 5. 📱 Ecosistema App Móvil (XignuX Workfield Manager), 7. 🚀 Guía Rápida para Continuar en Cualquier Otro IDE / Máquina, A. Motor de Cálculo de Precios y Bobinas (`src/utils/pricingCalculator.ts`), B. Generador de Presupuestos y OTs en PDF, C. Ingestión de Archivos y Metadatos en Vivo (+5 more)
+Cohesion: 0.09
+Nodes (22): 1. 🌐 Ecosistema de Repositorios y Despliegue, 2. ⚡ Reglas Obligatorias de Flujo de Trabajo (Para Cualquier IDE / IA), 3. 🏗️ Arquitectura Técnica del Frontend (`luxius-panel`), 4. 🐍 Arquitectura Técnica del Backend (`luXius-Backend`), 5. 📱 Ecosistema App Móvil (XignuX Workfield Manager), 7. 🚀 Guía Rápida para Continuar en Cualquier Otro IDE / Máquina, 9.1. El número de OT NO es un campo en la base, 9.3. Estados de `presupuestos.estado` (diagnosticado 30/09/2026) (+14 more)
 
-### Community 144 - "9. 📦 Pipeline R2 → Google Drive (`scripts/sync_r2_to_drive.py`)"
-Cohesion: 0.25
-Nodes (8): 9.1. El número de OT NO es un campo en la base, 9.3. Estados de `presupuestos.estado` (diagnosticado 30/09/2026), 9.4. Sistema `drive_reconciliation.py` — ELIMINADO (30/09/2026), 9.5. Notas operativas, 9. 📦 Pipeline R2 → Google Drive (`scripts/sync_r2_to_drive.py`), Archivos del sistema (NO tocar salvo pedido explícito), Configuración (.env), Estructura de carpetas en Drive
+### Community 144 - "syncDelete"
+Cohesion: 0.32
+Nodes (8): syncDelete(), deleteCliente(), deleteProveedor(), getProveedores(), ProveedoresView(), handleDelete(), handleSave(), loadProveedores()
 
 ### Community 145 - "Proposed Changes"
 Cohesion: 0.25
@@ -870,16 +876,16 @@ Cohesion: 0.25
 Nodes (8): POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, env, image, options, ports, postgres-test
 
 ### Community 152 - "🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias"
-Cohesion: 0.29
-Nodes (7): manualChunks(), 🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias, Sesión 03/10/2026: Preimpresión en Tiempo Real (Xpress Studio) y Optimización de Rendimiento Frontend (completado), [~] Tarea P1.3: Almacenamiento Distribuido para Rate-Limiting, Throttle y Jobs Asíncronos, [ ] Tarea P1.4: Actualizar Vite 5 → 6.4.3+ (o 8) para cerrar la alerta de esbuild, [x] Tarea P1.1: Desacople de `server/` del Repositorio Público `luxius-panel`, [x] Tarea P1.2: Migración de `react-router-dom` 6.x a 7.x (Resolución Vulnerabilidades npm)
+Cohesion: 0.33
+Nodes (6): manualChunks(), 🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias, [~] Tarea P1.3: Almacenamiento Distribuido para Rate-Limiting, Throttle y Jobs Asíncronos, [ ] Tarea P1.4: Actualizar Vite 5 → 6.4.3+ (o 8) para cerrar la alerta de esbuild, [x] Tarea P1.1: Desacople de `server/` del Repositorio Público `luxius-panel`, [x] Tarea P1.2: Migración de `react-router-dom` 6.x a 7.x (Resolución Vulnerabilidades npm)
 
 ### Community 153 - "verify_intelligence.cjs"
 Cohesion: 0.25
 Nodes (6): fs, intelligence, materiales, orders, path, stats
 
-### Community 154 - "QuickOrderModal.tsx"
-Cohesion: 0.60
-Nodes (4): QuickOrderModal(), identifyUrlProvider(), ParsedWhatsAppOrder, parseWhatsAppMessage()
+### Community 154 - "QuickOrderModal"
+Cohesion: 0.32
+Nodes (4): QuickOrderModal(), applyParsedData(), handlePasteFromClipboard(), handleTextChange()
 
 ### Community 155 - "compilerOptions"
 Cohesion: 0.25
@@ -933,13 +939,13 @@ Nodes (6): test_restore, workflow_dispatch, default, description, type, inputs
 Cohesion: 0.33
 Nodes (6): with, fetch-depth, name, path, python-version, retention-days
 
-### Community 170 - "errorRecorder.ts"
-Cohesion: 0.47
-Nodes (5): addLog(), initErrorRecorder(), logBuffer, RecordedError, recordNetworkError()
-
-### Community 171 - "🧠 Memoria Operativa MCP: LuXius Core (`luxius-core`)"
+### Community 170 - "5. BLOQUE A: Higiene y seguridad (EMPEZAR AQUÍ)"
 Cohesion: 0.40
-Nodes (4): 1. 🖨️ Parque de Maquinarias y Capacidades Técnicas, 2. ✂️ Servicios Oficiales de Corte y Terminaciones, 4. 🛠️ Catálogo de Herramientas MCP y Directrices de Uso, 🧠 Memoria Operativa MCP: LuXius Core (`luxius-core`)
+Nodes (5): 5. BLOQUE A: Higiene y seguridad (EMPEZAR AQUÍ), A1. Estado del repositorio (solo lectura), A2. Restaurar `dist` a producción ✅ EJECUTADO (Alternativa B: copia sin borrar nada), A3. Higiene de `versionCheck.ts`, A4. Arreglo de `public/sw.js` 🔐 (requiere aprobación; hoy está **pendiente de que el usuario decida**)
+
+### Community 171 - "8. BLOQUE D y siguientes"
+Cohesion: 0.40
+Nodes (5): 8. BLOQUE D y siguientes, Bloque D: Fase 4, resto de estaciones (sin marco de tarjeta), Bloque E: Fase 5, acabado global, Bloque F: Fase 6, salida a producción, Ideas futuras (no hacer sin que el usuario lo pida)
 
 ### Community 172 - "6. BLOQUE B: Verificación de la Fase 2 (con ojos y con datos vivos)"
 Cohesion: 0.40
@@ -953,10 +959,6 @@ Nodes (6): takeFromExternrefTable0(), wasm_bindgen_e660fa6676df61ac___convert__c
 Cohesion: 0.40
 Nodes (5): calculateOrderSubtotal(), fs, materiales, { parse }, runTest()
 
-### Community 176 - "authFetch.ts"
-Cohesion: 0.60
-Nodes (4): BACKEND_PREFIXES, initAuthFetch(), isBackendUrl(), resolveUrl()
-
 ### Community 177 - "rollOrderCalculator.ts"
 Cohesion: 0.40
 Nodes (4): anchoDe(), ordenarParaTaller(), OrderWithRollInfo, SPECIAL_LAMINATION_LIMIT
@@ -966,8 +968,8 @@ Cohesion: 0.33
 Nodes (3): imagetracerjs, ImageTracerInstance, ImageTracerOptions
 
 ### Community 179 - "XanaBoard.tsx"
-Cohesion: 0.20
-Nodes (10): XANA_CATEGORIES, XANA_TIPS, XanaCategory, XanaCategoryInfo, XanaTip, Filter, loadState(), XanaBoard() (+2 more)
+Cohesion: 0.16
+Nodes (12): XANA_CATEGORIES, XANA_TIPS, XanaCategory, XanaCategoryInfo, XanaTip, Slide, TvTickerProps, Filter (+4 more)
 
 ### Community 181 - "1. Alcance funcional"
 Cohesion: 0.40
@@ -1005,9 +1007,9 @@ Nodes (5): decodeText(), getArrayU8FromWasm0(), getStringFromWasm0(), getUint8Ar
 Cohesion: 0.40
 Nodes (4): initSync(), __wbg_finalize_init(), __wbg_init(), __wbg_load()
 
-### Community 196 - "vitest"
-Cohesion: 0.18
-Nodes (14): vitest, round3(), runNesting(), detectVehicularNestingSuggestions(), isVehicularVinyl(), MAX_VEHICULAR_ROLL_WIDTH, NestingCandidateItem, normalizeDimension() (+6 more)
+### Community 196 - "NestingStudioModal.tsx"
+Cohesion: 0.11
+Nodes (23): NestingCanvasView(), NestingCanvasViewProps, NestingConfigPanel(), NestingConfigPanelProps, NestingMetricsBar(), NestingMetricsBarProps, NestingPiecesList(), NestingPiecesListProps (+15 more)
 
 ### Community 197 - "ordenBobina.test.ts"
 Cohesion: 0.50
@@ -1106,36 +1108,28 @@ Cohesion: 0.13
 Nodes (13): PANE_COLS, PANE_ROWS, TimeOfDay, timeOfDay(), WinItem, WorkshopSky, fetchWeather(), readGeo() (+5 more)
 
 ### Community 268 - "workshopSeason.ts"
-Cohesion: 0.24
-Nodes (13): banderaConSol(), buildSeasonDecor(), bunting(), currentSeason(), escarapela(), garland(), laurelYSable(), mapaMalvinas() (+5 more)
-
-### Community 269 - "orders.db.ts"
-Cohesion: 0.15
-Nodes (13): fetchWithTimeout(), getApiBaseUrl(), isCapacitorNative(), consultarFacturaAfip(), emitirFacturaAfip(), getCachedOrdenesMemory(), getNextSequentialId(), getOrdenesByCliente() (+5 more)
+Cohesion: 0.12
+Nodes (19): DEFAULT_FX, WORKSHOP_CONFIG, getDynamicStations, OrderDiff, OrderStateSnapshot, banderaConSol(), buildSeasonDecor(), bunting() (+11 more)
 
 ### Community 270 - "MediaPlayer.tsx"
-Cohesion: 0.15
-Nodes (9): zustand@^4.4.7, zustand, getYouTubeId(), isYouTubeUrl(), MediaPlayer(), handleUrlAdd(), MediaState, MediaTrack (+1 more)
+Cohesion: 0.17
+Nodes (7): getYouTubeId(), isYouTubeUrl(), MediaPlayer(), handleUrlAdd(), MediaState, MediaTrack, useMediaStore
 
 ### Community 271 - "pricingEngine.ts"
-Cohesion: 0.06
-Nodes (39): NestingCanvasView(), NestingCanvasViewProps, NestingConfigPanel(), NestingConfigPanelProps, NestingMetricsBar(), NestingMetricsBarProps, NestingPiecesList(), NestingPiecesListProps (+31 more)
+Cohesion: 0.07
+Nodes (40): handleExportCanvasImage(), handleAddPrice(), buildManualPrecioDetalle(), ComputedPiece, EditBatchModal(), handleSave(), handleSelectPriceMode(), EditBatchModalProps (+32 more)
 
 ### Community 272 - "luxius_export_data.js"
 Cohesion: 0.20
 Nodes (9): COLLECTIONS, DATA_DIR, date, EXPORT_DIR, exportData, exportPath, fs, path (+1 more)
 
 ### Community 274 - "RedrawerStudio"
-Cohesion: 0.11
-Nodes (19): DrawTool, PresetType, RedrawerStudio(), clearDrawCanvas(), getFinalSvgWithStrokes(), handleCopySvg(), handleDownloadDxf(), handleDownloadPng() (+11 more)
-
-### Community 276 - "FloatingAlarm"
-Cohesion: 0.31
-Nodes (7): clearAlarmState(), FloatingAlarm(), startAlarm(), stopAlarm(), togglePause(), loadAlarmState(), saveAlarmState()
+Cohesion: 0.15
+Nodes (14): RedrawerStudio(), clearDrawCanvas(), getFinalSvgWithStrokes(), handleCopySvg(), handleDownloadDxf(), handleDownloadPng(), handleDownloadSvg(), handleFileUpload() (+6 more)
 
 ### Community 278 - "WorkshopCanvasPixi.tsx"
-Cohesion: 0.11
-Nodes (24): AchievementsPanel(), AchievementsPanelProps, Achievement, AchievementTier, Ctx, Def, DEFS, DELIVERED (+16 more)
+Cohesion: 0.17
+Nodes (13): AchievementsPanel(), AchievementsPanelProps, Achievement, AchievementTier, Ctx, Def, DEFS, DELIVERED (+5 more)
 
 ### Community 279 - "FloatingCalculator"
 Cohesion: 0.20
@@ -1145,33 +1139,21 @@ Nodes (4): FloatingCalculator(), calculate(), equals(), performOperation()
 Cohesion: 0.32
 Nodes (4): FilePreviewModal(), handleWheel(), handleZoomIn(), handleZoomOut()
 
-### Community 285 - "MainLayout.tsx"
-Cohesion: 0.21
-Nodes (7): MainLayout(), MainLayoutProps, FABAction, FABMenu(), FABMenuProps, CalculatorMode, FloatingWhatsApp()
-
 ### Community 286 - "compressLogo.mjs"
 Cohesion: 0.40
 Nodes (4): match, originalBytes, svgBase64, tsContent
 
 ### Community 287 - "SharedFileViewerModal"
-Cohesion: 0.12
-Nodes (12): SharedFileViewerModal(), downloadImageViaCanvas(), forceDownload(), handlePrintLabel(), handlePrintPdf(), handleStandardize(), isStandardized(), StationModal() (+4 more)
-
-### Community 289 - "CalendarEventModal.tsx"
-Cohesion: 0.10
-Nodes (15): deleteCalendarEvent(), getCalendarEvents(), saveCalendarEvent(), CalendarEventModal(), handleDelete(), onSubmit(), CalendarEventModalProps, EVENT_TYPES (+7 more)
+Cohesion: 0.13
+Nodes (7): 11. Registro de avance (el agente añade líneas aquí), PrintManagerHUD(), StationModal(), WorkshopDashboard(), fetchOrders(), handleUpdateStatus(), WorkshopPixiErrorBoundary
 
 ### Community 293 - "getAuthHeaders"
 Cohesion: 0.19
 Nodes (21): handleSendTelegram(), loadBriefing(), getAuthHeaders(), getXanaActions(), logXanaCommit(), GoogleDriveView(), exchangeCode(), handleConnect() (+13 more)
 
-### Community 295 - "XanaAssistant"
-Cohesion: 0.29
-Nodes (5): normalizeRole(), XanaAssistant(), getUserInfo(), handleClearChat(), Sesión 27/09/2026: Estrategia de Evolución de Xana y Fase 0 (en curso)
-
-### Community 296 - "getOrdenes"
-Cohesion: 0.10
-Nodes (21): Header(), HeaderProps, getOrdenes(), deleteUsuario(), getUsuarioById(), getUsuarioByUsername(), getUsuarios(), saveUsuario() (+13 more)
+### Community 296 - "Sistema.tsx"
+Cohesion: 0.06
+Nodes (36): Header(), handleQuickSync(), HeaderProps, initializeData(), addLog(), deleteRole(), deleteUsuario(), getLogs() (+28 more)
 
 ### Community 297 - "test_auth_debug.cjs"
 Cohesion: 0.50
@@ -1182,22 +1164,22 @@ Cohesion: 0.50
 Nodes (3): clientes, fs, usuarios
 
 ## Knowledge Gaps
-- **49 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **46 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` connect `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` to `data/db.ts`, `NuevoMaterialModal.tsx`, `NuevoPedidoModal.tsx`, `orderFileDownloader.ts`, `Entrada.tsx`, `stockForecast.ts`, `Order`, `Cliente`, `WorkshopLighting`, `workshopPet.ts`, `WorkshopCanvasPixi`, `orders.db.ts`, `ComboModal.tsx`, `pricingEngine.ts`, `WorkerCrew`, `🧠 XANA MEMORIA DEL SISTEMA - CONTEXTO MAESTRO DEL ECOSISTEMA LUXIUS`, `WorkshopCanvasPixi.tsx`, `SnesEmulatorGame.tsx`, `getClientes`, `App.tsx`, `getMateriales`, `🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias`, `FilePreviewModal`, `workshopSheets.ts`, `MainLayout.tsx`, `SharedFileViewerModal`, `LuxiusApp`, `resolveMediaUrl`, `PrepressInspectorTab`, `ArcadeModal.tsx`, `getAuthHeaders`, `system.db.ts`, `getOrdenes`, `8. 🗺️ Plan de Mejoras Vigente (Roadmap Técnico) y Estado`, `scripts/sync_r2_to_drive.py`, `useAuthStore`, `ABM.tsx`, `getServicios`, `workshopWorkers.ts`, `WorkshopCanvasPixi`, `Entrada`, `vitest`, `machines.db.ts`, `XpressViewer`, `Analytics`, `UniversalFilePreview.tsx`, `WorkshopFx`, `fileMetadataParser.ts`, `📋 3. Detalle de Fases Implementadas y Futuras`, `ConciliationTable.tsx`, `NuevoPedidoModal`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`, `entities.ts`?**
-  _High betweenness centrality (0.129) - this node is a cross-community bridge._
-- **Are the 149 inferred relationships involving `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` (e.g. with `.init()` and `buscar_presupuesto_por_archivo()`) actually correct?**
-  _`6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` has 149 INFERRED edges - model-reasoned connections that need verification._
-- **Should `data/db.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.0506578947368421 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `ArcadeModal.tsx` to `data/db.ts`, `NuevoMaterialModal.tsx`, `characters.ts`, `NuevoPedidoModal.tsx`, `Entrada.tsx`, `Order`, `XanaAssistant.tsx`, `Cliente`, `ComboModal.tsx`, `workshopPet.ts`, `types/index.ts`, `MediaPlayer.tsx`, `pricingEngine.ts`, `RedrawerStudio`, `WorkshopCanvasPixi.tsx`, `WorkshopCanvasPixi.tsx`, `SnesEmulatorGame.tsx`, `App.tsx`, `QuickOrderModal.tsx`, `getMateriales`, `MainLayout.tsx`, `resolveMediaUrl`, `workshopSheets.ts`, `CalendarEventModal.tsx`, `PrintSheeterStudio.tsx`, `system.db.ts`, `package.json`, `getOrdenes`, `useAuthStore`, `XanaBoard.tsx`, `ABM.tsx`, `PrepressInspectorTab.tsx`, `dependencies`, `workshopRadio.ts`, `XpressViewer`, `UniversalFilePreview.tsx`, `SuiteCraft.tsx`, `ConciliationTable.tsx`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`?**
-  _High betweenness centrality (0.094) - this node is a cross-community bridge._
-- **Are the 4 inferred relationships involving `WorkshopCanvasPixi()` (e.g. with `loadFxToggles()` and `.setPlotterSpots()`) actually correct?**
-  _`WorkshopCanvasPixi()` has 4 INFERRED edges - model-reasoned connections that need verification._
-- **Should `NuevoPedidoModal.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08021390374331551 - nodes in this community are weakly interconnected._
-- **Why does `getMateriales()` connect `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` to `data/db.ts`, `NuevoMaterialModal.tsx`, `NuevoPedidoModal.tsx`, `orderFileDownloader.ts`, `Entrada.tsx`, `Order`, `XanaAssistant.tsx`, `ComboModal.tsx`, `WorkshopCanvasPixi`, `orders.db.ts`, `types/index.ts`, `pricingEngine.ts`, `WorkshopCanvasPixi.tsx`, `getClientes`, `getMateriales`, `cache.ts`, `SharedFileViewerModal`, `system.db.ts`, `getOrdenes`, `useAuthStore`, `ABM.tsx`, `getServicios`, `pricing.db.ts`, `Entrada`, `XanaSmartOrderCard`, `Analytics`, `NuevoPedidoModal`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+- **Why does `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` connect `pricingEngine.ts` to `react`, `SnesEmulatorGame`, `getLogisticas`, `orderFileDownloader.ts`, `Entrada.tsx`, `stockForecast.ts`, `Order`, `XanaAssistant.tsx`, `Order`, `workshopRadio.ts`, `WorkshopCanvasPixi`, `Impresion`, `pixi.js`, `WorkerCrew`, `🧠 XANA MEMORIA DEL SISTEMA - CONTEXTO MAESTRO DEL ECOSISTEMA LUXIUS`, `getMateriales`, `useAuthStore`, `getMateriales`, `cache.ts`, `FilePreviewModal`, `workshopSheets.ts`, `resolveMediaUrl`, `SharedFileViewerModal`, `LuxiusApp`, `PrepressInspectorTab.tsx`, `ArcadeModal.tsx`, `getAuthHeaders`, `Sistema.tsx`, `scripts/sync_r2_to_drive.py`, `Dashboard.tsx`, `pricing.db.ts`, `workshopWorkers.ts`, `WorkshopCanvasPixi`, `Entrada`, `NestingStudioModal.tsx`, `machines.db.ts`, `setupFractionalScaling`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`, `Analytics`, `WorkshopFx`, `SuiteCraft.tsx`, `resolveMediaUrl`, `ConciliationTable.tsx`, `NuevoPedidoModal`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`, `🛠️ Nivel P1: Mejoras Críticas de Arquitectura y Dependencias`, `db/types.ts`?**
+  _High betweenness centrality (0.141) - this node is a cross-community bridge._
+- **Are the 147 inferred relationships involving `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` (e.g. with `.init()` and `buscar_presupuesto_por_archivo()`) actually correct?**
+  _`6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas` has 147 INFERRED edges - model-reasoned connections that need verification._
+- **Should `react` be split into smaller, more focused modules?**
+  _Cohesion score 0.07590511860174781 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `characters.ts`, `Entrada.tsx`, `AudioEngine`, `Order`, `XanaAssistant.tsx`, `Order`, `TetrisGame.tsx`, `workshopPet.ts`, `GameShell.tsx`, `Impresion`, `MediaPlayer.tsx`, `workshopRadio.ts`, `ComboModal.tsx`, `pricingEngine.ts`, `WorkshopCanvasPixi.tsx`, `WorkshopCanvasPixi.tsx`, `SnesEmulatorGame.tsx`, `getMateriales`, `useAuthStore`, `getMateriales`, `PrepressInspectorTab.tsx`, `workshopSheets.ts`, `resolveMediaUrl`, `PrintSheeterStudio.tsx`, `ArcadeModal.tsx`, `system.db.ts`, `package.json`, `SnesSaveStatesModal.tsx`, `Sistema.tsx`, `Dashboard.tsx`, `XanaBoard.tsx`, `RedrawerStudio.tsx`, `BancosView.tsx`, `NestingStudioModal.tsx`, `main.tsx`, `dependencies`, `ArkanoidGame.tsx`, `XanaSmartOrderCard`, `Analytics`, `MonedasView.tsx`, `SuiteCraft.tsx`, `resolveMediaUrl`, `ConciliationTable.tsx`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`?**
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `Order` (e.g. with `Datos del plotter` and `10. 🔄 Migración Integral y Rescate de Datos: Neon -> Supabase (11/10/2026)`) actually correct?**
+  _`Order` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **Should `SnesEmulatorGame` be split into smaller, more focused modules?**
+  _Cohesion score 0.12615384615384614 - nodes in this community are weakly interconnected._
+- **Why does `Order` connect `Order` to `react`, `orderFileDownloader.ts`, `Entrada.tsx`, `stockForecast.ts`, `Order`, `workshopSeason.ts`, `Impresion`, `pricingEngine.ts`, `WorkshopCanvasPixi.tsx`, `WorkshopCanvasPixi.tsx`, `getMateriales`, `cache.ts`, `PrepressInspectorTab.tsx`, `resolveMediaUrl`, `PrintSheeterStudio.tsx`, `Dashboard.tsx`, `XanaBoard.tsx`, `RedrawerStudio.tsx`, `3. Contexto técnico confirmado`, `Entrada`, `NestingStudioModal.tsx`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`, `Analytics`, `ConciliationTable.tsx`, `6. 🛠️ Bitácora de Problemas Críticos Recientes y Soluciones Aplicadas`, `db/types.ts`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._

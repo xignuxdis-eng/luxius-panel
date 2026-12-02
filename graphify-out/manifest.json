@@ -288,9 +288,9 @@
     "semantic_hash": ""
   },
   "public/version.json": {
-    "mtime": 1796169810.257785,
-    "seen": 1796169868.5059803,
-    "ast_hash": "40857cc16161b3bb6489f728274a8a56",
+    "mtime": 1796172272.1151385,
+    "seen": 1796172335.7686296,
+    "ast_hash": "453377f0440f8ddd9c47eb5bd662607c",
     "semantic_hash": ""
   },
   "public/workshop-content.json": {
@@ -1248,8 +1248,8 @@
     "semantic_hash": ""
   },
   "src/data/db/cache.ts": {
-    "mtime": 1796169649.458514,
-    "seen": 1796169715.6263523,
+    "mtime": 1796171487.6179852,
+    "seen": 1796172335.8072093,
     "ast_hash": "7b09f2f7250c968cebabaa2e8dcbe178",
     "semantic_hash": ""
   },
@@ -1290,8 +1290,8 @@
     "semantic_hash": ""
   },
   "src/data/db/inventory.db.ts": {
-    "mtime": 1796169779.7859507,
-    "seen": 1796169868.5500422,
+    "mtime": 1796171487.6870522,
+    "seen": 1796172335.8082066,
     "ast_hash": "67cd8596acc40f22103bf7aa381297df",
     "semantic_hash": ""
   },
@@ -1560,8 +1560,8 @@
     "semantic_hash": ""
   },
   "src/pages/Dashboard/DayDetailsModal.tsx": {
-    "mtime": 1796169654.8756669,
-    "seen": 1796169715.6358175,
+    "mtime": 1796171487.7912903,
+    "seen": 1796172335.8192012,
     "ast_hash": "95f8107627af1cbace176168ed2c371a",
     "semantic_hash": ""
   },
@@ -2424,9 +2424,9 @@
     "semantic_hash": ""
   },
   "XANA_MEMORIA_SISTEMA.md": {
-    "mtime": 1796169718.5259907,
-    "seen": 1796169868.6002636,
-    "ast_hash": "bae99dde5685be9485976553653c071d",
+    "mtime": 1796172229.4473493,
+    "seen": 1796172335.8556466,
+    "ast_hash": "7e3184c4c0dc2bde0baa16a2f54f71f0",
     "semantic_hash": ""
   },
   "docs/IMPGESV2_analysis.md": {
@@ -4029,12 +4029,6 @@
     "mtime": 1796169777.4149437,
     "seen": 1796169868.5510392,
     "ast_hash": "8c6488c0cd27bad9ace61f0ab7e536aa",
-    "semantic_hash": ""
-  },
-  "package-lock.json": {
-    "mtime": 1794191588.0911593,
-    "seen": 1795113894.1960082,
-    "ast_hash": "33bc73886e1ab2ab4eb69e010234c70c",
     "semantic_hash": ""
   }
 }

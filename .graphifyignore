@@ -1,0 +1,10 @@
+# Binarios, lockfiles, licencias y muestras excluidos del grafo de conocimiento
+package-lock.json
+*.wasm
+*.part-aa
+*.rvw
+LICENSE-*
+NOTICE
+.htaccess
+_headers
+android/gradle/wrapper/*.jar
