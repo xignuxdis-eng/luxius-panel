@@ -55,6 +55,56 @@ export function getCachedOrdenesMemory(): Order[] | null {
     return inMemoryOrdersCache;
 }
 
+export function invalidateOrdersMemoryCache(): void {
+    inMemoryOrdersCache = null;
+}
+
+function readOrdersStorage(key: string): Order[] {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+}
+
+function writeSessionOrdersStorage(orders: Order[]): void {
+    try {
+        localStorage.setItem('luxius_session_ordenes', JSON.stringify(orders));
+        localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
+    } catch (e) {
+        console.warn('[db] QuotaExceededError en localStorage. Sanitizando DataURLs pesados:', e);
+        const sanitized = orders.map(o => ({
+            ...o,
+            archivos: (o.archivos || []).map((f, i) => f.startsWith('data:') && f.length > 50000 ? (o.archivosOriginales?.[i] || 'archivo.eps') : f)
+        }));
+        try {
+            localStorage.setItem('luxius_session_ordenes', JSON.stringify(sanitized));
+            localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
+        } catch (e2) {
+            console.error('[db] Error crítico en localStorage setItem:', e2);
+        }
+    }
+}
+
+function applyBatchOrderUpdate(
+    orders: Order[],
+    ids: (number | string)[],
+    data?: Partial<Order>,
+    items?: (Partial<Order> & { id: number | string })[]
+): Order[] {
+    return orders.map(o => {
+        if (items && items.length > 0) {
+            const specific = items.find(it => matchesOrderId(o, it.id));
+            if (specific) return { ...o, ...data, ...specific };
+        }
+        if (data && ids.some(targetId => matchesOrderId(o, targetId))) {
+            return { ...o, ...data };
+        }
+        return o;
+    });
+}
+
 export async function getOrdenes(forceRefresh = false, options?: GetOrdenesOptions): Promise<Order[]> {
     const rawOrders = await getRawOrdenes(forceRefresh, options);
     const materials = getMateriales();
@@ -154,9 +204,7 @@ export function getNextSequentialId(existingOrders: Order[]): number {
 
 export async function saveOrden(order: Partial<Order>): Promise<Order> {
     if (isDemoMode()) {
-        const demoOrdersJson = localStorage.getItem(DEMO_ORDENES_KEY) || '[]';
-        let demoOrders: Order[] = [];
-        try { demoOrders = JSON.parse(demoOrdersJson); } catch (e) { }
+        let demoOrders = readOrdersStorage(DEMO_ORDENES_KEY);
         if (!demoOrders.length) demoOrders = [...DEMO_ORDENES];
 
         const targetLookup = (order as any).uuid || order.id || order.ot;
@@ -164,7 +212,8 @@ export async function saveOrden(order: Partial<Order>): Promise<Order> {
             ? demoOrders.findIndex(o => matchesOrderId(o, targetLookup))
             : -1;
 
-        const nowIso = new Date().toISOString();
+        const nowDate = new Date();
+        const nowIso = nowDate.toISOString();
         let saved: Order;
 
         if (existingIdx >= 0) {
@@ -203,7 +252,7 @@ export async function saveOrden(order: Partial<Order>): Promise<Order> {
                 emergencia: Boolean(order.emergencia),
                 fechaCreacion: order.fechaCreacion || nowIso,
                 createdAt: (order as any).createdAt || nowIso,
-                fechaEntrega: order.fechaEntrega || nowIso.split('T')[0],
+                fechaEntrega: order.fechaEntrega || toArgIsoDate(nowDate),
                 observaciones: order.observaciones || '',
                 observaciones2: order.observaciones2 || '',
                 archivos: order.archivos || ['https://images.unsplash.com/photo-1542744094-3a31f272c490?w=800&auto=format&fit=crop'],
@@ -220,9 +269,7 @@ export async function saveOrden(order: Partial<Order>): Promise<Order> {
         return saved;
     }
 
-    const localOrdersJson = localStorage.getItem('luxius_session_ordenes') || '[]';
-    let localOrders: Order[] = [];
-    try { localOrders = JSON.parse(localOrdersJson); } catch (e) { }
+    const localOrders = readOrdersStorage('luxius_session_ordenes');
 
     const now = new Date();
 
@@ -289,22 +336,7 @@ export async function saveOrden(order: Partial<Order>): Promise<Order> {
         }
     }
 
-    try {
-        localStorage.setItem('luxius_session_ordenes', JSON.stringify(localOrders));
-        localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
-    } catch (e) {
-        console.warn('[db] QuotaExceededError en localStorage. Sanitizando DataURLs pesados:', e);
-        const sanitized = localOrders.map(o => ({
-            ...o,
-            archivos: (o.archivos || []).map((f, i) => f.startsWith('data:') && f.length > 50000 ? (o.archivosOriginales?.[i] || 'archivo.eps') : f)
-        }));
-        try {
-            localStorage.setItem('luxius_session_ordenes', JSON.stringify(sanitized));
-            localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
-        } catch (e2) {
-            console.error('[db] Error crítico en localStorage setItem:', e2);
-        }
-    }
+    writeSessionOrdersStorage(localOrders);
 
     const syncMemoryCache = (targetOrder: Order, matchKey: number | string | undefined, fallbackOrders: Order[]) => {
         if (!inMemoryOrdersCache) {
@@ -405,13 +437,8 @@ export async function deleteOrden(id: number | string): Promise<boolean> {
     }
 
     // 1. Remove from local storage session orders
-    const localOrdersJson = localStorage.getItem('luxius_session_ordenes') || '[]';
-    try {
-        let localOrders: Order[] = JSON.parse(localOrdersJson);
-        localOrders = localOrders.filter(o => !matchesOrderId(o, id));
-        localStorage.setItem('luxius_session_ordenes', JSON.stringify(localOrders));
-        localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
-    } catch (e) { }
+    const localOrders = readOrdersStorage('luxius_session_ordenes').filter(o => !matchesOrderId(o, id));
+    writeSessionOrdersStorage(localOrders);
     inMemoryOrdersCache = null;
 
     // 2. Delete from remote backend API
@@ -432,22 +459,12 @@ export async function saveBatchOrders(
     if (!ids || ids.length === 0) return { success: true, count: 0 };
 
     if (isDemoMode()) {
-        const demoOrdersJson = localStorage.getItem(DEMO_ORDENES_KEY) || '[]';
         try {
-            let demoOrders: Order[] = JSON.parse(demoOrdersJson);
+            let demoOrders = readOrdersStorage(DEMO_ORDENES_KEY);
             if (action === 'delete') {
                 demoOrders = demoOrders.filter(o => !ids.some(id => matchesOrderId(o, id)));
             } else if (action === 'update') {
-                demoOrders = demoOrders.map(o => {
-                    if (items && items.length > 0) {
-                        const specific = items.find(it => matchesOrderId(o, it.id));
-                        if (specific) return { ...o, ...data, ...specific };
-                    }
-                    if (data && ids.some(targetId => matchesOrderId(o, targetId))) {
-                        return { ...o, ...data };
-                    }
-                    return o;
-                });
+                demoOrders = applyBatchOrderUpdate(demoOrders, ids, data, items);
             }
             localStorage.setItem(DEMO_ORDENES_KEY, JSON.stringify(demoOrders));
         } catch (e) { }
@@ -455,49 +472,30 @@ export async function saveBatchOrders(
     }
 
     if (action === 'delete') {
-        const localOrdersJson = localStorage.getItem('luxius_session_ordenes') || '[]';
-        try {
-            let localOrders: Order[] = JSON.parse(localOrdersJson);
-            localOrders = localOrders.filter(o => !ids.some(id => matchesOrderId(o, id)));
-            localStorage.setItem('luxius_session_ordenes', JSON.stringify(localOrders));
-            localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
-        } catch (e) { }
+        const localOrders = readOrdersStorage('luxius_session_ordenes').filter(
+            o => !ids.some(id => matchesOrderId(o, id))
+        );
+        writeSessionOrdersStorage(localOrders);
         inMemoryOrdersCache = null;
 
     } else if (action === 'update') {
-        const localOrdersJson = localStorage.getItem('luxius_session_ordenes') || '[]';
-        try {
-            let localOrders: Order[] = JSON.parse(localOrdersJson);
-            localOrders = localOrders.map(o => {
-                if (items && items.length > 0) {
-                    const specific = items.find(it => matchesOrderId(o, it.id));
-                    if (specific) {
-                        return { ...o, ...data, ...specific };
-                    }
-                }
-                if (data && ids.some(targetId => matchesOrderId(o, targetId))) {
-                    return { ...o, ...data };
-                }
-                return o;
-            });
-            localStorage.setItem('luxius_session_ordenes', JSON.stringify(localOrders));
-            localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
-        } catch (e) { }
+        const localOrders = applyBatchOrderUpdate(
+            readOrdersStorage('luxius_session_ordenes'),
+            ids,
+            data,
+            items
+        );
+        writeSessionOrdersStorage(localOrders);
         inMemoryOrdersCache = null;
 
     } else if (action === 'restore') {
-        const localOrdersJson = localStorage.getItem('luxius_session_ordenes') || '[]';
-        try {
-            let localOrders: Order[] = JSON.parse(localOrdersJson);
-            localOrders = localOrders.map(o => {
-                if (ids.some(targetId => matchesOrderId(o, targetId))) {
-                    return { ...o, status: (o.category === 'diseno' ? 'diseno' : 'orden') as any };
-                }
-                return o;
-            });
-            localStorage.setItem('luxius_session_ordenes', JSON.stringify(localOrders));
-            localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
-        } catch (e) { }
+        const localOrders = readOrdersStorage('luxius_session_ordenes').map(o => {
+            if (ids.some(targetId => matchesOrderId(o, targetId))) {
+                return { ...o, status: (o.category === 'diseno' ? 'diseno' : 'orden') as any };
+            }
+            return o;
+        });
+        writeSessionOrdersStorage(localOrders);
         inMemoryOrdersCache = null;
 
         // Remove from tombstone so restored orders become visible again

@@ -133,7 +133,6 @@ export default function SharedFileViewerModal({
 
             if (isExternalStorage) {
                 // For R2/S3 presigned URLs, use server proxy (direct fetch fails due to CORS)
-                console.log('[Download] R2/S3 URL detected, using server proxy...')
                 const proxyUrl = `${API_URL}/download?url=${encodeURIComponent(url)}&filename=${encodeURIComponent(filename)}${tokenParam}`
                 try {
                     const proxyResp = await fetch(proxyUrl, { headers: getAuthHeaders() })

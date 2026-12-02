@@ -1,5 +1,5 @@
 // src/components/workshop/NestingStudioModal.tsx
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import type { Order } from '@/types';
 import { runNesting, getBobinaUsefulWidth, type NestingItem, type NestingResult, detectVehicularNestingSuggestions, type NestingCandidateItem } from '@/utils/nestingEngine';
 import './NestingStudioModal.css';
@@ -181,7 +181,7 @@ export const NestingStudioModal: React.FC<NestingStudioModalProps> = ({
         });
     }, [nestingItems, rollWidth, gap, allowRotation]);
 
-    const handleFitToScreen = () => {
+    const handleFitToScreen = useCallback(() => {
         if (!viewportRef.current) return;
         const vpWidth = viewportRef.current.clientWidth - 80;
         const vpHeight = viewportRef.current.clientHeight - 80;
@@ -190,7 +190,7 @@ export const NestingStudioModal: React.FC<NestingStudioModalProps> = ({
         const scaleY = vpHeight / (Math.max(0.5, nestingResult.linearMeters) * 550);
         const fitZoom = Math.min(scaleX, scaleY, 1.15);
         setZoom(Math.max(0.25, Math.round(fitZoom * 100) / 100));
-    };
+    }, [rollWidth, nestingResult.linearMeters]);
 
     useEffect(() => {
         if (isOpen) {
@@ -199,7 +199,7 @@ export const NestingStudioModal: React.FC<NestingStudioModalProps> = ({
             }, 60);
             return () => clearTimeout(timer);
         }
-    }, [isOpen, rollWidth, nestingResult.linearMeters]);
+    }, [isOpen, handleFitToScreen]);
 
     if (!isOpen) return null;
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Button from '@components/ui/Button';
 import {
@@ -117,6 +117,10 @@ export default function GoogleDriveView() {
         }
     };
 
+    const loadStatusRef = useRef(loadStatus);
+    loadStatusRef.current = loadStatus;
+    const exchangeCodeRef = useRef<((code: string) => Promise<void>) | null>(null);
+
     // Check for OAuth redirect code in URL
     useEffect(() => {
         const code = searchParams.get('code');
@@ -125,14 +129,14 @@ export default function GoogleDriveView() {
         if (error) {
             setMessage({ text: `Google denegó la autorización: ${error}`, type: 'error' });
             window.history.replaceState({}, document.title, window.location.pathname);
-            loadStatus();
+            loadStatusRef.current();
             return;
         }
 
         if (code) {
-            exchangeCode(code);
+            exchangeCodeRef.current?.(code);
         } else {
-            loadStatus();
+            loadStatusRef.current();
         }
     }, [searchParams]);
 
@@ -160,6 +164,7 @@ export default function GoogleDriveView() {
             loadStatus();
         }
     };
+    exchangeCodeRef.current = exchangeCode;
 
     const handleConnect = async () => {
         setActionLoading(true);

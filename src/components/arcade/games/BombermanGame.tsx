@@ -374,7 +374,7 @@ export const BombermanGame: React.FC<GameProps> = ({ username: _username, name: 
             window.removeEventListener('keyup', handleKeyUp)
             cancelAnimationFrame(animationFrameId)
         }
-    }, [isGameOver, onGameOver])
+    }, [isGameOver, onGameOver, pauseRef])
 
     return (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>

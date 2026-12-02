@@ -224,10 +224,13 @@ export const RedrawerStudio: React.FC<RedrawerStudioProps> = ({
         }
     }, [currentImage, preset, numberOfColors, curveSmooth, pathOmit, blurRadius, removeWhiteBg, invertBw]);
 
+    const traceImageRef = useRef(traceImage);
+    traceImageRef.current = traceImage;
+
     // Ejecutar vectorización automáticamente cuando cambia la imagen o el preset
     useEffect(() => {
         if (currentImage) {
-            traceImage();
+            traceImageRef.current();
         }
     }, [currentImage, preset]);
 

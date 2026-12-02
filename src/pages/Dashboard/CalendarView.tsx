@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { getCalendarEvents } from '@data/db'
 import { useAuthStore } from '@store/authStore'
 import { CalendarEvent } from '@/types'
@@ -21,7 +21,7 @@ export default function CalendarView({ isWidget = false }: { isWidget?: boolean 
     const [isDayDetailsOpen, setIsDayDetailsOpen] = useState(false)
     const [dayEvents, setDayEvents] = useState<CalendarEvent[]>([])
 
-    const loadEvents = async () => {
+    const loadEvents = useCallback(async () => {
         try {
             setLoading(true)
             const data = await getCalendarEvents(user?.id, user?.role)
@@ -31,11 +31,11 @@ export default function CalendarView({ isWidget = false }: { isWidget?: boolean 
         } finally {
             setLoading(false)
         }
-    }
+    }, [user?.id, user?.role])
 
     useEffect(() => {
         loadEvents()
-    }, [user])
+    }, [loadEvents])
 
     const daysInMonth = (year: number, month: number) => new Date(year, month + 1, 0).getDate()
     const firstDayOfMonth = (year: number, month: number) => new Date(year, month, 1).getDay()

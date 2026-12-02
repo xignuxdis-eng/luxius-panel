@@ -2,12 +2,10 @@ import JSZip from 'jszip';
 
 export async function extractCdrThumbnail(fileOrBuffer: File | ArrayBuffer): Promise<string | null> {
     try {
-        console.log('[CDR-Preview] Iniciando lectura de archivo CDR con JSZip...');
         const zip = new JSZip();
         const loadedZip = await zip.loadAsync(fileOrBuffer);
         
         const allFileKeys = Object.keys(loadedZip.files);
-        console.log('[CDR-Preview] Archivos encontrados dentro del CDR:', allFileKeys);
 
         // 1. Priority search for known thumbnail patterns (case-insensitive)
         const priorityPatterns = [
@@ -31,7 +29,6 @@ export async function extractCdrThumbnail(fileOrBuffer: File | ArrayBuffer): Pro
             return null;
         }
 
-        console.log('[CDR-Preview] Extrayendo miniatura desde:', matchedKey);
         const entry = loadedZip.files[matchedKey];
         if (!entry) return null;
 
@@ -65,7 +62,6 @@ const blob = new Blob([uint8 as BlobPart], { type: mimeType });
             reader.readAsDataURL(blob);
         });
 
-        console.log(`[CDR-Preview] Miniatura extraída con éxito (${uint8.length} bytes, ${mimeType})`);
         return dataUrl;
     } catch (e) {
         console.warn('[CDR-Preview] No se pudo descomprimir el CDR (posiblemente versión anterior a Corel X4 / sin contenedor ZIP):', e);

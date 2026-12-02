@@ -80,32 +80,38 @@ export default function MediaPlayer() {
         }
     }, [volume])
 
+    const isPlayingRef = useRef(isPlaying)
+    isPlayingRef.current = isPlaying
+    const playRef = useRef(play)
+    playRef.current = play
+
     // Load new track (only for non-YouTube)
+    const currentSrc = currentTrack?.src
     useEffect(() => {
         if (isCurrentYouTube) {
             // Don't auto-expand on page load for YouTube
             return
         }
 
-        if (audioRef.current && currentTrack) {
-            audioRef.current.src = currentTrack.src
+        if (audioRef.current && currentSrc) {
+            audioRef.current.src = currentSrc
             audioRef.current.load()
-            if (isPlaying) {
+            if (isPlayingRef.current) {
                 audioRef.current.play().catch(() => { })
             }
         }
-    }, [currentIndex, currentTrack?.src, isCurrentYouTube])
+    }, [currentIndex, currentSrc, isCurrentYouTube])
 
     // Track previous queue length to detect new additions
-    const [prevQueueLength, setPrevQueueLength] = useState(queue.length)
+    const prevQueueLengthRef = useRef(queue.length)
 
     // Auto-play and expand only when first track is ADDED (not on page load)
     useEffect(() => {
-        if (queue.length === 1 && prevQueueLength === 0) {
-            play()
+        if (queue.length === 1 && prevQueueLengthRef.current === 0) {
+            playRef.current()
             setIsMinimized(false)
         }
-        setPrevQueueLength(queue.length)
+        prevQueueLengthRef.current = queue.length
     }, [queue.length])
 
     const handleTimeUpdate = () => {

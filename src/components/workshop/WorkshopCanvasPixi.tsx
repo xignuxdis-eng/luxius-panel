@@ -452,6 +452,8 @@ export const WorkshopCanvasPixi: React.FC<WorkshopCanvasPixiProps> = ({
         }
     };
 
+    const updateBoardRef = useRef<(list: Order[]) => void>(() => {});
+
     // Update synced refs
     useEffect(() => {
         ordersRef.current = orders;
@@ -514,7 +516,7 @@ export const WorkshopCanvasPixi: React.FC<WorkshopCanvasPixiProps> = ({
                 setAlerts(list);
             }
             applyAlerts(list);
-            updateBoard(orders);
+            updateBoardRef.current(orders);
             if (orders.length > 0 && !isClientView) {
                 const ach = computeAchievements(orders, now, loadUnlocked()?.ids ?? []);
                 const achKey = ach.map((a) => `${a.id}:${a.unlocked ? 1 : 0}:${a.progress}`).join('|');
@@ -1021,8 +1023,8 @@ export const WorkshopCanvasPixi: React.FC<WorkshopCanvasPixiProps> = ({
                 canvasHostRef.current.innerHTML = '';
             }
         };
-        /* eslint-enable react-hooks/exhaustive-deps */
     }, []);
+    /* eslint-enable react-hooks/exhaustive-deps */
 
     /**
      * B0.2: Layout UI elements in UILayer at 1:1 screen resolution with coordinates multiplied by scale.
@@ -1125,6 +1127,7 @@ export const WorkshopCanvasPixi: React.FC<WorkshopCanvasPixiProps> = ({
         }
         layoutBoard(currentScaleRef.current);
     };
+    updateBoardRef.current = updateBoard;
 
     const layoutBoard = (scale: number) => {
         const b = boardRef.current;

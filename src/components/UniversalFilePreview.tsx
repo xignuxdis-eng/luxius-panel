@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { resolveMediaUrl } from '../data/db';
 import { extractCdrThumbnail } from '../utils/cdrPreview';
 import { extractTiffThumbnail, extractEpsThumbnail, generateVectorCard } from '../utils/vectorPreview';
@@ -62,6 +62,12 @@ export const UniversalFilePreview: React.FC<UniversalFilePreviewProps> = ({
 
     const ext = getExtension(fileName || file?.name || fileUrl || '');
     const displayName = fileName || file?.name || 'Archivo';
+    const dimWidth = dimensions?.width;
+    const dimHeight = dimensions?.height;
+    const stableDims = useMemo(
+        () => (dimWidth !== undefined && dimHeight !== undefined ? { width: dimWidth, height: dimHeight } : undefined),
+        [dimWidth, dimHeight]
+    );
 
     useEffect(() => {
         setHasError(false);
@@ -85,10 +91,10 @@ export const UniversalFilePreview: React.FC<UniversalFilePreviewProps> = ({
                     if (thumbUrl) {
                         setImgSrc(thumbUrl);
                     } else {
-                        setImgSrc(generateVectorCard('CDR', file.name, dimensions, dpi));
+                        setImgSrc(generateVectorCard('CDR', file.name, stableDims, dpi));
                     }
                 }).catch(() => {
-                    setImgSrc(generateVectorCard('CDR', file.name, dimensions, dpi));
+                    setImgSrc(generateVectorCard('CDR', file.name, stableDims, dpi));
                 });
             } else if (fileExt === 'tif' || fileExt === 'tiff') {
                 extractTiffThumbnail(file).then(thumbUrl => {
@@ -108,15 +114,15 @@ export const UniversalFilePreview: React.FC<UniversalFilePreviewProps> = ({
                         setImgSrc(fileUrl);
                     } else {
                         // Generate vector blueprint card for ASCII EPS
-                        setImgSrc(generateVectorCard('EPS', file.name, dimensions, dpi));
+                        setImgSrc(generateVectorCard('EPS', file.name, stableDims, dpi));
                     }
                 }).catch(() => {
-                    setImgSrc(generateVectorCard('EPS', file.name, dimensions, dpi));
+                    setImgSrc(generateVectorCard('EPS', file.name, stableDims, dpi));
                 });
             } else if (fileExt === 'ai' || fileExt === 'pdf') {
                 // If file is heavy (> 25MB), use vector card immediately to avoid browser freeze
                 if (file.size > 25 * 1024 * 1024) {
-                    setImgSrc(generateVectorCard(fileExt.toUpperCase(), file.name, dimensions, dpi));
+                    setImgSrc(generateVectorCard(fileExt.toUpperCase(), file.name, stableDims, dpi));
                     return;
                 }
                 // Attempt lightweight PDFJS rendering with timeout
@@ -149,7 +155,7 @@ export const UniversalFilePreview: React.FC<UniversalFilePreviewProps> = ({
                     } catch (e) {
                         // PDFJS failed or timed out
                     }
-                    setImgSrc(generateVectorCard(fileExt.toUpperCase(), file.name, dimensions, dpi));
+                    setImgSrc(generateVectorCard(fileExt.toUpperCase(), file.name, stableDims, dpi));
                 })();
             } else {
                 setImgSrc(null); // Force fallback icon
@@ -193,12 +199,12 @@ export const UniversalFilePreview: React.FC<UniversalFilePreviewProps> = ({
                         console.warn('[PDF Preview] Remote PDF fetch/render with PDF.js failed, using card fallback:', e);
                     }
                     if (isMounted) {
-                        setImgSrc(generateVectorCard(fileExt.toUpperCase(), displayName, dimensions, dpi));
+                        setImgSrc(generateVectorCard(fileExt.toUpperCase(), displayName, stableDims, dpi));
                     }
                 })();
                 return () => { isMounted = false; };
             } else {
-                setImgSrc(generateVectorCard(fileExt.toUpperCase(), displayName, dimensions, dpi));
+                setImgSrc(generateVectorCard(fileExt.toUpperCase(), displayName, stableDims, dpi));
             }
         } else {
             setImgSrc(null);
@@ -209,7 +215,7 @@ export const UniversalFilePreview: React.FC<UniversalFilePreviewProps> = ({
                 URL.revokeObjectURL(objectUrl);
             }
         };
-    }, [fileUrl, file, dimensions?.width, dimensions?.height, dpi]);
+    }, [fileUrl, file, fileName, displayName, stableDims, dpi]);
 
     const handleOpenModal = (e: React.MouseEvent) => {
         if (enableModal) {

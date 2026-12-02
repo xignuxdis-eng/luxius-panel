@@ -100,8 +100,11 @@ export const PrintSheeterStudio: React.FC<PrintSheeterStudioProps> = ({
     }, [initialImageUrl, initialFileName]);
 
     // Pre-cargar imágenes para el canvas 2D
+    const cachedImgElementsRef = useRef(cachedImgElements);
+    cachedImgElementsRef.current = cachedImgElements;
+
     useEffect(() => {
-        const newMap = new Map(cachedImgElements);
+        const newMap = new Map(cachedImgElementsRef.current);
         let updated = false;
 
         images.forEach((item) => {

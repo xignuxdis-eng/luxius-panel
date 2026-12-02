@@ -19,7 +19,7 @@ function loadAlarmState(): AlarmState {
             return JSON.parse(saved)
         }
     } catch (e) {
-        console.log('Error loading alarm state')
+        console.warn('Error loading alarm state', e)
     }
     return { endTime: null, title: '', isPaused: false, pausedSecondsLeft: 0 }
 }
@@ -28,7 +28,7 @@ function saveAlarmState(state: AlarmState) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
     } catch (e) {
-        console.log('Error saving alarm state')
+        console.warn('Error saving alarm state', e)
     }
 }
 
@@ -36,7 +36,7 @@ function clearAlarmState() {
     try {
         localStorage.removeItem(STORAGE_KEY)
     } catch (e) {
-        console.log('Error clearing alarm state')
+        console.warn('Error clearing alarm state', e)
     }
 }
 
@@ -81,7 +81,7 @@ export default function FloatingAlarm() {
                 }
             }
         } catch (e) {
-            console.log('Audio not supported')
+            console.warn('Audio not supported', e)
         }
 
         // Show notification if permitted
@@ -193,6 +193,9 @@ export default function FloatingAlarm() {
         }
     }, [isRunning, isPaused, triggerAlarm])
 
+    const triggerAlarmRef = useRef(triggerAlarm)
+    triggerAlarmRef.current = triggerAlarm
+
     // Restore alarm state on mount
     useEffect(() => {
         requestNotificationPermission()
@@ -220,7 +223,7 @@ export default function FloatingAlarm() {
                 // Alarm should have fired while away - trigger it now
                 setAlarmTitle(saved.title)
                 clearAlarmState()
-                triggerAlarm()
+                triggerAlarmRef.current()
             }
         }
     }, [])

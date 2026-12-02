@@ -305,6 +305,7 @@ export const SnesEmulatorGame: React.FC<SnesEmulatorGameProps> = ({ game, onBack
     // Cargar catálogo de ROMs al montar el componente SIN AUTO-ARRANQUE
     useEffect(() => {
         let cancelled = false
+        const launchRef = launchIdRef
         loadSnesRomsCatalog().then((list) => {
             if (cancelled) return
             setRomCatalog(list)
@@ -316,7 +317,7 @@ export const SnesEmulatorGame: React.FC<SnesEmulatorGameProps> = ({ game, onBack
 
         return () => {
             cancelled = true
-            launchIdRef.current++
+            launchRef.current++
             stopEmulator()
         }
     }, [stopEmulator])

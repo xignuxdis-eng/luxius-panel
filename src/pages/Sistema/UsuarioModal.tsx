@@ -78,7 +78,6 @@ export default function UsuarioModal({ isOpen, onClose, user }: UsuarioModalProp
                 return
             }
 
-            console.log('Saving user to DB:', cleanedData)
             await saveUsuario(cleanedData)
             onClose()
         } catch (err: any) {

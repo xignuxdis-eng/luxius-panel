@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, useCallback } from 'react'
 import {
     SnesSaveSlot,
     listGameStates,
@@ -30,21 +30,21 @@ export const SnesSaveStatesModal: React.FC<SnesSaveStatesModalProps> = ({
     const [statusMsg, setStatusMsg] = useState<{ text: string; isError?: boolean } | null>(null)
     const fileInputRef = useRef<HTMLInputElement>(null)
 
-    const refreshSlots = async () => {
+    const refreshSlots = useCallback(async () => {
         try {
             const list = await listGameStates(gameId)
             setSlots(list)
         } catch (err) {
             console.error('Error cargando slots:', err)
         }
-    }
+    }, [gameId])
 
     useEffect(() => {
         if (isOpen && gameId) {
             refreshSlots()
             setStatusMsg(null)
         }
-    }, [isOpen, gameId])
+    }, [isOpen, gameId, refreshSlots])
 
     if (!isOpen) return null
 

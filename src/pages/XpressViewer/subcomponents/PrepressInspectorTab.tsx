@@ -215,19 +215,22 @@ export const PrepressInspectorTab: React.FC<PrepressInspectorProps> = ({
         }
     };
 
+    const goToPageRef = useRef(goToPage);
+    goToPageRef.current = goToPage;
+
     // Keyboard navigation for multipage documents
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (!pdfDoc || totalPages <= 1) return;
             if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-                goToPage(currentPage - 1);
+                goToPageRef.current(currentPage - 1);
             } else if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-                goToPage(currentPage + 1);
+                goToPageRef.current(currentPage + 1);
             }
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [pdfDoc, currentPage, totalPages, isRenderingPage]);
+    }, [pdfDoc, currentPage, totalPages]);
 
     const paramFileUrl = searchParams.get('fileUrl') || searchParams.get('url') || initialFileUrl;
     const paramFileName = searchParams.get('fileName') || searchParams.get('name') || initialFileName;
@@ -994,8 +997,11 @@ export const PrepressInspectorTab: React.FC<PrepressInspectorProps> = ({
         }
     };
 
+    const handleImageLoadRef = useRef(handleImageLoad);
+    handleImageLoadRef.current = handleImageLoad;
+
     useEffect(() => {
-        const handleResize = () => handleImageLoad();
+        const handleResize = () => handleImageLoadRef.current();
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, [metadata, previewUrl]);

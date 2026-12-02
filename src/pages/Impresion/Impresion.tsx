@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from '@components/layout/Header'
 import {
@@ -125,7 +125,7 @@ export default function Impresion() {
         }
     }, [])
 
-    const loadOrders = async (forceRefresh = false) => {
+    const loadOrders = useCallback(async (forceRefresh = false) => {
         try {
             setLoading(true)
             const allOrders = await getOrdenes(forceRefresh)
@@ -146,11 +146,11 @@ export default function Impresion() {
         } finally {
             setLoading(false)
         }
-    }
+    }, [user])
 
     useEffect(() => {
         loadOrders()
-    }, [user])
+    }, [loadOrders])
 
     useEffect(() => {
         const onStockUpdate = () => loadOrders()
@@ -160,7 +160,7 @@ export default function Impresion() {
             window.removeEventListener('luxius-materials-updated', onStockUpdate)
             window.removeEventListener('luxius-stock-updated', onStockUpdate)
         }
-    }, [])
+    }, [loadOrders])
 
     const availableMaterials = useMemo(() => {
         const set = new Set<string>()

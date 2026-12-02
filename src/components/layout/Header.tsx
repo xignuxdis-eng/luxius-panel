@@ -39,7 +39,7 @@ export default function Header({ title, subtitle }: HeaderProps) {
             setStockAlertCount(forecast.groupsAtRisk.length)
         }).catch(() => {})
         return () => { active = false }
-    }, [])
+    }, [canViewAlerts])
 
     const handleQuickSync = async () => {
         setIsSyncing(true)

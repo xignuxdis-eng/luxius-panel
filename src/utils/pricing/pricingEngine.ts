@@ -18,6 +18,12 @@ import { resolveSpecialPrice, getClientMlSpecialInfo, normalizeRollWidthMeters }
 
 export const round2 = (val: number) => Math.round((val + Number.EPSILON) * 100) / 100;
 
+function calcLinearMetersForWidth(spanDim: number, lengthDim: number, copies: number, usefulWidth: number): number {
+    const fitsPerRow = Math.max(1, Math.floor(usefulWidth / (spanDim || 1)));
+    const rows = Math.ceil(copies / fitsPerRow);
+    return round2(rows * lengthDim);
+}
+
 function computeFallbackLinearMeters(
     w: number,
     h: number,
@@ -45,13 +51,11 @@ function computeFallbackLinearMeters(
 
     widths.forEach(({ ancho, usefulWidth }) => {
         if (w <= usefulWidth) {
-            const fits = Math.max(1, Math.floor(usefulWidth / (w || 1)));
-            const ml = round2(Math.ceil(c / fits) * h);
+            const ml = calcLinearMetersForWidth(w, h, c, usefulWidth);
             candidates.push({ ml, area: ancho * ml, rotated: false });
         }
         if (h <= usefulWidth) {
-            const fits = Math.max(1, Math.floor(usefulWidth / (h || 1)));
-            const ml = round2(Math.ceil(c / fits) * w);
+            const ml = calcLinearMetersForWidth(h, w, c, usefulWidth);
             candidates.push({ ml, area: ancho * ml, rotated: true });
         }
     });
@@ -216,31 +220,25 @@ export function calculateItemPriceDetailed(
 
             // 1. Orientacion Normal (Ancho de la pieza a lo ancho de la bobina)
             if (w <= usefulWidth) {
-                const fitsPerRow = Math.max(1, Math.floor(usefulWidth / (w || 1)));
-                const rows = Math.ceil(c / fitsPerRow);
-                const ml = round2(rows * h);
-                const cost = Math.round(priceToUse * ml);
+                const ml = calcLinearMetersForWidth(w, h, c, usefulWidth);
                 candidates.push({
                     bobina: bobinaAncho,
                     rotated: false,
                     priceMl: priceToUse,
                     ml,
-                    cost
+                    cost: Math.round(priceToUse * ml)
                 });
             }
 
             // 2. Orientacion Rotada 90° (Alto de la pieza a lo ancho de la bobina)
             if (h <= usefulWidth) {
-                const fitsPerRow = Math.max(1, Math.floor(usefulWidth / (h || 1)));
-                const rows = Math.ceil(c / fitsPerRow);
-                const ml = round2(rows * w);
-                const cost = Math.round(priceToUse * ml);
+                const ml = calcLinearMetersForWidth(h, w, c, usefulWidth);
                 candidates.push({
                     bobina: bobinaAncho,
                     rotated: true,
                     priceMl: priceToUse,
                     ml,
-                    cost
+                    cost: Math.round(priceToUse * ml)
                 });
             }
         });
@@ -278,9 +276,7 @@ export function calculateItemPriceDetailed(
             const widest = availableWidths[availableWidths.length - 1];
             const specialRes = resolveSpecialPrice(cliente, materialCode, widest.ancho, tipoCobro);
             const priceToUse = (specialRes.hasSpecialPrice && specialRes.price) ? specialRes.price : widest.precioML;
-            const fitsPerRow = Math.max(1, Math.floor(widest.usefulWidth / (w || 1)));
-            const rows = Math.ceil(c / fitsPerRow);
-            const ml = round2(rows * h);
+            const ml = calcLinearMetersForWidth(w, h, c, widest.usefulWidth);
             bestCost = Math.round(priceToUse * ml);
             assignedBobina = widest.ancho;
             appliedPriceMl = priceToUse;

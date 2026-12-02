@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Button from '@components/ui/Button'
 import { API_URL, getAuthHeaders } from '@data/db'
 import './TelegramView.css'
@@ -35,7 +35,7 @@ export default function TelegramView() {
     const [showToken, setShowToken] = useState(false);
     const [webhookUrl] = useState('https://luxius-backend.onrender.com/api/telegram/webhook');
 
-    const fetchStatus = async () => {
+    const fetchStatus = useCallback(async () => {
         setLoading(true);
         try {
             const resp = await fetch(`${API_URL}/telegram/status`, {
@@ -43,8 +43,8 @@ export default function TelegramView() {
             });
             const data = await resp.json();
             setStatus(data);
-            if (data.admin_chat_id && !adminChatId) {
-                setAdminChatId(data.admin_chat_id);
+            if (data.admin_chat_id) {
+                setAdminChatId(prev => prev || data.admin_chat_id);
             }
         } catch (err: any) {
             console.error('Error fetching telegram status:', err);
@@ -57,11 +57,11 @@ export default function TelegramView() {
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
 
     useEffect(() => {
         fetchStatus();
-    }, []);
+    }, [fetchStatus]);
 
     const handleSaveConfig = async () => {
         if (!botToken.trim() && !status?.configured) {

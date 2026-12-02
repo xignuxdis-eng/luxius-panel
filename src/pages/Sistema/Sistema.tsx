@@ -12,6 +12,8 @@ import './Sistema.css'
 
 import { useState, useEffect } from 'react'
 import { getRoles, deleteRole, HIDDEN_ORDENES_KEY } from '@data/db'
+import { invalidateOrdersMemoryCache } from '@data/db/orders.db'
+import { getArgTodayIsoDate } from '@/utils/dateTime'
 import type { RoleConfig } from '@/types/auth'
 import RolModal from './RolModal'
 import LogViewerModal from './LogViewerModal'
@@ -144,7 +146,7 @@ function UtilidadesDB() {
             const blob = new Blob([jsonStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
 
-            const dateStr = new Date().toISOString().split('T')[0];
+            const dateStr = getArgTodayIsoDate();
             const a = document.createElement('a');
             a.href = url;
             a.download = `backup_luxius_${dateStr}.json`;
@@ -185,6 +187,7 @@ function UtilidadesDB() {
                 }
 
                 localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
+                invalidateOrdersMemoryCache();
                 alert('¡Respaldo restaurado con éxito! Se recargará la aplicación.');
                 window.location.reload();
             } catch (err) {
@@ -211,6 +214,7 @@ function UtilidadesDB() {
 
             localStorage.setItem('luxius_session_ordenes', JSON.stringify(filtered));
             localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
+            invalidateOrdersMemoryCache();
             alert(`Limpieza completada. Se conservaron ${filtered.length} órdenes recientes.`);
         } catch (err) {
             console.error('Error en limpieza:', err);
@@ -231,6 +235,7 @@ function UtilidadesDB() {
             }));
             localStorage.setItem('luxius_session_ordenes', JSON.stringify(normalized));
             localStorage.setItem('luxius_ordenes_last_save', String(Date.now()));
+            invalidateOrdersMemoryCache();
             alert('Textos de órdenes normalizados a MAYÚSCULAS.');
         } catch (err) {
             console.error(err);

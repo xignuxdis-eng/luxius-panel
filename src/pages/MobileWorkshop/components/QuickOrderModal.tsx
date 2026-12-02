@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react'
+import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { Cliente, Material, Calidad, Order } from '@/types'
 import { parseWhatsAppMessage, ParsedWhatsAppOrder } from '../utils/whatsappParser'
 import {
@@ -61,32 +61,8 @@ export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({
     const [newClientName, setNewClientName] = useState('')
     const [newClientPhone, setNewClientPhone] = useState('')
 
-    // Initialize from props
-    useEffect(() => {
-        if (isOpen) {
-            const combined = [initialUrl, initialText].filter(Boolean).join('\n')
-            setRawInput(combined)
-            setSavedOrder(null)
-            if (combined) {
-                applyParsedData(combined)
-            } else {
-                // Reset defaults
-                setAncho(1.0)
-                setAlto(1.0)
-                setCopias(1)
-                setEnlaceArchivo('')
-                setNombreTarea('')
-                setObservaciones('')
-                setSelectedClienteId('')
-                setClienteNombre('')
-                setClienteTelefono('')
-                setSenaMonto(0)
-            }
-        }
-    }, [isOpen, initialText, initialUrl])
-
     // Apply smart parser to text
-    const applyParsedData = (text: string) => {
+    const applyParsedData = useCallback((text: string) => {
         const result = parseWhatsAppMessage(text, clientes, materiales)
         setParsed(result)
 
@@ -111,7 +87,31 @@ export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({
             setClienteNombre(result.detectedClientName)
         }
         setObservaciones(text)
-    }
+    }, [clientes, materiales])
+
+    // Initialize from props
+    useEffect(() => {
+        if (isOpen) {
+            const combined = [initialUrl, initialText].filter(Boolean).join('\n')
+            setRawInput(combined)
+            setSavedOrder(null)
+            if (combined) {
+                applyParsedData(combined)
+            } else {
+                // Reset defaults
+                setAncho(1.0)
+                setAlto(1.0)
+                setCopias(1)
+                setEnlaceArchivo('')
+                setNombreTarea('')
+                setObservaciones('')
+                setSelectedClienteId('')
+                setClienteNombre('')
+                setClienteTelefono('')
+                setSenaMonto(0)
+            }
+        }
+    }, [isOpen, initialText, initialUrl, applyParsedData])
 
     const handleTextChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
         const val = e.target.value

@@ -93,7 +93,7 @@ export const WorkerSheetCard: React.FC<WorkerSheetCardProps> = ({
         return () => window.clearInterval(t);
     }, [workerId, getSnapshot]);
 
-    const sheet = useMemo(() => (snap ? buildWorkerSheet(snap) : null), [snap?.id, snap?.name, snap?.role, snap?.gender, snap?.workshopRole]);
+    const sheet = useMemo(() => (snap ? buildWorkerSheet(snap) : null), [snap]);
 
     if (!snap || !sheet) return null;
 

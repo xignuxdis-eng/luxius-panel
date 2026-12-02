@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Header from '@components/layout/Header'
 import { getOrderTag, isDesignerOwner } from '@/types/orden'
@@ -352,7 +352,7 @@ export default function Entrada() {
     }, [forecast])
 
 
-    const getConsumption = (order: Order) => getConsumptionUtil(order, allMateriales);
+    const getConsumption = useCallback((order: Order) => getConsumptionUtil(order, allMateriales), [allMateriales]);
 
     const toggleExpandBatch = (batchId: string) => {
         setExpandedBatches(prev => {
@@ -401,7 +401,7 @@ export default function Entrada() {
             m2: Math.round(m2 * 100) / 100,
             ml: Math.round(ml * 100) / 100
         };
-    }, [groupedOrders, allMateriales]);
+    }, [groupedOrders, getConsumption]);
 
     const selectedTotals = {
         m2: Array.from(selectedIds).reduce((acc, id) => {

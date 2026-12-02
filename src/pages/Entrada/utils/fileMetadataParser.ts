@@ -372,7 +372,6 @@ export const parseTIFFMetadata = (view: DataView) => {
                             if (fmt === 1) {
                                 tO = dataOff + 28;
                                 tS = dataLen - 28;
-                                console.log(`[Luxius-TIFF] Photoshop Thumbnail (ID:${id}) encontrado en ${tO} (${tS} bytes)`);
                             }
                         }
                         bOff = dataOff + ((dataLen + 1) & ~1);
@@ -423,7 +422,6 @@ export const parseEPSMetadata = async (file: File) => {
 };
 
 export const getImageDPI = async (file: File): Promise<number> => {
-    console.log(`[Luxius-Meta] Analizando DPI (Optimizado): ${file.name} (${file.size} bytes)`);
     try {
         // Soportar perfiles ICC CMYK grandes (ej. SWOP / FOGRA39 ~560KB) antes de los marcadores APP13/SOF0
         const headerBlob = file.slice(0, Math.min(file.size, 1024 * 1024));
@@ -432,16 +430,11 @@ export const getImageDPI = async (file: File): Promise<number> => {
         const extension = file.name.split('.').pop()?.toLowerCase() || '';
 
         if (extension === 'jpg' || extension === 'jpeg') {
-            const dpi = parseJPGDPI(view);
-            console.log(`[Luxius-Meta] DPI JPG detectado: ${dpi}`);
-            return dpi;
+            return parseJPGDPI(view);
         } else if (extension === 'png') {
-            const dpi = parsePNGDPI(view);
-            console.log(`[Luxius-Meta] DPI PNG detectado: ${dpi}`);
-            return dpi;
+            return parsePNGDPI(view);
         } else if (extension === 'tif' || extension === 'tiff') {
             const tiffMeta = parseTIFFMetadata(view);
-            console.log(`[Luxius-Meta] DPI TIFF detectado: ${tiffMeta.dpi}`);
             return tiffMeta.dpi;
         }
     } catch (err) {
@@ -478,7 +471,6 @@ export const extractMetadata = async (
     let heightCm = 0;
     let dpi = 72;
     let colorMode = 'CMYK';
-    console.log(`[Luxius-Meta] Iniciando extracción: ${file.name} (Pág ${pageNum})`);
 
     try {
         if (extension === 'PDF') {
@@ -590,7 +582,6 @@ export const extractMetadata = async (
 
                             if (detectedDpi > 0) {
                                 dpi = detectedDpi;
-                                console.log(`[Luxius-Meta] DPI real de imagen en PDF: ${dpi} DPI`);
                             }
                         }
                     }

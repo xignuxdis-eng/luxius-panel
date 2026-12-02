@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import Modal from '@components/ui/Modal'
 import type { Order } from '@/types'
 import { API_URL } from '@data/db'
@@ -26,7 +26,7 @@ export default function OrderChatModal({ isOpen, onClose, order }: OrderChatModa
 
     const orderId = (order as any)?.uuid || order?.id
 
-    const fetchMessages = async () => {
+    const fetchMessages = useCallback(async () => {
         if (!orderId) return
         try {
             const res = await fetch(`${API_URL}/orders/${orderId}/messages`)
@@ -39,7 +39,7 @@ export default function OrderChatModal({ isOpen, onClose, order }: OrderChatModa
         } catch (err) {
             console.error('Error al cargar mensajes:', err)
         }
-    }
+    }, [orderId])
 
     useEffect(() => {
         if (isOpen && orderId) {
@@ -50,7 +50,7 @@ export default function OrderChatModal({ isOpen, onClose, order }: OrderChatModa
             const interval = setInterval(fetchMessages, 10000)
             return () => clearInterval(interval)
         }
-    }, [isOpen, orderId])
+    }, [isOpen, orderId, fetchMessages])
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })

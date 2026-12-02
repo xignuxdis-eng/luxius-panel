@@ -35,7 +35,7 @@ export default function ThemeToggle() {
         } else {
             document.body.classList.remove('light-theme', 'pixel-theme')
         }
-    }, [theme])
+    }, [theme, isClient])
 
     const toggleTheme = () => {
         setTheme(prev => {

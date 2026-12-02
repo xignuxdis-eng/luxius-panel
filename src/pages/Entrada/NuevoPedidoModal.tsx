@@ -21,7 +21,7 @@ try {
 import { useAuthStore } from '@store/authStore'
 import { blobStore } from '@/data/blobStore'
 import { type Order, type DemasiasConfig, PRESET_ORDER_TAGS, isDesignerRole } from '@/types'
-import { calculateItemPriceDetailed as calcItemPriceDetailedUtil, applyCustomPriceOverride, resolveItemCustomSubtotal, calculateBatchPricingWithNesting, type CustomPriceOverrideMode } from '@/utils/pricingCalculator'
+import { round2, calculateItemPriceDetailed as calcItemPriceDetailedUtil, applyCustomPriceOverride, resolveItemCustomSubtotal, calculateBatchPricingWithNesting, type CustomPriceOverrideMode } from '@/utils/pricingCalculator'
 import { extractMetadata, getPdfThumbnail, type FileMetadata } from './utils/fileMetadataParser'
 import { detectVehicularNestingSuggestions, type NestingCandidateItem } from '@/utils/nesting'
 import './NuevoPedidoModal.css'
@@ -297,8 +297,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
     useEffect(() => {
         const loadInitialModalData = async () => {
             if (isOpen) {
-                console.log("[Luxius-UI] Sincronizando clientes, servicios y vendedores...");
-
                 // 1. Clientes: inmediato LocalStorage + db.ts
                 const storedClientes = localStorage.getItem('luxius_session_clientes');
                 if (storedClientes) {
@@ -396,7 +394,7 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
             }
         };
         loadInitialModalData();
-    }, [isOpen, getValues, setValue]);
+    }, [isOpen, getValues, setValue, isClientRole]);
 
     const isLonaOrNotVinilo = (matCode: string) => {
         if (!matCode) return false;
@@ -510,8 +508,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
         }
     }, [user, setValue]);
 
-    const round2 = (val: number) => Math.round((val + Number.EPSILON) * 100) / 100;
-
     const calculateItemPriceDetailed = (materialCode: string, rawW: number, rawH: number, c: number, services?: Record<string, boolean>, clientIdParam?: string | number) => {
         const res = calcItemPriceDetailedUtil(materialCode, rawW, rawH, c, services, clientIdParam || watchedClientId, getValues('demasiasConfig'), isParticular);
         const mat = getMateriales().find(m => m.codigo === materialCode);
@@ -559,13 +555,16 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
         }
     }, [watchedCorteTipo, watchedServicios, availableServices, setValue]);
 
+    const calculateItemPriceRef = useRef(calculateItemPrice);
+    calculateItemPriceRef.current = calculateItemPrice;
+
     useEffect(() => {
         if (activeTab === 'unitario') {
             const w = parseFloat(watchedAncho) || 0
             const h = parseFloat(watchedAlto) || 0
             const c = parseInt(watchedCopias) || 1
             const services = watchedServicios
-            const price = calculateItemPrice(watchedMaterial, w, h, c, services)
+            const price = calculateItemPriceRef.current(watchedMaterial, w, h, c, services)
             setValue('subtotal', price)
         } else if (activeTab === 'promos') {
             const c = parseInt(watchedCopias) || 1
@@ -858,6 +857,17 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
 
 
 
+    const availableCalidadesRef = useRef(availableCalidades);
+    availableCalidadesRef.current = availableCalidades;
+    const clientesRef = useRef(clientes);
+    clientesRef.current = clientes;
+    const vendedoresRef = useRef(vendedores);
+    vendedoresRef.current = vendedores;
+    const isClientRoleRef = useRef(isClientRole);
+    isClientRoleRef.current = isClientRole;
+    const sistemaVendedorIdRef = useRef(sistemaVendedorId);
+    sistemaVendedorIdRef.current = sistemaVendedorId;
+
     // ... (rest of code)
     useEffect(() => {
         if (!isOpen) {
@@ -865,7 +875,7 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
             return;
         }
 
-        const activeQuals = availableCalidades;
+        const activeQuals = availableCalidadesRef.current;
         const defaultCalidad = activeQuals.length > 0 ? activeQuals[0].nombre : 'ECO';
 
         if (order) {
@@ -886,7 +896,7 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
                 corteTipo: order.corte?.tipo || 'ninguno',
             });
             if (orderClientId) {
-                const foundClient = clientes.find(c => String(c.id) === String(orderClientId)) || getClientes().find(c => String(c.id) === String(orderClientId));
+                const foundClient = clientesRef.current.find(c => String(c.id) === String(orderClientId)) || getClientes().find(c => String(c.id) === String(orderClientId));
                 if (foundClient) {
                     setClientSearch(`${foundClient.nombre} (${foundClient.empresa || 'Particular'})`);
                 } else if (order.clienteNombre) {
@@ -945,7 +955,7 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
 
             reset({
                 clienteId: '',
-                vendedorId: isClientRole ? sistemaVendedorId : (vendedores.length > 0 ? String(vendedores[0].id) : '1'),
+                vendedorId: isClientRoleRef.current ? sistemaVendedorIdRef.current : (vendedoresRef.current.length > 0 ? String(vendedoresRef.current[0].id) : '1'),
                 status: currentDefaultStatus,
                 material: '',
                 calidad: defaultCalidad,
@@ -1182,13 +1192,11 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
 
                                 // Si tiene peso idéntico y metadatos válidos, está completo: OMITIR para no duplicar
                                 if (isSameSize && hasValidMeta) {
-                                    console.log(`[CloudImport] Archivo ya presente e íntegro (${file.name}, ${file.size} bytes). Omitiendo duplicado.`);
                                     skippedCount++;
                                     continue;
                                 }
 
                                 // Si el peso difiere o quedó truncado sin metadatos: REEMPLAZAR IN-PLACE
-                                console.log(`[CloudImport] Archivo truncado o incompleto detectado (${file.name}). Reemplazando in-place.`);
                                 replacedCount++;
 
                                 const url = URL.createObjectURL(file);
@@ -1244,7 +1252,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
                     if (downloadErrors > 0 && downloadErrors === data.files.length) {
                         throw new Error('No se pudo descargar ningún archivo. Verifique su conexión e intente de nuevo.');
                     }
-                    console.log(`[CloudImport] Resumen: ${addedCount} agregados, ${replacedCount} reemplazados (truncados), ${skippedCount} omitidos (duplicados íntegros), ${downloadErrors} errores.`);
                 }
                 
                 setShowCloudInput(false);
@@ -1254,7 +1261,7 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
             console.error("Cloud Import Error:", err);
             const msg = err?.message || '';
             if (abortController.signal.aborted || err?.name === 'AbortError') {
-                console.log('[CloudImport] Importación cancelada por el usuario o por límite de tiempo.');
+                // Cancelación esperada por el usuario o timeout
             } else if (msg.includes('Failed to fetch') || err?.name === 'TypeError') {
                 alert("⚠️ Error de conexión con el servidor de importación en la nube. El servicio se está iniciando o la red tardó en responder. Por favor, reintenta en unos segundos.");
             } else {
@@ -1289,7 +1296,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
                 }
 
                 if (pageCount > 1) {
-                    console.log(`[Luxius-UI] PDF multipágina detectado (${pageCount} páginas). Redirigiendo automáticamente a Carga por Lote...`);
                     setSelectedFile(null);
                     setFileName('');
                     setPreviewUrl(null);
@@ -1313,7 +1319,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
         try {
             const meta = await extractMetadata(file, url);
             if ((meta.pageCount ?? 0) > 1) {
-                console.log(`[Luxius-UI] PDF multipágina detectado en extractMetadata (${meta.pageCount} páginas). Redirigiendo a Carga por Lote...`);
                 setSelectedFile(null);
                 setFileName('');
                 setPreviewUrl(null);
@@ -1330,7 +1335,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
                 setValue('alto', (meta.height / 100).toFixed(2));
             }
             if (meta.thumbnailUrl) {
-                console.log(`[Luxius-Meta] Aplicando miniatura a previsualización: ${meta.thumbnailUrl.substring(0, 50)}...`);
                 setPreviewUrl(meta.thumbnailUrl);
             }
         } catch (err) {
@@ -1341,7 +1345,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
     };
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        console.log(`[Luxius-UI] Evento handleFileChange disparado`);
         const file = e.target.files?.[0];
         if (file) {
             await processSingleFile(file);
@@ -1421,7 +1424,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
 
     const processBatchFiles = async (files: File[]) => {
         if (files.length === 0) return;
-        console.log(`[Luxius-Batch] Iniciando carga de ${files.length} archivos.`);
         setExtracting(true);
 
         const availableMats = availableMaterials;
@@ -1442,7 +1444,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
 
             // Si ya existe con peso idéntico y metadatos válidos, omitir para no duplicar
             if (existing && existing.file && existing.file.size === file.size && existing.metadata && existing.metadata.width > 0 && existing.metadata.height > 0) {
-                console.log(`[Luxius-Batch] Archivo ya presente e íntegro (${file.name}, ${file.size} bytes). Omitiendo duplicado.`);
                 continue;
             }
 
@@ -1482,7 +1483,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
                     let masterBuffer: ArrayBuffer | undefined = undefined;
                     if (ext === 'PDF') {
                         masterBuffer = await file.arrayBuffer();
-                        console.log(`[Luxius-DEBUG] masterBuffer creado: ${masterBuffer.byteLength} bytes para ${file.name}`);
                     }
 
                     // INITIAL DETECTION — pass a COPY of the buffer
@@ -1529,8 +1529,6 @@ export default function NuevoPedidoModal({ isOpen, onClose, order, defaultStatus
 
                     // EXPLOSION LOGIC for multi-page PDF
                     if (realPageCount > 1 && ext === 'PDF' && masterBuffer && masterBuffer.byteLength > 0) {
-                        console.log(`[Luxius-DEBUG] EXPLOTANDO EN BG: ${file.name} -> ${realPageCount} páginas.`);
-
                         const mother = batchItemsRef.current.find(it => it.id === fileId);
                         const inheritedMaterial = mother?.material || initialMat;
                         const inheritedCalidad = mother?.calidad || initialQual;
@@ -1670,7 +1668,6 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
                 data.clienteId = c.id;
             } else {
                 // Auto-create client profile if not found
-                console.log(`[Auto-Client] Creando perfil de cliente para: ${user.name}`);
                 const newClient = await saveCliente({
                     nombre: user.name,
                     empresa: 'Particular (Web)',
@@ -1883,9 +1880,7 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
 
                     // POST-SAVE LOGIC: Safety Deletion
                     if (saveResults.length > 0) {
-                        console.log(`[Luxius-Save] Éxito parcial/total: ${saveResults.length} ítems guardados.`);
                         if (order && order.id) {
-                            console.log(`[Luxius-Save] Borrando pedido original consolidado: ${order.id}`);
                             await deleteOrden(order.id).catch(de => console.warn("Fallo borrado original", de));
                         }
                         onClose(true)
@@ -2446,7 +2441,6 @@ pageFile = new File([pdfBytes as BlobPart], pageName, { type: 'application/pdf' 
                                                         }}
                                                         onClick={async (e) => {
                                                             e.stopPropagation();
-                                                            console.log("[Luxius-Explode] Gatillando explosión desde unitario...");
                                                             if (selectedFile) {
                                                                 // Forzar cambio de pestaña antes de procesar
                                                                 setActiveTab('lote');
