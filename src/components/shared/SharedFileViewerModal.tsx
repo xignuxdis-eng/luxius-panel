@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Modal from '@components/ui/Modal'
 import { UniversalFilePreview } from '@components/UniversalFilePreview'
@@ -8,6 +8,134 @@ import { generatePdfBudget } from '@/utils/generatePdfBudget'
 import { generateProductionLabel } from '@/utils/generateLabelPdf'
 import { buildProductionFilename } from '@/utils/orderFileDownloader'
 import './FileViewerModal.css'
+
+function buildThumbUrl(resolvedUrl: string): string {
+    if (!resolvedUrl || resolvedUrl.startsWith('data:') || resolvedUrl.startsWith('blob:')) {
+        return resolvedUrl
+    }
+    if (resolvedUrl.includes('/uploads/') || resolvedUrl.includes('/api/preview/')) {
+        const sep = resolvedUrl.includes('?') ? '&' : '?'
+        return `${resolvedUrl}${sep}thumb=1`
+    }
+    return resolvedUrl
+}
+
+interface OrderImageThumbnailProps {
+    url: string
+    originalName: string
+    fallbackThumbnailUrl?: string
+    preferServerThumb?: boolean
+    onClick: () => void
+}
+
+function OrderImageThumbnail({
+    url,
+    originalName,
+    fallbackThumbnailUrl,
+    preferServerThumb = false,
+    onClick
+}: OrderImageThumbnailProps) {
+    const thumbUrl = buildThumbUrl(url)
+    const initialSrc = preferServerThumb ? thumbUrl : url
+    const [src, setSrc] = useState<string>(initialSrc)
+    const [stage, setStage] = useState<'initial' | 'thumb' | 'authFetch' | 'metaThumb' | 'failed'>(
+        preferServerThumb ? 'thumb' : 'initial'
+    )
+    const [blobUrl, setBlobUrl] = useState<string | null>(null)
+
+    useEffect(() => {
+        const nextInitial = preferServerThumb ? buildThumbUrl(url) : url
+        setSrc(nextInitial)
+        setStage(preferServerThumb ? 'thumb' : 'initial')
+    }, [url, preferServerThumb])
+
+    useEffect(() => {
+        return () => {
+            if (blobUrl) URL.revokeObjectURL(blobUrl)
+        }
+    }, [blobUrl])
+
+    const handleError = async () => {
+        if (stage === 'initial' && thumbUrl && thumbUrl !== src) {
+            setStage('thumb')
+            setSrc(thumbUrl)
+            return
+        }
+        if (stage === 'initial' || stage === 'thumb') {
+            setStage('authFetch')
+            const target = thumbUrl || url
+            if (!target.startsWith('data:') && !target.startsWith('blob:')) {
+                try {
+                    const resp = await fetch(target, { headers: getAuthHeaders() })
+                    if (resp.ok) {
+                        const blob = await resp.blob()
+                        const objUrl = URL.createObjectURL(blob)
+                        setBlobUrl(objUrl)
+                        setSrc(objUrl)
+                        return
+                    }
+                } catch {
+                    // continue to next fallback
+                }
+            }
+        }
+        if (stage !== 'metaThumb' && stage !== 'failed' && fallbackThumbnailUrl) {
+            const resolvedFallback = resolveMediaUrl(fallbackThumbnailUrl)
+            if (resolvedFallback && resolvedFallback !== src) {
+                setStage('metaThumb')
+                setSrc(resolvedFallback)
+                return
+            }
+        }
+        setStage('failed')
+    }
+
+    return (
+        <div
+            style={{ position: 'relative', width: '100%', cursor: 'pointer' }}
+            title="Hacé clic para abrir en LuXius Studio"
+            onClick={onClick}
+        >
+            {stage === 'failed' ? (
+                <div className="universal-preview-fallback" style={{ padding: '20px', textAlign: 'center' }}>
+                    <div style={{ fontSize: '2.5rem', marginBottom: '8px' }}>🖼️</div>
+                    <div style={{ fontSize: '0.85rem', color: '#94a3b8', wordBreak: 'break-all' }}>
+                        {originalName}
+                    </div>
+                </div>
+            ) : (
+                <img
+                    src={src}
+                    alt={originalName}
+                    className="img-preview"
+                    onError={handleError}
+                />
+            )}
+            <div
+                style={{
+                    position: 'absolute',
+                    bottom: '6px',
+                    right: '6px',
+                    background: 'rgba(15, 23, 42, 0.85)',
+                    backdropFilter: 'blur(4px)',
+                    border: '1px solid rgba(139, 92, 246, 0.6)',
+                    color: '#c084fc',
+                    padding: '2px 8px',
+                    borderRadius: '6px',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    pointerEvents: 'none',
+                    boxShadow: '0 2px 6px rgba(0,0,0,0.4)'
+                }}
+            >
+                <span>🎨</span> Editar SuiteCraft
+            </div>
+        </div>
+    )
+}
 
 interface FileViewerModalProps {
     isOpen: boolean
@@ -22,45 +150,31 @@ export default function SharedFileViewerModal({
     isOpen,
     onClose,
     order,
-    onUpdate,
-    showStandardize = false,
     hidePrices = false
 }: FileViewerModalProps) {
     const navigate = useNavigate()
-    const [renaming, setRenaming] = useState(false)
     const [downloading, setDownloading] = useState<string | null>(null)
+    const [mediaTokenTick, setMediaTokenTick] = useState(0)
+
+    useEffect(() => {
+        if (!isOpen || !order) return
+        const authToken = localStorage.getItem('luxius_auth_token')
+        if (!authToken) return
+        fetch(`${API_URL}/auth/media-token`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${authToken}` },
+        })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((d) => {
+                if (d?.token) {
+                    localStorage.setItem('luxius_media_token', d.token)
+                    setMediaTokenTick((t) => t + 1)
+                }
+            })
+            .catch(() => {})
+    }, [isOpen, order?.id])
 
     if (!isOpen || !order) return null
-
-    const isStandardized = (filename: string) => {
-        if (!filename) return true
-        return filename.startsWith('data:') || filename.startsWith(`${order.id}_`)
-    }
-
-    const handleStandardize = async () => {
-        if (!onUpdate || !order || !order.archivos) return
-        setRenaming(true)
-        try {
-            const { saveOrden } = await import('@data/db')
-            const updatedArchivos = order.archivos.map((file, i) => {
-                if (isStandardized(file)) return file
-                const origName = order.archivosOriginales?.[i] || file
-                const cleanName = origName.replace(/\s+/g, '_')
-                return `${order.id}_${cleanName}`
-            })
-
-            await saveOrden({
-                ...order,
-                archivos: updatedArchivos
-            })
-            onUpdate()
-        } catch (e) {
-            console.error('Error al estandarizar nombres:', e)
-            alert('Error al renombrar archivos.')
-        } finally {
-            setRenaming(false)
-        }
-    }
 
     const handlePrintPdf = () => {
         generatePdfBudget(order)
@@ -201,8 +315,6 @@ export default function SharedFileViewerModal({
         }
     }
 
-    const allStandardized = order.archivos?.every(isStandardized)
-
     return (
         <Modal
             isOpen={isOpen}
@@ -326,77 +438,26 @@ export default function SharedFileViewerModal({
 
                             const originalName = order.archivosOriginales?.[i] || (isDataUrl ? `archivo_adjunto_${i + 1}` : file.split('/').pop()?.split('?')[0] || file)
                             const productionName = buildProductionFilename(order, i, originalName)
-                            const standardized = isStandardized(file)
 
                             return (
-                                <div key={i} className={`file-card ${standardized ? 'is-standard' : 'is-pending'}`}>
+                                <div key={i} className="file-card is-standard">
                                     <div className="file-preview-container" style={{ minHeight: isPdf ? '250px' : isVideo ? '200px' : 'auto' }}>
                                         {isImage ? (
-                                            <div
-                                                style={{ position: 'relative', width: '100%', cursor: 'pointer' }}
-                                                title="Hacé clic para abrir en LuXius Studio"
+                                            <OrderImageThumbnail
+                                                key={`${i}-${mediaTokenTick}`}
+                                                url={url}
+                                                originalName={originalName}
+                                                fallbackThumbnailUrl={order.imgMetadata?.thumbnailUrl}
+                                                preferServerThumb={
+                                                    order.imgMetadata?.colorMode?.toUpperCase() === 'CMYK' ||
+                                                    !!cleanPath.match(/\.(tif|tiff|bmp)$/i)
+                                                }
                                                 onClick={() => {
                                                     onClose()
                                                     const orderParam = order?.id ? `&orderId=${order.id}` : ''
                                                     navigate(`/xpress-viewer?fileUrl=${encodeURIComponent(url)}&fileName=${encodeURIComponent(productionName)}${orderParam}`)
                                                 }}
-                                            >
-                                                <img
-                                                    src={url}
-                                                    alt={originalName}
-                                                    className="img-preview"
-                                                    onError={(e) => {
-                                                        console.warn('[Image Error] Fallback thumbnail or card:', url)
-                                                        if (order.imgMetadata?.thumbnailUrl && e.currentTarget.src !== order.imgMetadata.thumbnailUrl) {
-                                                            e.currentTarget.src = order.imgMetadata.thumbnailUrl
-                                                        } else {
-                                                            // Ocultar imagen rota y mostrar card universal
-                                                            e.currentTarget.style.display = 'none'
-                                                            const parent = e.currentTarget.parentElement
-                                                            if (parent && !parent.querySelector('.universal-preview-fallback')) {
-                                                                const fallbackDiv = document.createElement('div')
-                                                                fallbackDiv.className = 'universal-preview-fallback'
-                                                                fallbackDiv.style.padding = '20px'
-                                                                fallbackDiv.style.textAlign = 'center'
-                                                                const iconDiv = document.createElement('div')
-                                                                iconDiv.style.fontSize = '2.5rem'
-                                                                iconDiv.style.marginBottom = '8px'
-                                                                iconDiv.textContent = '🖼️'
-                                                                const nameDiv = document.createElement('div')
-                                                                nameDiv.style.fontSize = '0.85rem'
-                                                                nameDiv.style.color = '#94a3b8'
-                                                                nameDiv.style.wordBreak = 'break-all'
-                                                                nameDiv.textContent = String(originalName)
-                                                                fallbackDiv.appendChild(iconDiv)
-                                                                fallbackDiv.appendChild(nameDiv)
-                                                                parent.appendChild(fallbackDiv)
-                                                            }
-                                                        }
-                                                    }}
-                                                />
-                                                <div 
-                                                    style={{
-                                                        position: 'absolute',
-                                                        bottom: '6px',
-                                                        right: '6px',
-                                                        background: 'rgba(15, 23, 42, 0.85)',
-                                                        backdropFilter: 'blur(4px)',
-                                                        border: '1px solid rgba(139, 92, 246, 0.6)',
-                                                        color: '#c084fc',
-                                                        padding: '2px 8px',
-                                                        borderRadius: '6px',
-                                                        fontSize: '0.72rem',
-                                                        fontWeight: 700,
-                                                        display: 'flex',
-                                                        alignItems: 'center',
-                                                        gap: '4px',
-                                                        pointerEvents: 'none',
-                                                        boxShadow: '0 2px 6px rgba(0,0,0,0.4)'
-                                                    }}
-                                                >
-                                                    <span>🎨</span> Editar SuiteCraft
-                                                </div>
-                                            </div>
+                                            />
                                         ) : isVideo ? (
                                             <div className="video-preview-box" style={{ width: '100%', padding: '4px' }}>
                                                 <video controls src={url} style={{ width: '100%', maxHeight: '220px', borderRadius: '8px', background: '#000' }} playsInline></video>
@@ -416,9 +477,6 @@ export default function SharedFileViewerModal({
                                                 style={{ minHeight: '180px', maxHeight: '250px' }}
                                                 orderId={order.id}
                                             />
-                                        )}
-                                        {!standardized && (
-                                            <div className="quick-warning" title="Nombre no estandarizado">⚠️</div>
                                         )}
                                     </div>
                                     <div className="file-info-container">
@@ -502,15 +560,6 @@ export default function SharedFileViewerModal({
             </div>
 
             <div className="modal-footer-shared">
-                {showStandardize && !allStandardized && order.archivos && order.archivos.length > 0 && (
-                    <button
-                        className="btn-standardize"
-                        onClick={handleStandardize}
-                        disabled={renaming}
-                    >
-                        {renaming ? '...' : '⚡ Estandarizar Nombres'}
-                    </button>
-                )}
                 <button className="btn-close-modal" onClick={onClose}>Cerrar</button>
             </div>
         </Modal>
