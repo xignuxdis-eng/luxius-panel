@@ -320,13 +320,45 @@ def save_local_versions(data):
         json.dump(data, f, indent=2)
 
 
+MAX_GITHUB_FILE_BYTES = 95 * 1024 * 1024  # Límite seguro bajo los 100 MB de GitHub
+
+
 def get_latest_github_release(repo_name):
     url = f"https://api.github.com/repos/storytold/{repo_name}/releases/latest"
     req = urllib.request.Request(url, headers=GITHUB_HEADERS)
-    with urllib.request.urlopen(req, timeout=15) as res:
-        if res.status == 200:
-            return json.loads(res.read().decode("utf-8"))
-    return None
+    try:
+        with urllib.request.urlopen(req, timeout=15) as res:
+            if res.status == 200:
+                return json.loads(res.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code not in (403, 429):
+            raise
+        print(f"  [Aviso] API GitHub ({e.code}), usando fallback web de releases para {repo_name}...")
+
+    # Fallback sin API (evita rate-limit local sin GITHUB_TOKEN)
+    latest_req = urllib.request.Request(
+        f"https://github.com/storytold/{repo_name}/releases/latest",
+        headers={"User-Agent": GITHUB_HEADERS["User-Agent"]},
+    )
+    with urllib.request.urlopen(latest_req, timeout=15) as res:
+        final_url = res.geturl()
+    tag = final_url.rstrip("/").split("/")[-1]
+    assets_req = urllib.request.Request(
+        f"https://github.com/storytold/{repo_name}/releases/expanded_assets/{tag}",
+        headers={"User-Agent": GITHUB_HEADERS["User-Agent"]},
+    )
+    with urllib.request.urlopen(assets_req, timeout=15) as res:
+        html = res.read().decode("utf-8", "ignore")
+    zips = list(dict.fromkeys(re.findall(rf"/storytold/{re.escape(repo_name)}/releases/download/[^\"'\s<>]+\.zip", html)))
+    assets = [
+        {
+            "name": z.split("/")[-1],
+            "browser_download_url": f"https://github.com{z}",
+            "size": 0,
+        }
+        for z in zips
+    ]
+    return {"tag_name": tag, "published_at": None, "assets": assets}
 
 
 def inject_autoload_bridge(index_path, tool_name):
@@ -377,24 +409,60 @@ def update_tool(tool_name, release_info):
 
     dest_dir = os.path.join(SUITECRAFT_DIR, tool_name)
     backup_dir = os.path.join(SUITECRAFT_DIR, f"{tool_name}_backup")
+    staging_dir = os.path.join(SUITECRAFT_DIR, f"{tool_name}_staging")
 
     # Respaldar
     if os.path.exists(backup_dir):
         shutil.rmtree(backup_dir)
+    if os.path.exists(staging_dir):
+        shutil.rmtree(staging_dir)
     if os.path.exists(dest_dir):
         shutil.copytree(dest_dir, backup_dir)
 
     try:
-        # Limpiar versión previa (ya respaldada en backup_dir) y extraer
+        with zipfile.ZipFile(tmp_zip, 'r') as zip_ref:
+            zip_ref.extractall(staging_dir)
+
+        # Si el ZIP envuelve todo en una única carpeta raíz (ej. photocraft-web-0.24.6/), aplanar
+        entries = os.listdir(staging_dir)
+        payload_dir = staging_dir
+        if len(entries) == 1 and os.path.isdir(os.path.join(staging_dir, entries[0])):
+            payload_dir = os.path.join(staging_dir, entries[0])
+
+        # Verificar límite de archivo de GitHub (100 MB) antes de reemplazar dest_dir
+        oversized = []
+        for root, _, files in os.walk(payload_dir):
+            for fname in files:
+                fpath = os.path.join(root, fname)
+                fsize = os.path.getsize(fpath)
+                if fsize > MAX_GITHUB_FILE_BYTES:
+                    oversized.append((os.path.relpath(fpath, payload_dir), fsize))
+
+        if oversized:
+            details = ", ".join(f"{rel} ({sz / (1024 * 1024):.1f} MB)" for rel, sz in oversized)
+            print(
+                f"[!] {tool_name} {tag} omitido: contiene archivos que superan el límite de 95 MB "
+                f"para GitHub ({details}). Se mantiene la versión local."
+            )
+            shutil.rmtree(staging_dir, ignore_errors=True)
+            if os.path.exists(backup_dir):
+                shutil.rmtree(backup_dir, ignore_errors=True)
+            if os.path.exists(tmp_zip):
+                os.remove(tmp_zip)
+            return False
+
+        # Reemplazar dest_dir con el contenido ya aplanado
         if os.path.exists(dest_dir):
             shutil.rmtree(dest_dir)
-        with zipfile.ZipFile(tmp_zip, 'r') as zip_ref:
-            zip_ref.extractall(dest_dir)
+        shutil.move(payload_dir, dest_dir)
+        shutil.rmtree(staging_dir, ignore_errors=True)
 
         # Inyectar puente en index.html
         index_file = os.path.join(dest_dir, "index.html")
         if os.path.exists(index_file):
             inject_autoload_bridge(index_file, tool_name)
+        else:
+            raise FileNotFoundError(f"No se encontró index.html en {dest_dir}")
 
         if os.path.exists(backup_dir):
             shutil.rmtree(backup_dir)
@@ -406,6 +474,9 @@ def update_tool(tool_name, release_info):
 
     except Exception as e:
         print(f"[ERROR] Falló la extracción de {tool_name}: {e}")
+        shutil.rmtree(staging_dir, ignore_errors=True)
+        if os.path.exists(tmp_zip):
+            os.remove(tmp_zip)
         if os.path.exists(backup_dir):
             print(f"[*] Restaurando respaldo previo...")
             if os.path.exists(dest_dir):

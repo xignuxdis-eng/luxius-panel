@@ -62,6 +62,6 @@ jobs:
             exit 0
           fi
           git commit -m "chore(suitecraft): auto-update editors upstream to ${{ steps.updater.outputs.tools }}"
-          git pull --rebase origin master
+          git pull --rebase --autostash origin master
           git push origin master
 
