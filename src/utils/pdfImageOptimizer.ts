@@ -7,6 +7,8 @@
  * ser procesada, devuelve un placeholder SVG ultra-liviano (~200 bytes).
  */
 
+import { API_URL, getAuthHeaders } from '@/data/db';
+
 export interface OptimizeOptions {
     maxWidth?: number;
     maxHeight?: number;
@@ -21,6 +23,24 @@ const PLACEHOLDER_SVG = 'data:image/svg+xml;base64,' + btoa(
     '<text x="100" y="108" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="sans-serif">Sin vista previa</text>' +
     '</svg>'
 );
+
+function isBackendMediaUrl(url: string): boolean {
+    if (!url) return false;
+    if (url.startsWith('/')) return true;
+    if (url.includes('/uploads/') || url.includes('/api/preview/')) return true;
+    const baseOrigin = (API_URL || '').replace(/\/api\/?$/, '');
+    return Boolean(baseOrigin && url.startsWith(baseOrigin));
+}
+
+function buildThumbCandidate(url: string): string {
+    if (!url || url.startsWith('data:') || url.startsWith('blob:')) return url;
+    if (/(?:[?&])thumb=/.test(url)) return url;
+    if (url.includes('/uploads/') || url.includes('/api/preview/')) {
+        const sep = url.includes('?') ? '&' : '?';
+        return `${url}${sep}thumb=1`;
+    }
+    return url;
+}
 
 /**
  * Escala físicamente la resolución de una imagen y la comprime en JPEG ligero.
@@ -47,31 +67,46 @@ export async function optimizePdfThumbnail(
 
     try {
         let blob: Blob | null = null;
+        const isProtected = !src.startsWith('data:') && !src.startsWith('blob:') && isBackendMediaUrl(src);
 
-        if (src.startsWith('data:')) {
-            // Data URL: convertir directamente a blob
+        if (src.startsWith('data:') || src.startsWith('blob:')) {
+            // Data URL o Blob local: convertir directamente a blob
             const resp = await fetch(src);
-            blob = await resp.blob();
+            if (resp.ok) {
+                blob = await resp.blob();
+            }
         } else {
-            // URL externa: fetch con timeout y AbortController
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                const resp = await fetch(src, { signal: controller.signal });
-                if (resp.ok) {
-                    blob = await resp.blob();
+            // URL externa o backend protegido: probar miniatura (?thumb=1) y luego original
+            const thumbCandidate = buildThumbCandidate(src);
+            const candidates = thumbCandidate !== src ? [thumbCandidate, src] : [src];
+            const headers = isProtected ? getAuthHeaders() : undefined;
+
+            for (const candidate of candidates) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                try {
+                    const resp = await fetch(candidate, {
+                        signal: controller.signal,
+                        ...(headers ? { headers } : {})
+                    });
+                    if (resp.ok) {
+                        const candidateBlob = await resp.blob();
+                        if (candidateBlob.size > 0) {
+                            blob = candidateBlob;
+                            break;
+                        }
+                    }
+                } catch {
+                    // Intentar siguiente candidato o fallback
+                } finally {
+                    clearTimeout(timer);
                 }
-            } catch (fetchErr) {
-                // Fetch falló (puede ser CORS o red). Probaremos fallback vía new Image()
-                blob = null;
-            } finally {
-                clearTimeout(timer);
             }
         }
 
         if (blob) {
-            // Si el blob es muy pequeño (< 100 bytes), probablemente es un error/placeholder
-            if (blob.size < 100) {
+            // Si el blob es muy pequeño (< 100 bytes) o es HTML/JSON/PDF, usar placeholder
+            if (blob.size < 100 || /^(text\/html|application\/json|application\/pdf)/i.test(blob.type || '')) {
                 return PLACEHOLDER_SVG;
             }
 
@@ -110,7 +145,13 @@ export async function optimizePdfThumbnail(
             bitmap.close();
         }
 
-        // Fallback: Si fetch falló o no pudo crear canvas desde blob, intentar cargar mediante HTMLImageElement
+        // Las URLs protegidas del backend requieren Authorization header y nunca van a renderizar
+        // en un <img> del popup de impresión si fetch falló; devolver placeholder limpio.
+        if (isProtected) {
+            return PLACEHOLDER_SVG;
+        }
+
+        // Fallback: Si fetch falló en una URL pública, intentar cargar mediante HTMLImageElement
         const img = new Image();
         img.crossOrigin = 'anonymous';
         await new Promise<void>((resolve, reject) => {
@@ -140,13 +181,9 @@ export async function optimizePdfThumbnail(
             }
         }
 
-        return src;
+        return PLACEHOLDER_SVG;
     } catch (err) {
-        console.warn('[PDF Image Optimizer] No se pudo re-escalar imagen, usando src original o placeholder:', err);
-        // Si el src es una URL válida, devolverla para que el navegador intente renderizarla directamente
-        if (src && (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('/') || src.startsWith('blob:'))) {
-            return src;
-        }
+        console.warn('[PDF Image Optimizer] No se pudo re-escalar imagen, usando placeholder:', err);
         return PLACEHOLDER_SVG;
     }
 }

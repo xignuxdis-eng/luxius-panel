@@ -301,8 +301,15 @@ export async function generatePdfClientReport(orders: Order[], options: ClientRe
     // Reemplazar URLs en las piezas de la galería
     const galleryOffset = mappedRows.length
     galleryPieces.forEach((piece, idx) => {
-        if (optimizedUrls[galleryOffset + idx]) {
-            piece.url = optimizedUrls[galleryOffset + idx]
+        const opt = optimizedUrls[galleryOffset + idx]
+        if (opt) {
+            piece.url = opt
+        }
+        if (!piece.url || piece.url.startsWith('data:image/svg+xml')) {
+            const matchingRow = mappedRows.find(r => r.ot === piece.ot)
+            if (matchingRow?.thumbUrl && !matchingRow.thumbUrl.startsWith('data:image/svg+xml')) {
+                piece.url = matchingRow.thumbUrl
+            }
         }
     })
 
