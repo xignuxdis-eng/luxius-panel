@@ -1,6 +1,6 @@
 import './FloatingWhatsApp.css'
 
-const WHATSAPP_NUMBER = '5493518192655' // Without + sign
+const WHATSAPP_NUMBER = '5493517897667' // Without + sign
 
 export default function FloatingWhatsApp() {
     const handleClick = () => {

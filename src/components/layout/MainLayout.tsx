@@ -66,7 +66,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
             icon: '💬',
             label: 'WhatsApp',
             color: '#15803d',
-            onClick: () => window.open('https://wa.me/5493518192655', '_blank'),
+            onClick: () => window.open('https://wa.me/5493517897667', '_blank'),
         },
         {
             id: 'alarm',

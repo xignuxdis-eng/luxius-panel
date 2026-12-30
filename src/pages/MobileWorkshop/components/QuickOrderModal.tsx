@@ -579,7 +579,7 @@ export const QuickOrderModal: React.FC<QuickOrderModalProps> = ({
                                         <input
                                             type="tel"
                                             className="mobile-input"
-                                            placeholder="WhatsApp/Teléfono (ej: 3518192655)"
+                                            placeholder="WhatsApp/Teléfono (ej: 3517897667)"
                                             value={clienteTelefono}
                                             onChange={e => setClienteTelefono(e.target.value)}
                                             style={{

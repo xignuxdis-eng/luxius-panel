@@ -20,7 +20,7 @@ export function getWorkshopSettings(): WorkshopSettings {
         nombre: 'Taller Gráfico Central',
         cuit: '30-12345678-9',
         direccion: 'Av. Colón 1234, Córdoba',
-        telefono: '0351-4567890',
+        telefono: '3517897667',
         email: 'contacto@taller.com',
         puntoVenta: '1',
         condicionIva: 'Responsable Inscripto',
